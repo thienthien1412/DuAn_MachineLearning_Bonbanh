@@ -2260,7 +2260,7 @@ function chartBaseOptions() {
     };
 }
 
-function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.price) {
+function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.price,sampleCounts=null) {
     destroyChart(id);
     const canvas=$(id);
     const wrap=canvas.parentElement;
@@ -2277,8 +2277,11 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
     if(empty) empty.remove();
     const options=chartBaseOptions();
     options.indexAxis=horizontal?"y":"x";
-    options.plugins.tooltip.callbacks.label=context=>
-        " "+label+": "+compactChartValue(context.parsed.x ?? context.parsed.y);
+    options.plugins.tooltip.callbacks.label=context=>{
+        const value=compactChartValue(context.parsed.x ?? context.parsed.y);
+        const count=sampleCounts ? sampleCounts[context.dataIndex] : null;
+        return " "+label+": "+value+(count===null||count===undefined?"":" · "+formatNumber(count)+" tin đăng");
+    };
     if(horizontal) {
         options.scales.x={...options.scales.x,beginAtZero:true,grid:{color:"rgba(148,170,188,.17)",drawTicks:false},border:{display:false}};
         options.scales.y={...options.scales.y,grid:{display:false},ticks:{...options.scales.y.ticks,autoSkip:false}};
@@ -2402,19 +2405,19 @@ function renderStats(data){
   .sort((a,b)=>rowCount(b)-rowCount(a)).slice(0,10)
   .sort((a,b)=>rowMedian(b)-rowMedian(a));
  drawBar("make-price-chart",top.map(rowName),top.map(x=>rowMedian(x)/1e9),
-  "Giá trung vị (tỷ)",true,CHART_COLORS.median);
+  "Giá trung vị (tỷ)",true,CHART_COLORS.median,top.map(rowCount));
 
  const bodies=getRows(data,"bang_theo_kieu_dang")
   .filter(x=>rowCount(x)>=nguong && rowMedian(x)>0)
   .sort((a,b)=>rowMedian(b)-rowMedian(a));
  drawBar("body-price-chart",bodies.map(rowName),bodies.map(x=>rowMedian(x)/1e9),
-  "Giá trung vị (tỷ)",true,CHART_COLORS.count);
+  "Giá trung vị (tỷ)",true,CHART_COLORS.count,bodies.map(rowCount));
 
  const ages=getRows(data,"bang_theo_tuoi");
  const ageGroups=getRows(data,"bang_theo_tuoi_nhom")
   .filter(x=>rowCount(x)>=nguong && rowMedian(x)>0);
  drawBar("age-price-chart",ageGroups.map(rowName),ageGroups.map(x=>rowMedian(x)/1e9),
-  "Giá trung vị (tỷ)",false,CHART_COLORS.age);
+  "Giá trung vị (tỷ)",false,CHART_COLORS.age,ageGroups.map(rowCount));
 
  fillTable("make-table",makes);
  fillTable("age-table",ages);
