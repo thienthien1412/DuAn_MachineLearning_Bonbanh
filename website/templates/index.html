@@ -1598,7 +1598,7 @@ body:after{
                 <div class="chart-wrap"><canvas id="body-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-median">
-                <div class="card-title">Giá trung vị theo hãng xe</div><p class="chart-description">So sánh mức giá ở giữa của các tin đăng thuộc từng hãng.</p>
+                <div class="card-title">Giá trung vị theo hãng xe</div><p class="chart-description">So sánh 10 hãng có nhiều tin đăng nhất; chỉ xét hãng có ít nhất 30 tin.</p>
                 <div class="chart-wrap"><canvas id="make-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-age">
@@ -1867,6 +1867,9 @@ async function updateDependentOptions(prefix,resetChildren=true) {
     const model=$(prefix+"dong_xe");
     if(!brand || !model) return;
 
+    const version=(DEPENDENT_VERSION[prefix]||0)+1;
+    DEPENDENT_VERSION[prefix]=version;
+
     if(resetChildren) {
         model.value="";
         TECHNICAL_LINKED_FIELDS.forEach(key=>{
@@ -1884,8 +1887,6 @@ async function updateDependentOptions(prefix,resetChildren=true) {
         return;
     }
 
-    const version=(DEPENDENT_VERSION[prefix]||0)+1;
-    DEPENDENT_VERSION[prefix]=version;
     const params=new URLSearchParams({hang_xe:brand.value});
     if(model.value) params.set("dong_xe",model.value);
 
@@ -2398,7 +2399,8 @@ function renderStats(data){
  const nguong=Number(data.nguong_mau||30);
  const makes=getRows(data,"bang_theo_hang");
  const top=[...makes].filter(x=>rowCount(x)>=nguong && rowMedian(x)>0)
-  .sort((a,b)=>rowMedian(b)-rowMedian(a)).slice(0,10);
+  .sort((a,b)=>rowCount(b)-rowCount(a)).slice(0,10)
+  .sort((a,b)=>rowMedian(b)-rowMedian(a));
  drawBar("make-price-chart",top.map(rowName),top.map(x=>rowMedian(x)/1e9),
   "Giá trung vị (tỷ)",true,CHART_COLORS.median);
 
