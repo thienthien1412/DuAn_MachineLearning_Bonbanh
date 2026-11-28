@@ -1287,6 +1287,31 @@ body:after{
 @media(max-width:420px){.kpi{grid-template-columns:38px minmax(0,1fr);column-gap:8px;padding:13px 10px}.kpi-icon{width:37px;height:37px}.kpi-label{font-size:9px!important}.kpi-value{font-size:15px!important}}
 /* ===== END PREMIUM DETAIL PASS ===== */
 
+
+/* Cải thiện khả năng đọc Insight và chú giải biểu đồ */
+.chart-body{border-top-color:#356a9a}.chart-body .card-title{color:#356a9a}
+
+.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.insight-item{min-height:unset;padding:17px}
+.insight-item p{font-size:13px;line-height:1.8;color:#355e6d}
+.chart-description{font-size:12px;line-height:1.7;color:#6c8792;margin:-12px 0 12px}
+.chart-empty{height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#718894;font-size:12px;line-height:1.7;background:#f8fbfc;border:1px dashed #d7e7eb;border-radius:10px}
+.range-track{overflow:visible;background:#e6eef1}
+.range-reference-band{position:absolute;top:0;bottom:0;border-radius:20px;background:rgba(8,166,181,.23);border:1px solid rgba(8,145,164,.32)}
+.range-marker{z-index:2}
+.range-marker-asking{background:#d18b2c}
+.range-marker-predicted{background:#087f9b;width:15px;height:15px}
+.range-price-label,.range-predicted-label{position:absolute;top:-30px;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#9b641d}
+.range-predicted-label{top:18px;color:#087f9b}
+.range-legend{display:flex;flex-wrap:wrap;gap:13px;margin:24px 0 12px;font-size:10px;color:#617c88}
+.range-legend span{display:flex;align-items:center;gap:6px}
+.range-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend-asking{background:#d18b2c}
+.legend-predicted{background:#087f9b}
+.legend-reference{background:rgba(8,166,181,.28);border:1px solid #0b9bad}
+.range-endpoints{margin-top:8px}
+@media(max-width:700px){.insight-grid{grid-template-columns:1fr}.range-price-label,.range-predicted-label{font-size:9px}}
+
 </style>
 </head>
 
@@ -1488,12 +1513,20 @@ body:after{
                     </div>
                     <div class="range-visual" id="range-visual">
                         <div class="range-track">
-                            <span class="range-marker" id="range-marker"></span>
+                            <span class="range-reference-band" id="range-reference-band"></span>
+                            <span class="range-marker range-marker-asking" id="range-marker"></span>
+                            <span class="range-marker range-marker-predicted" id="range-predicted-marker"></span>
                             <span class="range-price-label" id="range-price-label">Giá rao bán</span>
+                            <span class="range-predicted-label" id="range-predicted-label">Giá dự đoán</span>
+                        </div>
+                        <div class="range-legend">
+                            <span><i class="legend-asking"></i>Giá rao bán</span>
+                            <span><i class="legend-predicted"></i>Giá mô hình dự đoán</span>
+                            <span><i class="legend-reference"></i>Khoảng tham khảo</span>
                         </div>
                         <div class="range-endpoints">
-                            <span><small>GIÁ THẤP NHẤT</small><strong id="range-low-label">--</strong></span>
-                            <span><small>GIÁ CAO NHẤT</small><strong id="range-high-label">--</strong></span>
+                            <span><small>ĐẦU PHẠM VI HIỂN THỊ</small><strong id="range-low-label">--</strong></span>
+                            <span><small>CUỐI PHẠM VI HIỂN THỊ</small><strong id="range-high-label">--</strong></span>
                         </div>
                     </div>
                     <p class="range-explanation" id="range-position-text">Nhập thông tin xe và giá rao bán để xem vị trí.</p>
@@ -1531,7 +1564,7 @@ body:after{
         <div class="kpi-grid">
             <div class="kpi">
                 <div class="kpi-icon"><svg viewBox="0 0 32 32"><path d="M4 20 7 12q1.3-3 4.5-3h10q3.1 0 4.5 3l2 8v5h-3v-3H7v3H4z"/><path d="m9 9 2-4h10l3 4M8 17h16"/><circle cx="10" cy="21" r="1.4" fill="currentColor" stroke="none"/><circle cx="22" cy="21" r="1.4" fill="currentColor" stroke="none"/></svg></div>
-                <div class="kpi-label">Số lượng xe</div>
+                <div class="kpi-label">Số tin đăng</div>
                 <div class="kpi-value" id="kpi-count">--</div>
             </div>
             <div class="kpi">
@@ -1546,12 +1579,12 @@ body:after{
             </div>
             <div class="kpi">
                 <div class="kpi-icon"><svg viewBox="0 0 32 32"><path d="M16 5v21"/><path d="m8 18 8 8 8-8"/><path d="M7 5h18"/></svg></div>
-                <div class="kpi-label">Giá thấp nhất</div>
+                <div class="kpi-label">Q1 – 25% tin đăng có giá không vượt quá mức này</div>
                 <div class="kpi-value" id="kpi-min">--</div>
             </div>
             <div class="kpi">
                 <div class="kpi-icon"><svg viewBox="0 0 32 32"><path d="M16 27V6"/><path d="m8 14 8-8 8 8"/><path d="M7 27h18"/></svg></div>
-                <div class="kpi-label">Giá cao nhất</div>
+                <div class="kpi-label">Q3 – 75% tin đăng có giá không vượt quá mức này</div>
                 <div class="kpi-value" id="kpi-max">--</div>
             </div>
         </div>
@@ -1562,16 +1595,16 @@ body:after{
                 <div class="card-title">Phân bố mức giá rao bán</div><p class="chart-description">Số lượng tin đăng được chia theo từng khoảng giá.</p>
                 <div class="chart-wrap"><canvas id="price-chart"></canvas></div>
             </section>
-            <section class="card chart-card chart-count">
-                <div class="card-title">Số lượng tin đăng theo hãng</div><p class="chart-description">Các hãng có nhiều tin đăng nhất trong phạm vi đang chọn.</p>
-                <div class="chart-wrap"><canvas id="make-chart"></canvas></div>
+            <section class="card chart-card chart-body">
+                <div class="card-title">Giá trung vị theo kiểu dáng</div><p class="chart-description">So sánh mặt bằng giá giữa các kiểu dáng; chỉ xét nhóm có ít nhất 30 tin đăng.</p>
+                <div class="chart-wrap"><canvas id="body-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-median">
-                <div class="card-title">Giá trung vị theo hãng xe</div><p class="chart-description">So sánh mức giá ở giữa của các tin đăng thuộc từng hãng.</p>
+                <div class="card-title">Giá trung vị theo hãng xe</div><p class="chart-description">So sánh 10 hãng có nhiều tin đăng nhất; chỉ xét hãng có ít nhất 30 tin.</p>
                 <div class="chart-wrap"><canvas id="make-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-age">
-                <div class="card-title">Giá trung vị theo tuổi xe</div><p class="chart-description">Quan sát sự thay đổi mức giá theo số năm sử dụng.</p>
+                <div class="card-title">Giá trung vị theo nhóm tuổi xe</div><p class="chart-description">So sánh các nhóm 0–3, 4–7, 8–12 và trên 12 năm; chỉ hiển thị nhóm có ít nhất 30 tin.</p>
                 <div class="chart-wrap"><canvas id="age-price-chart"></canvas></div>
             </section>
         </div>
@@ -1617,7 +1650,7 @@ body:after{
                 </table>
             </div>
         </section>
-        <p class="stats-source">Nguồn dữ liệu: Bonbanh.com – Các tin đăng được thu thập trong phạm vi đề tài. Số liệu mang tính tham khảo, không đại diện toàn bộ thị trường.</p>
+        <p class="stats-source">Nguồn dữ liệu: Bonbanh.com – Dữ liệu phản ánh giá rao bán trong phạm vi thu thập, không phải giá giao dịch thực tế. Biểu đồ so sánh chỉ sử dụng nhóm có ít nhất 30 tin đăng.</p>
     </div>
 
     <div id="stats-empty" class="card result-empty" style="margin-top:22px">
@@ -1673,8 +1706,17 @@ const REQUIRED = [
 
 const BASIC = [
     "hang_xe","dong_xe","tuoi_xe","so_km_da_di",
-    "khu_vuc","xuat_xu","kieu_dang","so_cho_ngoi","nhien_lieu"
+    "xuat_xu","kieu_dang","so_cho_ngoi","nhien_lieu",
+    "hop_so","dung_tich_dong_co"
 ];
+
+const LINKED_FIELDS = [
+    "dong_xe","so_cho_ngoi","kieu_dang","nhien_lieu",
+    "dung_tich_dong_co","hop_so","dan_dong","so_cua","xuat_xu"
+];
+const NUMERIC_SELECTS = ["so_cho_ngoi","dung_tich_dong_co","so_cua"];
+const TECHNICAL_LINKED_FIELDS = LINKED_FIELDS.filter(key => key !== "dong_xe");
+let DEPENDENT_VERSION = {};
 
 let OPTIONS = {};
 let charts = {};
@@ -1746,12 +1788,14 @@ function makeField(key,prefix,required) {
     wrap.appendChild(label);
 
     let input;
-    const list = getOptions(key);
+    const list = key === "dong_xe" ? [] : getOptions(key);
 
-    if(Array.isArray(list) && list.length) {
+    if((Array.isArray(list) && list.length) || LINKED_FIELDS.includes(key)) {
         input = document.createElement("select");
         const first = new Option(
-            required ? "Chọn "+LABELS[key].toLowerCase() : "Không cung cấp",
+            key === "dong_xe"
+                ? "Chọn hãng xe trước"
+                : required ? "Chọn "+LABELS[key].toLowerCase() : "Không cung cấp",
             ""
         );
         input.add(first);
@@ -1802,20 +1846,74 @@ function renderFields(prefix,container,keys) {
     });
 }
 
-function updateModelOptions(prefix) {
-    const brand = $(prefix+"hang_xe");
-    const model = $(prefix+"dong_xe");
+function datLuaChon(select,values,placeholder,disabled=false) {
+    if(!select) return;
+    const giaTriCu=select.value;
+    select.innerHTML="";
+    select.add(new Option(placeholder,""));
+    (values||[]).forEach(value=>{
+        const numeric=typeof value==="number" || (typeof value==="string" && value.trim()!=="" && Number.isFinite(Number(value)));
+        let label=String(value);
+        if(numeric && select.dataset.key==="dung_tich_dong_co") label=Number(value).toLocaleString("vi-VN")+" L";
+        else if(numeric && select.dataset.key==="so_cho_ngoi") label=String(value)+" chỗ";
+        else if(numeric && select.dataset.key==="so_cua") label=String(value)+" cửa";
+        select.add(new Option(label,String(value)));
+    });
+    select.disabled=disabled || !(values||[]).length;
+    if((values||[]).some(value=>String(value)===giaTriCu)) select.value=giaTriCu;
+    else select.value="";
+}
+
+async function updateDependentOptions(prefix,resetChildren=true) {
+    const brand=$(prefix+"hang_xe");
+    const model=$(prefix+"dong_xe");
     if(!brand || !model) return;
 
-    const mapping = OPTIONS.dong_xe_theo_hang || {};
-    const values = mapping[brand.value] || [];
+    const version=(DEPENDENT_VERSION[prefix]||0)+1;
+    DEPENDENT_VERSION[prefix]=version;
 
-    model.innerHTML = '<option value="">Không cung cấp</option>';
-    values.forEach(item => {
-        const value = typeof item === "object" ? (item.value ?? item.label ?? item.name) : item;
-        const text = typeof item === "object" ? (item.label ?? item.name ?? item.value) : item;
-        if(value !== undefined) model.add(new Option(text,value));
-    });
+    if(resetChildren) {
+        model.value="";
+        model.disabled=true;
+        TECHNICAL_LINKED_FIELDS.forEach(key=>{
+            const el=$(prefix+key);
+            if(el) el.value="";
+        });
+    } else {
+        TECHNICAL_LINKED_FIELDS.forEach(key=>{
+            const el=$(prefix+key);
+            if(el) el.disabled=true;
+        });
+    }
+
+    if(!brand.value) {
+        datLuaChon(model,[],"Chọn hãng xe trước",true);
+        TECHNICAL_LINKED_FIELDS.forEach(key=>{
+            const el=$(prefix+key);
+            if(el) datLuaChon(el,[],"Chọn hãng xe trước",true);
+        });
+        return;
+    }
+
+    const params=new URLSearchParams({hang_xe:brand.value});
+    if(model.value) params.set("dong_xe",model.value);
+
+    try {
+        const data=await api("/api/options/dependent?"+params.toString());
+        if(DEPENDENT_VERSION[prefix]!==version) return;
+        datLuaChon(model,data.dong_xe||[],"Không cung cấp dòng xe");
+        TECHNICAL_LINKED_FIELDS.forEach(key=>{
+            const el=$(prefix+key);
+            if(!el) return;
+            const values=data[key]||[];
+            const placeholder=values.length
+                ? (REQUIRED.includes(key)?"Chọn "+LABELS[key].toLowerCase():"Không cung cấp")
+                : "Không có lựa chọn phù hợp";
+            datLuaChon(el,values,placeholder,!values.length);
+        });
+    } catch(error) {
+        console.error("Không tải được lựa chọn xe phụ thuộc:",error);
+    }
 }
 
 function collect(prefix) {
@@ -1823,7 +1921,9 @@ function collect(prefix) {
     FEATURES.forEach(key => {
         const el = $(prefix+key);
         if(el) result[key] = el.value === "" ? null :
-            (el.type === "number" ? Number(el.value) : el.value);
+            (el.type === "number" || NUMERIC_SELECTS.includes(key)
+                ? Number(el.value)
+                : el.value);
     });
     return result;
 }
@@ -1860,8 +1960,15 @@ async function loadOptions() {
     renderFields("c_", $("check-extra"), FEATURES.filter(k=>!BASIC.includes(k)));
 
     ["p_","c_"].forEach(prefix => {
-        const brand = $(prefix+"hang_xe");
-        if(brand) brand.addEventListener("change",()=>updateModelOptions(prefix));
+        const brand=$(prefix+"hang_xe");
+        const model=$(prefix+"dong_xe");
+        if(model) model.disabled=true;
+        TECHNICAL_LINKED_FIELDS.forEach(key=>{
+            const el=$(prefix+key);
+            if(el) el.disabled=true;
+        });
+        if(brand) brand.addEventListener("change",()=>updateDependentOptions(prefix,true));
+        if(model) model.addEventListener("change",()=>updateDependentOptions(prefix,false));
     });
 }
 
@@ -1943,7 +2050,7 @@ $("check-form").addEventListener("submit",async e=>{
         const difference=Number(data.chenh_lech);
         $("check-difference").textContent=!Number.isFinite(difference)?"Chưa xác định":difference>0?"Cao hơn "+formatMoney(Math.abs(difference)):difference<0?"Thấp hơn "+formatMoney(Math.abs(difference)):"Bằng giá dự đoán";
         const percent=Number(data.ty_le_chenh_lech);
-        $("check-percent").textContent=!Number.isFinite(percent)?"Chưa xác định":percent>0?"Cao hơn "+Math.abs(percent).toFixed(1).replace(".",",")+"%":percent<0?"Thấp hơn "+Math.abs(percent).toFixed(1).replace(".",",")+"%":"Bằng giá dự đoán";
+        $("check-percent").textContent=!Number.isFinite(percent)?"Chưa xác định":percent>0?"Cao hơn "+Math.abs(percent).toFixed(2).replace(".",",")+"%":percent<0?"Thấp hơn "+Math.abs(percent).toFixed(2).replace(".",",")+"%":"Bằng giá dự đoán";
 
         const range=data.khoang_tham_khao;
         let low=null,high=null;
@@ -1969,32 +2076,57 @@ $("check-form").addEventListener("submit",async e=>{
         $("check-warning").textContent=data.canh_bao || "Kết quả mang tính tham khảo.";
 
         const rangeVisual=$("range-visual");
+        const predicted=Number(data.gia_du_doan);
         if(low!=null && high!=null && Number.isFinite(Number(low)) &&
-           Number.isFinite(Number(high)) && Number(high)>Number(low)) {
+           Number.isFinite(Number(high)) && Number(high)>Number(low) &&
+           Number.isFinite(predicted)) {
             low=Number(low);
             high=Number(high);
             const rawPosition=(asking-low)/(high-low)*100;
-            const position=Math.max(0,Math.min(100,rawPosition));
+            const domainMin=Math.min(low,asking,predicted);
+            const domainMax=Math.max(high,asking,predicted);
+            const padding=Math.max((domainMax-domainMin)*0.12,domainMax*0.025,1000000);
+            const displayMin=Math.max(0,domainMin-padding);
+            const displayMax=domainMax+padding;
+            const toPosition=value=>(value-displayMin)/(displayMax-displayMin)*100;
+            const askingPosition=toPosition(asking);
+            const predictedPosition=toPosition(predicted);
+            const referenceLeft=toPosition(low);
+            const referenceRight=toPosition(high);
 
-            $("range-marker").style.left=position+"%";
-            $("range-price-label").style.left=Math.max(9,Math.min(91,position))+"%";
+            $("range-marker").style.left=askingPosition+"%";
+            $("range-predicted-marker").style.left=predictedPosition+"%";
+            $("range-reference-band").style.left=referenceLeft+"%";
+            $("range-reference-band").style.width=Math.max(0,referenceRight-referenceLeft)+"%";
+            $("range-price-label").style.left=Math.max(8,Math.min(92,askingPosition))+"%";
+            $("range-predicted-label").style.left=Math.max(8,Math.min(92,predictedPosition))+"%";
+            if(Math.abs(askingPosition-predictedPosition)<18) {
+                $("range-price-label").style.transform=askingPosition<=predictedPosition?"translateX(0)":"translateX(-100%)";
+                $("range-predicted-label").style.transform=askingPosition<=predictedPosition?"translateX(-100%)":"translateX(0)";
+            } else {
+                $("range-price-label").style.transform="translateX(-50%)";
+                $("range-predicted-label").style.transform="translateX(-50%)";
+            }
             $("range-price-label").textContent="Giá rao: "+formatCompact(asking);
-            $("range-low-label").textContent=formatCompact(low);
-            $("range-high-label").textContent=formatCompact(high);
+            $("range-predicted-label").textContent="Dự đoán: "+formatCompact(predicted);
+            $("range-low-label").textContent=formatCompact(displayMin);
+            $("range-high-label").textContent=formatCompact(displayMax);
+
             $("range-position-badge").textContent=rawPosition<0
-                ? "Thấp hơn khoảng"
-                : rawPosition>100 ? "Cao hơn khoảng" : "Trong khoảng";
+                ? "Thấp hơn khoảng tham khảo"
+                : rawPosition>100 ? "Cao hơn khoảng tham khảo" : "Trong khoảng tham khảo";
             $("range-position-badge").className=rawPosition<0 || rawPosition>100
                 ? "range-badge outside" : "range-badge inside";
 
             let explanation;
             if(asking<low) {
-                explanation="Giá rao bán thấp hơn mức tham khảo thấp nhất "+formatMoney(low-asking)+".";
+                explanation="Giá rao bán thấp hơn cận dưới của khoảng tham khảo "+formatMoney(low-asking)+
+                    ". Vị trí trên thanh được mở rộng để không ghim giá rao vào mép.";
             } else if(asking>high) {
-                explanation="Giá rao bán cao hơn mức tham khảo cao nhất "+formatMoney(asking-high)+".";
+                explanation="Giá rao bán cao hơn cận trên của khoảng tham khảo "+formatMoney(asking-high)+
+                    ". Vị trí trên thanh được mở rộng để không ghim giá rao vào mép.";
             } else {
-                explanation="Giá rao bán nằm ở khoảng "+rawPosition.toFixed(1).replace(".",",")+
-                    "% tính từ mức thấp nhất đến mức cao nhất.";
+                explanation="Giá rao bán nằm trong khoảng tham khảo; thanh hiển thị đồng thời vị trí giá rao và giá mô hình dự đoán.";
             }
             $("range-position-text").textContent=explanation;
             rangeVisual.classList.remove("hidden");
@@ -2136,12 +2268,28 @@ function chartBaseOptions() {
     };
 }
 
-function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.price) {
+function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.price,sampleCounts=null) {
     destroyChart(id);
+    const canvas=$(id);
+    const wrap=canvas.parentElement;
+    const empty=wrap.querySelector(".chart-empty");
+    if(!labels.length) {
+        canvas.style.display="none";
+        const note=empty||document.createElement("div");
+        note.className="chart-empty";
+        note.textContent="Chưa đủ dữ liệu để so sánh trong phạm vi đang chọn.";
+        if(!empty) wrap.appendChild(note);
+        return;
+    }
+    canvas.style.display="block";
+    if(empty) empty.remove();
     const options=chartBaseOptions();
     options.indexAxis=horizontal?"y":"x";
-    options.plugins.tooltip.callbacks.label=context=>
-        " "+label+": "+compactChartValue(context.parsed.x ?? context.parsed.y);
+    options.plugins.tooltip.callbacks.label=context=>{
+        const value=compactChartValue(context.parsed.x ?? context.parsed.y);
+        const count=sampleCounts ? sampleCounts[context.dataIndex] : null;
+        return " "+label+": "+value+(count===null||count===undefined?"":" · "+formatNumber(count)+" tin đăng");
+    };
     if(horizontal) {
         options.scales.x={...options.scales.x,beginAtZero:true,grid:{color:"rgba(148,170,188,.17)",drawTicks:false},border:{display:false}};
         options.scales.y={...options.scales.y,grid:{display:false},ticks:{...options.scales.y.ticks,autoSkip:false}};
@@ -2248,18 +2396,41 @@ function renderStats(data){
  $("kpi-count").textContent=formatNumber(getValue(s,["so_xe","tong_so_xe","so_luong"]));
  $("kpi-average").textContent=formatCompact(getValue(s,["gia_trung_binh","trung_binh"]));
  $("kpi-median").textContent=formatCompact(getValue(s,["gia_trung_vi","trung_vi"]));
- $("kpi-min").textContent=formatCompact(getValue(s,["gia_thap_nhat","min","gia_min"]));
- $("kpi-max").textContent=formatCompact(getValue(s,["gia_cao_nhat","max","gia_max"]));
- const dist=getRows(data,"phan_bo_gia");drawBar("price-chart",dist.map(x=>x.den===null?"Trên "+formatCompact(x.tu):formatCompact(x.tu)+" – "+formatCompact(x.den)),dist.map(x=>x.so_xe),"Số lượng tin đăng",false,CHART_COLORS.price);
- const groups=getRows(data,"phan_tich_nhom");drawBar("make-chart",groups.map(rowName),groups.map(rowCount),"Số lượng tin đăng",true,CHART_COLORS.count);
- const makes=getRows(data,"bang_theo_hang");const top=[...makes].filter(x=>rowMedian(x)>0).sort((a,b)=>rowMedian(b)-rowMedian(a)).slice(0,10);
- drawBar("make-price-chart",top.map(rowName),top.map(x=>rowMedian(x)/1e9),"Giá trung vị (tỷ)",true,CHART_COLORS.median);
- const ages=getRows(data,"bang_theo_tuoi").sort((a,b)=>Number(rowName(a))-Number(rowName(b)));drawLine("age-price-chart",ages.map(rowName),ages.map(x=>rowMedian(x)/1e9),"Giá trung vị (tỷ)",CHART_COLORS.age);
- fillTable("make-table",makes);fillTable("age-table",ages);renderInsights(data.insights||[]);
+ $("kpi-min").textContent=formatCompact(getValue(s,["gia_p25"]));
+ $("kpi-max").textContent=formatCompact(getValue(s,["gia_p75"]));
+
+ const dist=getRows(data,"phan_bo_gia");
+ const distLabels=dist.map(x=>{
+  if(x.loai==="duoi") return "Dưới "+formatCompact(x.den);
+  if(x.loai==="tren") return "Trên "+formatCompact(x.tu);
+  return formatCompact(x.tu)+" – "+formatCompact(x.den);
+ });
+ drawBar("price-chart",distLabels,dist.map(x=>x.so_xe),"Số lượng tin đăng",false,CHART_COLORS.price);
+
+ const nguong=Number(data.nguong_mau||30);
+ const makes=getRows(data,"bang_theo_hang");
+ const top=[...makes].filter(x=>rowCount(x)>=nguong && rowMedian(x)>0)
+  .sort((a,b)=>rowCount(b)-rowCount(a)).slice(0,10)
+  .sort((a,b)=>rowMedian(b)-rowMedian(a));
+ drawBar("make-price-chart",top.map(rowName),top.map(x=>rowMedian(x)/1e9),
+  "Giá trung vị (tỷ)",true,CHART_COLORS.median,top.map(rowCount));
+
+ const bodies=getRows(data,"bang_theo_kieu_dang")
+  .filter(x=>rowCount(x)>=nguong && rowMedian(x)>0)
+  .sort((a,b)=>rowMedian(b)-rowMedian(a));
+ drawBar("body-price-chart",bodies.map(rowName),bodies.map(x=>rowMedian(x)/1e9),
+  "Giá trung vị (tỷ)",true,CHART_COLORS.count,bodies.map(rowCount));
+
+ const ages=getRows(data,"bang_theo_tuoi");
+ const ageGroups=getRows(data,"bang_theo_tuoi_nhom")
+  .filter(x=>rowCount(x)>=nguong && rowMedian(x)>0);
+ drawBar("age-price-chart",ageGroups.map(rowName),ageGroups.map(x=>rowMedian(x)/1e9),
+  "Giá trung vị (tỷ)",false,CHART_COLORS.age,ageGroups.map(rowCount));
+
+ fillTable("make-table",makes);
+ fillTable("age-table",ages);
+ renderInsights(data.insights||[]);
  $("dashboard-filter-summary").textContent=data.mo_ta_pham_vi||"Đang hiển thị dữ liệu theo điều kiện đã chọn.";
- const groupCard=$("make-chart").closest(".chart-card");
- groupCard.querySelector(".card-title").textContent="Số lượng tin đăng theo "+(data.ten_nhom||"hãng xe");
- groupCard.querySelector(".chart-description").textContent=data.ten_nhom==="kiểu dáng"?"Cơ cấu kiểu dáng trong hãng xe và các điều kiện đang chọn.":"Các hãng có nhiều tin đăng nhất trong phạm vi đang chọn.";
 }
 async function loadStatistics(){
  const params=new URLSearchParams();DASHBOARD_FILTERS.forEach(k=>(ACTIVE_FILTERS[k]||[]).forEach(v=>params.append(k,v)));
