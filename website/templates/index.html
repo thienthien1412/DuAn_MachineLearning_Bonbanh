@@ -1289,6 +1289,8 @@ body:after{
 
 
 /* Cải thiện khả năng đọc Insight và chú giải biểu đồ */
+.chart-body{border-top-color:#356a9a}.chart-body .card-title{color:#356a9a}
+
 .insight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .insight-item{min-height:unset;padding:17px}
 .insight-item p{font-size:13px;line-height:1.8;color:#355e6d}
@@ -1594,7 +1596,7 @@ body:after{
                 <div class="chart-wrap"><canvas id="price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-body">
-                <div class="card-title">Giá trung vị theo kiểu dáng</div><p class="chart-description">So sánh mặt bằng giá giữa các kiểu dáng; chỉ xét nhóm có đủ số tin đăng.</p>
+                <div class="card-title">Giá trung vị theo kiểu dáng</div><p class="chart-description">So sánh mặt bằng giá giữa các kiểu dáng; chỉ xét nhóm có ít nhất 30 tin đăng.</p>
                 <div class="chart-wrap"><canvas id="body-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-median">
@@ -1602,7 +1604,7 @@ body:after{
                 <div class="chart-wrap"><canvas id="make-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-age">
-                <div class="card-title">Giá trung vị theo nhóm tuổi xe</div><p class="chart-description">So sánh các nhóm 0–3, 4–7, 8–12 và trên 12 năm; loại nhóm có ít tin.</p>
+                <div class="card-title">Giá trung vị theo nhóm tuổi xe</div><p class="chart-description">So sánh các nhóm 0–3, 4–7, 8–12 và trên 12 năm; chỉ hiển thị nhóm có ít nhất 30 tin.</p>
                 <div class="chart-wrap"><canvas id="age-price-chart"></canvas></div>
             </section>
         </div>
