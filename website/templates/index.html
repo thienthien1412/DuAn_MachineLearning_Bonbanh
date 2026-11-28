@@ -1562,7 +1562,7 @@ body:after{
         <div class="kpi-grid">
             <div class="kpi">
                 <div class="kpi-icon"><svg viewBox="0 0 32 32"><path d="M4 20 7 12q1.3-3 4.5-3h10q3.1 0 4.5 3l2 8v5h-3v-3H7v3H4z"/><path d="m9 9 2-4h10l3 4M8 17h16"/><circle cx="10" cy="21" r="1.4" fill="currentColor" stroke="none"/><circle cx="22" cy="21" r="1.4" fill="currentColor" stroke="none"/></svg></div>
-                <div class="kpi-label">Số lượng xe</div>
+                <div class="kpi-label">Số tin đăng</div>
                 <div class="kpi-value" id="kpi-count">--</div>
             </div>
             <div class="kpi">
@@ -1577,12 +1577,12 @@ body:after{
             </div>
             <div class="kpi">
                 <div class="kpi-icon"><svg viewBox="0 0 32 32"><path d="M16 5v21"/><path d="m8 18 8 8 8-8"/><path d="M7 5h18"/></svg></div>
-                <div class="kpi-label">Q1 – 25% tin đăng có giá thấp hơn</div>
+                <div class="kpi-label">Q1 – 25% tin đăng có giá không vượt quá mức này</div>
                 <div class="kpi-value" id="kpi-min">--</div>
             </div>
             <div class="kpi">
                 <div class="kpi-icon"><svg viewBox="0 0 32 32"><path d="M16 27V6"/><path d="m8 14 8-8 8 8"/><path d="M7 27h18"/></svg></div>
-                <div class="kpi-label">Q3 – 75% tin đăng có giá thấp hơn</div>
+                <div class="kpi-label">Q3 – 75% tin đăng có giá không vượt quá mức này</div>
                 <div class="kpi-value" id="kpi-max">--</div>
             </div>
         </div>
@@ -1593,7 +1593,7 @@ body:after{
                 <div class="card-title">Phân bố mức giá rao bán</div><p class="chart-description">Số lượng tin đăng được chia theo từng khoảng giá.</p>
                 <div class="chart-wrap"><canvas id="price-chart"></canvas></div>
             </section>
-            <section class="card chart-card chart-count">
+            <section class="card chart-card chart-body">
                 <div class="card-title">Giá trung vị theo kiểu dáng</div><p class="chart-description">So sánh mặt bằng giá giữa các kiểu dáng; chỉ xét nhóm có đủ số tin đăng.</p>
                 <div class="chart-wrap"><canvas id="body-price-chart"></canvas></div>
             </section>
@@ -1648,7 +1648,7 @@ body:after{
                 </table>
             </div>
         </section>
-        <p class="stats-source">Nguồn dữ liệu: Bonbanh.com – Các tin đăng được thu thập trong phạm vi đề tài. Số liệu mang tính tham khảo, không đại diện toàn bộ thị trường.</p>
+        <p class="stats-source">Nguồn dữ liệu: Bonbanh.com – Dữ liệu phản ánh giá rao bán trong phạm vi thu thập, không phải giá giao dịch thực tế. Biểu đồ so sánh chỉ sử dụng nhóm có ít nhất 30 tin đăng.</p>
     </div>
 
     <div id="stats-empty" class="card result-empty" style="margin-top:22px">
@@ -1959,7 +1959,7 @@ async function loadOptions() {
             if(el) el.disabled=true;
         });
         if(brand) brand.addEventListener("change",()=>updateDependentOptions(prefix,true));
-        if(model) model.addEventListener("change",()=>updateDependentOptions(prefix,true));
+        if(model) model.addEventListener("change",()=>updateDependentOptions(prefix,false));
     });
 }
 
@@ -2091,6 +2091,13 @@ $("check-form").addEventListener("submit",async e=>{
             $("range-reference-band").style.width=Math.max(0,referenceRight-referenceLeft)+"%";
             $("range-price-label").style.left=Math.max(8,Math.min(92,askingPosition))+"%";
             $("range-predicted-label").style.left=Math.max(8,Math.min(92,predictedPosition))+"%";
+            if(Math.abs(askingPosition-predictedPosition)<18) {
+                $("range-price-label").style.transform=askingPosition<=predictedPosition?"translateX(0)":"translateX(-100%)";
+                $("range-predicted-label").style.transform=askingPosition<=predictedPosition?"translateX(-100%)":"translateX(0)";
+            } else {
+                $("range-price-label").style.transform="translateX(-50%)";
+                $("range-predicted-label").style.transform="translateX(-50%)";
+            }
             $("range-price-label").textContent="Giá rao: "+formatCompact(asking);
             $("range-predicted-label").textContent="Dự đoán: "+formatCompact(predicted);
             $("range-low-label").textContent=formatCompact(displayMin);
