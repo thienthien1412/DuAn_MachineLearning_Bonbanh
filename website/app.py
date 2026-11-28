@@ -478,7 +478,7 @@ def thong_ke_thi_truong():
         insights.append(
             f"50% tin đăng nằm trong khoảng {q1 / 1e9:.2f}–{q3 / 1e9:.2f} tỷ đồng "
             f"(độ rộng {do_rong / 1e9:.2f} tỷ đồng). "
-            "Khoảng này phản ánh vùng giá phổ biến hơn so với chỉ nhìn giá thấp nhất và cao nhất."
+            ""Đây là khoảng chứa 50% tin đăng ở giữa phân bố và ít bị chi phối bởi các mức giá cực đoan."
         )
 
     if phan_bo:
