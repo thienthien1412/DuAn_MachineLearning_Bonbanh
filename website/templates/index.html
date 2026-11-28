@@ -1874,9 +1874,15 @@ async function updateDependentOptions(prefix,resetChildren=true) {
 
     if(resetChildren) {
         model.value="";
+        model.disabled=true;
         TECHNICAL_LINKED_FIELDS.forEach(key=>{
             const el=$(prefix+key);
             if(el) el.value="";
+        });
+    } else {
+        TECHNICAL_LINKED_FIELDS.forEach(key=>{
+            const el=$(prefix+key);
+            if(el) el.disabled=true;
         });
     }
 
