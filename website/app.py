@@ -113,6 +113,54 @@ def lay_lua_chon():
     })
 
 
+# Tra ve cac lua chon ky thuat theo hang va dong xe dang chon
+@app.route("/api/options/dependent", methods=["GET"])
+def lay_lua_chon_phu_thuoc():
+    cot_lien_ket = [
+        "dong_xe", "so_cho_ngoi", "kieu_dang", "nhien_lieu",
+        "dung_tich_dong_co", "hop_so", "dan_dong", "so_cua", "xuat_xu"
+    ]
+    du_lieu_loc = DU_LIEU_XE
+    hang_xe = request.args.get("hang_xe", "").strip()
+    dong_xe = request.args.get("dong_xe", "").strip()
+
+    if hang_xe and "hang_xe" in du_lieu_loc.columns:
+        du_lieu_loc = du_lieu_loc[
+            du_lieu_loc["hang_xe"].astype(str) == hang_xe
+        ]
+
+    if dong_xe and "dong_xe" in du_lieu_loc.columns:
+        du_lieu_theo_dong = du_lieu_loc[
+            du_lieu_loc["dong_xe"].astype(str) == dong_xe
+        ]
+        if not du_lieu_theo_dong.empty:
+            du_lieu_loc = du_lieu_theo_dong
+
+    ket_qua = {}
+    for cot in cot_lien_ket:
+        if cot not in du_lieu_loc.columns:
+            ket_qua[cot] = []
+            continue
+
+        gia_tri = du_lieu_loc[cot].dropna()
+        if cot in ["so_cho_ngoi", "dung_tich_dong_co", "so_cua"]:
+            gia_tri = pd.to_numeric(gia_tri, errors="coerce").dropna()
+            ket_qua[cot] = sorted(
+                {float(x) for x in gia_tri.tolist()}
+            )
+        else:
+            ket_qua[cot] = sorted(
+                {
+                    str(x).strip()
+                    for x in gia_tri.tolist()
+                    if str(x).strip() and str(x).strip() != "-"
+                },
+                key=str.casefold
+            )
+
+    return jsonify(ket_qua)
+
+
 # --------------------------------------------------
 # API DU DOAN GIA
 # --------------------------------------------------
@@ -175,12 +223,12 @@ def kiem_tra_gia_rao():
         gia_du_doan = ket_qua["gia_du_doan"]
         gia_thap, gia_cao = ket_qua["khoang_tham_khao"]
 
-        if gia_rao < gia_thap:
-            danh_gia = "Thấp hơn khoảng giá tham khảo"
-        elif gia_rao > gia_cao:
-            danh_gia = "Cao hơn khoảng giá tham khảo"
+        if gia_rao < gia_du_doan:
+            danh_gia = "Thấp hơn giá mô hình dự đoán"
+        elif gia_rao > gia_du_doan:
+            danh_gia = "Cao hơn giá mô hình dự đoán"
         else:
-            danh_gia = "Nằm trong khoảng giá tham khảo"
+            danh_gia = "Bằng giá mô hình dự đoán"
 
         return jsonify({
             "gia_rao": gia_rao,
@@ -238,28 +286,47 @@ def tao_bieu_do_phan_bo(du_lieu):
     if gia.empty:
         return []
 
-    moc_gia = [
-        0, 200_000_000, 400_000_000, 600_000_000,
-        800_000_000, 1_000_000_000, 1_200_000_000,
-        1_400_000_000, 1_600_000_000, 1_800_000_000,
-        2_000_000_000, 5_000_000_000, 10_000_000_000
-    ]
+    moc_duoi = float(gia.quantile(0.05))
+    moc_tren = float(gia.quantile(0.95))
 
-    ket_qua = []
-    for dau, cuoi in zip(moc_gia[:-1], moc_gia[1:]):
+    if moc_tren <= moc_duoi:
+        return [{
+            "tu": moc_duoi,
+            "den": moc_tren,
+            "so_xe": int(gia.count()),
+            "loai": "toan_bo"
+        }]
+
+    ket_qua = [{
+        "tu": 0.0,
+        "den": moc_duoi,
+        "so_xe": int((gia < moc_duoi).sum()),
+        "loai": "duoi"
+    }]
+
+    edges = np.linspace(moc_duoi, moc_tren, 9)
+    for i in range(len(edges) - 1):
+        dau = float(edges[i])
+        cuoi = float(edges[i + 1])
+        if i == len(edges) - 2:
+            so_xe = int(((gia >= dau) & (gia <= cuoi)).sum())
+        else:
+            so_xe = int(((gia >= dau) & (gia < cuoi)).sum())
+
         ket_qua.append({
-            "tu": float(dau),
-            "den": float(cuoi),
-            "so_xe": int(((gia >= dau) & (gia < cuoi)).sum())
+            "tu": dau,
+            "den": cuoi,
+            "so_xe": so_xe,
+            "loai": "khoang"
         })
 
     ket_qua.append({
-        "tu": float(moc_gia[-1]),
+        "tu": moc_tren,
         "den": None,
-        "so_xe": int((gia >= moc_gia[-1]).sum())
+        "so_xe": int((gia > moc_tren).sum()),
+        "loai": "tren"
     })
     return ket_qua
-
 
 def tao_bang_theo_nhom(du_lieu, cot_nhom):
     ket_qua = []
@@ -317,13 +384,15 @@ def lua_chon_thong_ke():
 
 @app.route("/api/statistics", methods=["GET"])
 def thong_ke_thi_truong():
-    cot_loc = ["hang_xe", "tuoi_xe", "khu_vuc", "kieu_dang", "hop_so", "xuat_xu"]
+    cot_loc = [
+        "hang_xe", "tuoi_xe", "khu_vuc",
+        "kieu_dang", "hop_so", "xuat_xu"
+    ]
     du_lieu_loc = DU_LIEU_XE.copy()
     dieu_kien = []
 
     for cot in cot_loc:
         cac_gia_tri = request.args.getlist(cot)
-
         if not cac_gia_tri:
             continue
 
@@ -332,7 +401,6 @@ def thong_ke_thi_truong():
                 cac_gia_tri = [int(x) for x in cac_gia_tri]
             except ValueError:
                 return jsonify({"loi": "Giá trị tuổi xe không hợp lệ"}), 400
-
             du_lieu_loc = du_lieu_loc[du_lieu_loc[cot].isin(cac_gia_tri)]
         else:
             du_lieu_loc = du_lieu_loc[
@@ -349,6 +417,7 @@ def thong_ke_thi_truong():
         }[cot])
 
     tong_quan = tinh_chi_so(du_lieu_loc)
+    phan_bo = tao_bieu_do_phan_bo(du_lieu_loc)
 
     bang_hang = tao_bang_theo_nhom(du_lieu_loc, "hang_xe")
     bang_hang.sort(key=lambda x: x["so_xe"], reverse=True)
@@ -356,89 +425,141 @@ def thong_ke_thi_truong():
     bang_tuoi = tao_bang_theo_nhom(du_lieu_loc, "tuoi_xe")
     bang_tuoi.sort(key=lambda x: x["gia_tri"])
 
-    cot_nhom = "kieu_dang" if request.args.getlist("hang_xe") else "hang_xe"
-    ten_nhom = "kiểu dáng" if cot_nhom == "kieu_dang" else "hãng xe"
-
-    nhom = (
-        du_lieu_loc.groupby(cot_nhom)["gia_ban"]
-        .count()
-        .sort_values(ascending=False)
-        .head(10)
+    bang_kieu_dang = tao_bang_theo_nhom(du_lieu_loc, "kieu_dang")
+    bang_kieu_dang.sort(
+        key=lambda x: x["gia_trung_vi"],
+        reverse=True
     )
 
-    phan_tich_nhom = [
-        {"gia_tri": str(gia_tri), "so_xe": int(so_luong)}
-        for gia_tri, so_luong in nhom.items()
-    ]
+    du_lieu_tuoi = du_lieu_loc.copy()
+    du_lieu_tuoi["nhom_tuoi"] = pd.cut(
+        pd.to_numeric(du_lieu_tuoi["tuoi_xe"], errors="coerce"),
+        bins=[-1, 3, 7, 12, np.inf],
+        labels=["0–3 năm", "4–7 năm", "8–12 năm", "Trên 12 năm"]
+    )
+    bang_tuoi_nhom = tao_bang_theo_nhom(du_lieu_tuoi, "nhom_tuoi")
+    thu_tu_tuoi = {
+        "0–3 năm": 0,
+        "4–7 năm": 1,
+        "8–12 năm": 2,
+        "Trên 12 năm": 3
+    }
+    bang_tuoi_nhom.sort(
+        key=lambda x: thu_tu_tuoi.get(x["gia_tri"], 99)
+    )
 
-    phan_bo = tao_bieu_do_phan_bo(du_lieu_loc)
+    nguong_mau = 30
     insights = []
-    tong_so = len(du_lieu_loc)
+    tong_so = int(len(du_lieu_loc))
 
-    if tong_so:
-        ti_le = tong_so / len(DU_LIEU_XE) * 100 if len(DU_LIEU_XE) else 0
+    if tong_so == 0:
+        return jsonify({
+            "tong_quan": None,
+            "phan_bo_gia": [],
+            "bang_theo_hang": [],
+            "bang_theo_tuoi": [],
+            "bang_theo_kieu_dang": [],
+            "bang_theo_tuoi_nhom": [],
+            "insights": [],
+            "nguong_mau": nguong_mau,
+            "mo_ta_pham_vi": "Không có tin đăng phù hợp với điều kiện lọc."
+        })
+
+    ti_le = tong_so / len(DU_LIEU_XE) * 100 if len(DU_LIEU_XE) else 0
+    insights.append(
+        f"Phạm vi đang chọn có {tong_so:,} tin đăng, "
+        f"chiếm {ti_le:.1f}% tổng số tin trong bộ dữ liệu."
+    )
+
+    if tong_quan:
+        q1 = tong_quan["gia_p25"]
+        q3 = tong_quan["gia_p75"]
+        do_rong = q3 - q1
         insights.append(
-            f"Có {tong_so:,} tin đăng phù hợp, chiếm {ti_le:.1f}% tổng số tin trong tập dữ liệu."
+            f"50% tin đăng nằm trong khoảng {q1 / 1e9:.2f}–{q3 / 1e9:.2f} tỷ đồng "
+            f"(độ rộng {do_rong / 1e9:.2f} tỷ đồng). "
+            "Khoảng này phản ánh vùng giá phổ biến hơn so với chỉ nhìn giá thấp nhất và cao nhất."
         )
 
-        if bang_hang:
-            hang_dau = bang_hang[0]
-            insights.append(
-                f"{hang_dau['gia_tri']} là hãng có nhiều tin đăng nhất "
-                f"({hang_dau['so_xe']:,} tin, chiếm {hang_dau['so_xe']/tong_so*100:.1f}% trong phạm vi lọc)."
+    if phan_bo:
+        khoang_pho_bien = max(phan_bo, key=lambda x: x["so_xe"])
+        if khoang_pho_bien["loai"] == "duoi":
+            mo_ta = f"Dưới {khoang_pho_bien['den'] / 1e9:.2f} tỷ đồng"
+        elif khoang_pho_bien["loai"] == "tren":
+            mo_ta = f"Trên {khoang_pho_bien['tu'] / 1e9:.2f} tỷ đồng"
+        else:
+            mo_ta = (
+                f"{khoang_pho_bien['tu'] / 1e9:.2f}–"
+                f"{khoang_pho_bien['den'] / 1e9:.2f} tỷ đồng"
             )
+        ty_le_khoang = khoang_pho_bien["so_xe"] / tong_so * 100
+        insights.append(
+            f"Khoảng giá có nhiều tin nhất là {mo_ta}, "
+            f"gồm {khoang_pho_bien['so_xe']:,} tin ({ty_le_khoang:.1f}% phạm vi đang lọc)."
+        )
 
-        if phan_bo:
-            khoang = max(phan_bo, key=lambda x: x["so_xe"])
-            mo_ta_khoang = (
-                f"Trên {khoang['tu']/1e9:.0f} tỷ đồng"
-                if khoang["den"] is None
-                else f"{khoang['tu']/1e9:.2f}–{khoang['den']/1e9:.2f} tỷ đồng"
-            )
-            insights.append(
-                f"Khoảng giá có nhiều tin nhất là {mo_ta_khoang} "
-                f"với {khoang['so_xe']:,} tin đăng."
-            )
-
-        nhom_tuoi = [x for x in bang_tuoi if x["so_xe"] >= 10]
-        if nhom_tuoi:
-            tuoi_cao = max(nhom_tuoi, key=lambda x: x["gia_trung_vi"])
-            insights.append(
-                f"Nhóm xe {tuoi_cao['gia_tri']} năm có giá trung vị cao nhất "
-                f"trong các nhóm có ít nhất 10 tin ({tuoi_cao['gia_trung_vi']/1e9:.2f} tỷ đồng)."
-            )
-
-        if tong_quan and tong_quan["gia_trung_vi"] > 0:
+    hang_du_dieu_kien = [
+        x for x in bang_hang if x["so_xe"] >= nguong_mau
+    ]
+    if len(hang_du_dieu_kien) >= 2:
+        hang_cao = max(hang_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
+        hang_thap = min(hang_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
+        if hang_thap["gia_trung_vi"] > 0:
             chenhlech = (
-                tong_quan["gia_trung_binh"] / tong_quan["gia_trung_vi"] - 1
+                hang_cao["gia_trung_vi"] / hang_thap["gia_trung_vi"] - 1
             ) * 100
+            insights.append(
+                f"Trong các hãng có ít nhất {nguong_mau} tin, "
+                f"{hang_cao['gia_tri']} có giá trung vị cao nhất "
+                f"({hang_cao['gia_trung_vi'] / 1e9:.2f} tỷ), còn "
+                f"{hang_thap['gia_tri']} thấp nhất "
+                f"({hang_thap['gia_trung_vi'] / 1e9:.2f} tỷ). "
+                f"Mức chênh giữa hai nhóm là {chenhlech:.1f}%. "
+                "Đây là so sánh giá rao bán, không phải kết luận về chất lượng xe."
+            )
 
-            if abs(chenhlech) >= 10:
-                huong = "cao hơn" if chenhlech > 0 else "thấp hơn"
-                insights.append(
-                    f"Giá trung bình {huong} giá trung vị {abs(chenhlech):.1f}%, "
-                    "cho thấy một số tin có mức giá xa trung tâm có thể ảnh hưởng đến số trung bình."
-                )
-            else:
-                insights.append(
-                    "Giá trung bình và trung vị tương đối gần nhau trong phạm vi đang chọn."
-                )
+    kieu_du_dieu_kien = [
+        x for x in bang_kieu_dang if x["so_xe"] >= nguong_mau
+    ]
+    if len(kieu_du_dieu_kien) >= 2:
+        kieu_cao = max(kieu_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
+        kieu_thap = min(kieu_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
+        insights.append(
+            f"Theo kiểu dáng, nhóm {kieu_cao['gia_tri']} có giá trung vị "
+            f"{kieu_cao['gia_trung_vi'] / 1e9:.2f} tỷ đồng, trong khi "
+            f"{kieu_thap['gia_tri']} là {kieu_thap['gia_trung_vi'] / 1e9:.2f} tỷ đồng. "
+            f"Mỗi nhóm được xét đều có ít nhất {nguong_mau} tin đăng."
+        )
+
+    tuoi_du_dieu_kien = [
+        x for x in bang_tuoi_nhom if x["so_xe"] >= nguong_mau
+    ]
+    if len(tuoi_du_dieu_kien) >= 2:
+        tuoi_cao = max(tuoi_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
+        tuoi_thap = min(tuoi_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
+        insights.append(
+            f"So sánh theo nhóm tuổi xe: {tuoi_cao['gia_tri']} có giá trung vị "
+            f"{tuoi_cao['gia_trung_vi'] / 1e9:.2f} tỷ đồng; "
+            f"{tuoi_thap['gia_tri']} có giá trung vị "
+            f"{tuoi_thap['gia_trung_vi'] / 1e9:.2f} tỷ đồng. "
+            "Mối liên hệ này không khẳng định tuổi xe là nguyên nhân duy nhất làm thay đổi giá."
+        )
 
     return jsonify({
         "tong_quan": tong_quan,
         "phan_bo_gia": phan_bo,
-        "phan_tich_nhom": phan_tich_nhom,
-        "ten_nhom": ten_nhom,
         "bang_theo_hang": bang_hang,
         "bang_theo_tuoi": bang_tuoi,
+        "bang_theo_kieu_dang": bang_kieu_dang,
+        "bang_theo_tuoi_nhom": bang_tuoi_nhom,
         "insights": insights,
+        "nguong_mau": nguong_mau,
         "mo_ta_pham_vi": (
-            "Toàn bộ thị trường"
+            "Toàn bộ thị trường tin đăng"
             if not dieu_kien
             else "Đang lọc theo: " + ", ".join(dieu_kien)
         )
     })
-
 
 if __name__ == "__main__":
     app.run(debug=True)
