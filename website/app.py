@@ -75,6 +75,66 @@ def kiem_tra_gioi_han_dau_vao(thong_tin):
     return True
 
 
+def kiem_tra_to_hop_dac_trung(thong_tin):
+    hang_xe = str(thong_tin.get("hang_xe") or "").strip()
+    dong_xe = str(thong_tin.get("dong_xe") or "").strip()
+
+    if not hang_xe:
+        return True
+
+    du_lieu_loc = DU_LIEU_XE[
+        DU_LIEU_XE["hang_xe"].astype(str) == hang_xe
+    ]
+    if du_lieu_loc.empty:
+        raise ValueError("Hãng xe không có trong dữ liệu tham chiếu")
+
+    if dong_xe:
+        du_lieu_theo_dong = du_lieu_loc[
+            du_lieu_loc["dong_xe"].astype(str) == dong_xe
+        ]
+        if du_lieu_theo_dong.empty:
+            raise ValueError("Dòng xe không phù hợp với hãng xe đã chọn")
+        du_lieu_loc = du_lieu_theo_dong
+
+    cot_so = ["so_cho_ngoi", "dung_tich_dong_co", "so_cua"]
+    ten_cot = {
+        "so_cho_ngoi": "Số chỗ ngồi",
+        "kieu_dang": "Kiểu dáng",
+        "nhien_lieu": "Nhiên liệu",
+        "dung_tich_dong_co": "Dung tích động cơ",
+        "hop_so": "Hộp số",
+        "dan_dong": "Dẫn động",
+        "so_cua": "Số cửa",
+        "xuat_xu": "Xuất xứ"
+    }
+
+    for cot, ten in ten_cot.items():
+        gia_tri = thong_tin.get(cot)
+        if gia_tri is None or gia_tri == "" or cot not in du_lieu_loc.columns:
+            continue
+
+        if cot in cot_so:
+            try:
+                gia_tri_so = float(gia_tri)
+            except (TypeError, ValueError):
+                raise ValueError(f"{ten} không hợp lệ")
+            cac_gia_tri = pd.to_numeric(
+                du_lieu_loc[cot],
+                errors="coerce"
+            ).dropna().to_numpy()
+            hop_le = bool(np.isclose(cac_gia_tri, gia_tri_so, atol=1e-6).any())
+        else:
+            cac_gia_tri = set(
+                du_lieu_loc[cot].dropna().astype(str).str.strip().tolist()
+            )
+            hop_le = str(gia_tri).strip() in cac_gia_tri
+
+        if not hop_le:
+            raise ValueError(f"{ten} không phù hợp với hãng hoặc dòng xe đã chọn")
+
+    return True
+
+
 # Nap mo hinh mot lan khi khoi dong website
 du_doan.tai_mo_hinh()
 
@@ -177,6 +237,7 @@ def du_doan_gia_xe():
 
     try:
         kiem_tra_gioi_han_dau_vao(thong_tin)
+        kiem_tra_to_hop_dac_trung(thong_tin)
         ket_qua = du_doan.du_doan_gia(thong_tin)
 
         return jsonify({
@@ -218,6 +279,7 @@ def kiem_tra_gia_rao():
             raise ValueError("Giá rao bán không được vượt quá 100 tỷ đồng")
 
         kiem_tra_gioi_han_dau_vao(thong_tin)
+        kiem_tra_to_hop_dac_trung(thong_tin)
         ket_qua = du_doan.du_doan_gia(thong_tin)
 
         gia_du_doan = ket_qua["gia_du_doan"]
