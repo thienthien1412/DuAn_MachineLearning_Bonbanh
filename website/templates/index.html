@@ -2332,7 +2332,7 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
     const valueAxis=horizontal ? options.scales.x : options.scales.y;
     valueAxis.title={
         display:true,
-        text:laGia ? "Giá trung vị (tỷ đồng)" : "Số tin đăng",
+        text:laGia ? "Giá rao bán trung bình (tỷ đồng)" : "Số tin đăng",
         color:"#607789",
         font:{family:"Be Vietnam Pro",size:10,weight:"600"}
     };
@@ -2381,8 +2381,13 @@ function drawLine(id,labels,values,label,color=CHART_COLORS.age) {
     gradient.addColorStop(1,"rgba(24,165,138,.015)");
     const options=chartBaseOptions();
     options.plugins.tooltip.callbacks.label=context=>
-        " "+label+": "+compactChartValue(context.parsed.y);
-    options.scales.y={...options.scales.y,beginAtZero:false};
+        " "+label+": "+Number(context.parsed.y).toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2})+" tỷ đồng";
+    options.scales.y={
+        ...options.scales.y,
+        beginAtZero:false,
+        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#607789",font:{family:"Be Vietnam Pro",size:10,weight:"600"}},
+        ticks:{...options.scales.y.ticks,callback:value=>Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})}
+    };
     charts[id]=new Chart(canvas,{
         type:"line",
         data:{
