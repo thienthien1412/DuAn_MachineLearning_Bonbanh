@@ -539,15 +539,15 @@ def thong_ke_thi_truong():
 
         if "kieu_dang" not in cac_chieu_loc:
             them_so_sanh(bang_kieu_dang,1,"Giá trung vị khác nhau theo kiểu dáng","Kiểu dáng")
-        if "tuoi_xe" not in cac_chieu_loc:
-            nhom=[x for x in bang_tuoi_nhom if x["so_xe"]>=nguong_mau and x["gia_trung_vi"]>0]
+        if "nam_san_xuat" not in cac_chieu_loc:
+            nhom=[x for x in bang_nam if x["so_xe"]>=nguong_mau and x["gia_trung_binh"]>0]
             if len(nhom)>=2:
-                nhom.sort(key=lambda x:thu_tu_tuoi.get(x["gia_tri"],99))
-                tre,lau=nhom[0],nhom[-1]
-                chenhlech=abs(tre["gia_trung_vi"]/lau["gia_trung_vi"]-1)*100
-                ung_vien.append({"priority":2,"title":"Giá trung vị khác nhau giữa các nhóm tuổi xe","details":[
-                    f"Nhóm {tre['gia_tri']} có giá trung vị {tre['gia_trung_vi']/1e9:.2f} tỷ đồng.",
-                    f"So với nhóm {lau['gia_tri']}, mức trung vị chênh lệch khoảng {chenhlech:.1f}%."
+                nhom.sort(key=lambda x:x["gia_trung_binh"])
+                cao,thap=nhom[-1],nhom[0]
+                chenhlech=(cao["gia_trung_binh"]/thap["gia_trung_binh"]-1)*100
+                ung_vien.append({"priority":2,"title":"Giá rao bán trung bình khác nhau theo năm sản xuất","details":[
+                    f"Xe sản xuất năm {cao['gia_tri']} có giá rao bán trung bình {cao['gia_trung_binh']/1e9:.2f} tỷ đồng.",
+                    f"Mức này cao hơn xe sản xuất năm {thap['gia_tri']} khoảng {chenhlech:.1f}%."
                 ]})
         if "hang_xe" not in cac_chieu_loc:
             nhom=[x for x in bang_hang if x["so_xe"]>=nguong_mau and x["gia_trung_vi"]>0]
