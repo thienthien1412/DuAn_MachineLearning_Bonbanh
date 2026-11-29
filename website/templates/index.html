@@ -2006,6 +2006,182 @@ tbody tr:hover {background:#173149}
 }
 /* ===== END AUTOGIA DARK TECH THEME ===== */
 
+
+/* ===== AUTOGIA MODERN TECH / CYAN VISUAL REFRESH ===== */
+:root{
+  --navy:#17364d;
+  --blue:#087f9b;
+  --blue2:#13a9bd;
+  --pale:#e8f7f9;
+  --bg:#f5f9fb;
+  --text:#294657;
+  --muted:#718894;
+  --border:#dce9ee;
+  --accent:#19b8c8;
+  --shadow:0 12px 30px rgba(24,67,87,.055);
+}
+html{background:#f5f9fb}
+body{
+  color:#294657;
+  background:
+    radial-gradient(ellipse 720px 360px at 5% 0%,rgba(41,183,198,.075),transparent 72%),
+    radial-gradient(ellipse 650px 380px at 100% 10%,rgba(73,155,204,.055),transparent 72%),
+    #f5f9fb;
+  background-attachment:fixed;
+}
+body:before{opacity:.10;background-size:48px 48px;mask-image:linear-gradient(180deg,rgba(0,0,0,.45),transparent 65%)}
+body:after{display:none}
+.navbar{
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid #e0ebef;
+  box-shadow:0 4px 18px rgba(23,65,83,.045);
+  backdrop-filter:blur(12px);
+}
+.brand-icon{
+  background:linear-gradient(145deg,#087f9b,#22b9c8);
+  box-shadow:0 5px 13px rgba(8,127,155,.16);
+}
+.nav-links a{color:#526c7b}
+.nav-links a:hover,.nav-links a.active{
+  color:#087f9b;
+  background:#e8f7f9;
+}
+.nav-links a.active:after{background:#18b5c4}
+.container{position:relative}
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#e9f6f8;
+  background-image:
+    linear-gradient(90deg,rgba(244,251,252,.99) 0%,rgba(239,249,251,.96) 38%,rgba(235,247,250,.78) 58%,rgba(232,246,249,.12) 100%),
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85');
+  background-size:cover;
+  background-position:center, right 56%;
+  border:1px solid #d6eaee;
+  box-shadow:0 14px 34px rgba(25,91,111,.075);
+}
+.hero:before{display:none}
+.hero:after{display:none}
+.hero-content{max-width:620px}
+.hero .eyebrow{color:#07869e!important;letter-spacing:1.5px}
+.hero h1{color:#173d53!important}
+.hero p{color:#4d6c7b!important}
+.button{
+  background:#0795ad;
+  color:#fff;
+  border:1px solid #0795ad;
+  box-shadow:0 5px 13px rgba(7,149,173,.14);
+}
+.button:hover{background:#087f9b;border-color:#087f9b;box-shadow:0 7px 17px rgba(7,127,155,.18)}
+.button.secondary{background:#e9f7f9;color:#087f9b;border-color:#d4edf0}
+.page-heading{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#eaf6f8;
+  border:1px solid #d8eaee;
+  box-shadow:0 12px 28px rgba(25,91,111,.06);
+}
+.page-heading:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:1;
+  background-image:
+    linear-gradient(90deg,rgba(241,250,251,.99) 0%,rgba(238,249,250,.96) 48%,rgba(232,246,249,.48) 100%),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85');
+  background-size:cover;
+  background-position:center,right 54%;
+}
+.page-heading h1{color:#173d53!important}
+.page-heading .subtitle{color:#4f6f7e!important}
+.page-heading .eyebrow{color:#07869e!important}
+/* Statistics gets a data-led illustration rather than another car photograph. */
+#page-stats .page-heading{
+  background:
+    radial-gradient(ellipse at 82% 45%,rgba(36,181,195,.13),transparent 36%),
+    linear-gradient(115deg,#eff9fa 0%,#eaf5f9 58%,#e5f3f7 100%);
+}
+#page-stats .page-heading:after{
+  opacity:.72;
+  background-image:
+    linear-gradient(90deg,rgba(239,249,250,.98) 0%,rgba(237,248,250,.91) 46%,rgba(231,245,248,.28) 100%),
+    repeating-linear-gradient(0deg,rgba(35,132,157,.09) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(90deg,rgba(35,132,157,.08) 0 1px,transparent 1px 34px),
+    linear-gradient(90deg,transparent 0 68%,rgba(15,160,180,.10) 68% 70%,transparent 70% 74%,rgba(15,160,180,.16) 74% 76%,transparent 76% 80%,rgba(15,160,180,.22) 80% 82%,transparent 82% 86%,rgba(15,160,180,.13) 86% 88%,transparent 88%);
+  background-size:auto,auto,auto,100% 72%;
+  background-position:center,center,center,right center;
+  background-repeat:no-repeat,repeat,repeat,no-repeat;
+}
+.card,.result-panel,.shortcut,.kpi{
+  border-color:#deeaee;
+  box-shadow:0 10px 26px rgba(27,75,94,.045);
+}
+.card{background:#fff}
+.card-title{color:#173d53}
+.card-title .symbol,.kpi-icon,.shortcut-icon{
+  background:#e9f7f9!important;
+  color:#078da5!important;
+}
+.field-section-basic{background:#f0fafb;border-color:#d9edf0}
+.field-section-extra{background:#f7fafb;border-color:#e3ecef}
+.section-label{color:#07869e;border-color:#dfebee}
+.field input,.field select,#asking-price{
+  border-color:#d7e5e9;
+  color:#294657;
+}
+.field input:focus,.field select:focus,#asking-price:focus{
+  border-color:#13a8ba;
+  box-shadow:0 0 0 3px rgba(19,168,186,.10);
+}
+.result-panel{
+  background:linear-gradient(145deg,#fff 0%,#f3fafb 100%);
+  border-color:#dcebef;
+}
+.result-price{
+  background:linear-gradient(115deg,#e5f6f8,#e9f3fa);
+  border:1px solid #d5eaee;
+}
+.result-price span{color:#587887}
+.result-price strong{color:#087f9b}
+.metric{border-color:#e0ebef}
+.metric strong{color:#173d53}
+.shortcut{border-left:3px solid #25b7c5}
+.shortcut:hover{border-color:#0b9bb2}
+.kpi{background:#fff!important;border-color:#dce9ee!important}
+.kpi:after{border-color:rgba(17,163,181,.08);box-shadow:0 0 0 14px rgba(17,163,181,.018)}
+.kpi-icon{box-shadow:none}
+.kpi-label{color:#718894!important}
+.kpi-value{color:#173d53!important}
+.insight-panel{background:linear-gradient(125deg,#fff,#f3fafb)!important;border-color:#dcebef!important}
+.insight-kicker,.insight-number{color:#078da5!important}
+.chart-card{background:#fff;border-color:#e0eaee}
+.chart-card .card-title{color:#173d53}
+.chart-card .card-title:before{background:#19b8c8!important}
+.chart-description{color:#718894}
+th{background:#eff7f9;color:#456574}
+td{color:#355364}
+tbody tr:hover{background:#f4fafb}
+.table-tools input{border-color:#d7e5e9;background:#fff}
+.footer{background:rgba(255,255,255,.82);color:#82949e;border-top:1px solid #e1ebee}
+@media(max-width:700px){
+  body{background-attachment:scroll}
+  .hero{
+    background-image:
+      linear-gradient(90deg,rgba(241,250,251,.98) 0%,rgba(239,249,250,.91) 55%,rgba(235,247,249,.55) 100%),
+      url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80');
+    background-position:center,right center;
+  }
+  .page-heading:after{background-position:center,right center}
+  #page-stats .page-heading:after{background-position:center,right center}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.button,.shortcut{transition:none!important}
+}
+/* ===== END MODERN TECH / CYAN VISUAL REFRESH ===== */
+
 </style>
 </head>
 
@@ -2897,10 +3073,10 @@ function destroyChart(id) {
 }
 
 const CHART_COLORS = {
-    price:"#08a6b5",
-    count:"#3478e5",
-    median:"#f0a43a",
-    age:"#18a58a"
+    price:"#10a9bd",
+    count:"#286d91",
+    median:"#20b8c8",
+    age:"#168fa5"
 };
 let TABLE_ROWS = {make:[],age:[]};
 
@@ -2941,13 +3117,13 @@ function chartBaseOptions() {
             x:{
                 grid:{display:false},
                 border:{display:false},
-                ticks:{color:"#a9c0d0",font:{family:"Be Vietnam Pro",size:12},padding:7}
+                ticks:{color:"#718b98",font:{family:"Be Vietnam Pro",size:12},padding:7}
             },
             y:{
                 beginAtZero:true,
                 grid:{color:"rgba(148,170,188,.17)",drawTicks:false},
                 border:{display:false},
-                ticks:{color:"#a9c0d0",font:{family:"Be Vietnam Pro",size:12},padding:8}
+                ticks:{color:"#718b98",font:{family:"Be Vietnam Pro",size:12},padding:8}
             }
         }
     };
@@ -2983,7 +3159,7 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
     valueAxis.title={
         display:true,
         text:laGia ? "Giá rao bán trung bình (tỷ đồng)" : "Số tin đăng",
-        color:"#b4c8d7",
+        color:"#5c7887",
         font:{family:"Be Vietnam Pro",size:12,weight:"600"}
     };
     valueAxis.ticks.callback=value=>laGia
@@ -2996,7 +3172,7 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
         options.scales.x.title={
             display:true,
             text:"Khoảng giá rao bán",
-            color:"#b4c8d7",
+            color:"#5c7887",
             font:{family:"Be Vietnam Pro",size:12,weight:"600"}
         };
     }
@@ -3027,20 +3203,20 @@ function drawLine(id,labels,values,label,color=CHART_COLORS.age) {
     const canvas=$(id);
     const ctx=canvas.getContext("2d");
     const gradient=ctx.createLinearGradient(0,0,0,canvas.clientHeight||260);
-    gradient.addColorStop(0,"rgba(24,165,138,.22)");
-    gradient.addColorStop(1,"rgba(24,165,138,.015)");
+    gradient.addColorStop(0,"rgba(16,169,189,.20)");
+    gradient.addColorStop(1,"rgba(16,169,189,.015)");
     const options=chartBaseOptions();
     options.plugins.tooltip.callbacks.label=context=>
         " "+label+": "+Number(context.parsed.y).toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2})+" tỷ đồng";
     options.scales.y={
         ...options.scales.y,
         beginAtZero:false,
-        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#b4c8d7",font:{family:"Be Vietnam Pro",size:12,weight:"600"}},
+        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#5c7887",font:{family:"Be Vietnam Pro",size:12,weight:"600"}},
         ticks:{...options.scales.y.ticks,callback:value=>Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})}
     };
     options.scales.x={
         ...options.scales.x,
-        title:{display:true,text:"Năm sản xuất",color:"#b4c8d7",font:{family:"Be Vietnam Pro",size:12,weight:"600"}}
+        title:{display:true,text:"Năm sản xuất",color:"#5c7887",font:{family:"Be Vietnam Pro",size:12,weight:"600"}}
     };
     charts[id]=new Chart(canvas,{
         type:"line",
