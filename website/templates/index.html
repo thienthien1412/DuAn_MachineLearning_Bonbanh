@@ -3457,6 +3457,94 @@ tbody tr:hover{background:#f4fafb!important}
   #page-stats #clear-dashboard-filters{width:100%!important;justify-self:stretch!important}
 }
 
+
+/* ===== MARKET INSIGHTS: STRONGER VISUAL HIERARCHY ===== */
+#page-stats .insight-panel{
+  padding:27px;
+  border:1px solid #d6e3ed;
+  border-top:4px solid #2b7892;
+  background:linear-gradient(135deg,#ffffff 0%,#f4f9fc 100%);
+  box-shadow:0 10px 26px rgba(24,58,84,.08);
+}
+#page-stats .insight-heading{margin-bottom:20px;gap:14px}
+#page-stats .insight-kicker{
+  display:inline-block;
+  color:#176b83;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.8px;
+  margin-bottom:5px;
+}
+#page-stats .insight-heading h2{
+  color:#173b58;
+  font-size:21px;
+  line-height:1.4;
+  font-weight:800;
+}
+#page-stats .insight-live{
+  font-size:11px;
+  font-weight:700;
+  padding:8px 12px;
+  border:1px solid #cce9df;
+}
+#page-stats .insight-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+#page-stats .insight-item{
+  display:block;
+  min-height:132px;
+  padding:18px 19px;
+  border:1px solid #d9e5ed;
+  border-left:4px solid #4c91ad;
+  border-radius:10px;
+  background:linear-gradient(145deg,#fff 0%,#f7fafc 100%);
+  box-shadow:0 5px 14px rgba(25,58,82,.055);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+#page-stats .insight-item:nth-child(2){border-left-color:#d39a52;background:linear-gradient(145deg,#fff 0%,#fffaf3 100%)}
+#page-stats .insight-item:nth-child(3){border-left-color:#4b9b83;background:linear-gradient(145deg,#fff 0%,#f3faf7 100%)}
+#page-stats .insight-item:nth-child(4){border-left-color:#8b7bc1;background:linear-gradient(145deg,#fff 0%,#f8f6fc 100%)}
+#page-stats .insight-item:hover{
+  transform:translateY(-2px);
+  border-color:#bdcfdd;
+  box-shadow:0 9px 20px rgba(25,58,82,.09);
+}
+#page-stats .insight-item .insight-title{
+  margin:0 0 10px;
+  color:#183b56;
+  font-size:15px;
+  line-height:1.5;
+  font-weight:800;
+}
+#page-stats .insight-item ul{
+  margin:0;
+  padding-left:19px;
+  color:#42596c;
+}
+#page-stats .insight-item li{
+  padding-left:2px;
+  font-size:13px;
+  line-height:1.75;
+}
+#page-stats .insight-item li+li{margin-top:5px}
+#page-stats .insight-empty{
+  padding:16px;
+  border:1px dashed #cbd9e3;
+  border-radius:9px;
+  background:#f8fafc;
+  color:#536b7e;
+  font-size:13px;
+}
+@media(max-width:700px){
+  #page-stats .insight-panel{padding:19px}
+  #page-stats .insight-heading{align-items:flex-start;flex-direction:column}
+  #page-stats .insight-heading h2{font-size:19px}
+  #page-stats .insight-grid{grid-template-columns:1fr}
+  #page-stats .insight-item{min-height:0;padding:16px}
+}
+/* ===== END MARKET INSIGHTS REFINEMENT ===== */
+
 </style>
 </head>
 
