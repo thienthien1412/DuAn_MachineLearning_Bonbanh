@@ -3092,6 +3092,196 @@ tbody tr:hover{background:#f4fafb!important}
 }
 /* ===== END PRICE CHECK RESULT REFINEMENT ===== */
 
+
+/* ===== FINAL LAYOUT CORRECTION: PREDICTION + PRICE CHECK ===== */
+/* Trang dự đoán: giữ khoảng tham khảo gọn trong thẻ, không tràn ngang. */
+#page-home #prediction-result .prediction-range-card{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+}
+#page-home #prediction-result .prediction-range-heading{
+    position:static!important;
+    transform:none!important;
+    width:100%!important;
+    margin:0 0 8px!important;
+    line-height:1.45!important;
+}
+#page-home #prediction-result .prediction-range-value{
+    position:static!important;
+    transform:none!important;
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    margin:0 0 14px!important;
+    padding:0!important;
+    font-size:clamp(11px,1.15vw,15px)!important;
+    line-height:1.45!important;
+    letter-spacing:-.25px!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    text-align:left!important;
+}
+#page-home #prediction-result .prediction-range-points{
+    position:static!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:10px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+}
+#page-home #prediction-result .prediction-range-points>div{
+    position:static!important;
+    transform:none!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:70px!important;
+    padding:11px 12px!important;
+    text-align:left!important;
+    white-space:normal!important;
+}
+#page-home #prediction-result .prediction-range-points span{
+    position:static!important;
+    display:block!important;
+    transform:none!important;
+    margin:0 0 6px!important;
+    font-size:10px!important;
+    line-height:1.35!important;
+    white-space:normal!important;
+}
+#page-home #prediction-result .prediction-range-points strong{
+    position:static!important;
+    display:block!important;
+    transform:none!important;
+    max-width:100%!important;
+    font-size:clamp(11px,1vw,13px)!important;
+    line-height:1.4!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    text-align:left!important;
+}
+@media(max-width:560px){
+    #page-home #prediction-result .prediction-range-card{padding:13px!important}
+    #page-home #prediction-result .prediction-range-value{font-size:12px!important}
+    #page-home #prediction-result .prediction-range-points{gap:8px!important}
+    #page-home #prediction-result .prediction-range-points>div{min-height:66px!important;padding:9px!important}
+    #page-home #prediction-result .prediction-range-points strong{font-size:11px!important}
+}
+
+/* Trang kiểm tra giá: bốn ô có kích thước đồng đều, không để ô chênh lệch chiếm cả hàng. */
+#page-check #check-result .result-metrics{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:12px!important;
+}
+#page-check #check-result .result-metrics .metric,
+#page-check #check-result .result-metrics .metric-wide{
+    grid-column:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:104px!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:flex-start!important;
+    padding:15px 16px!important;
+    overflow:hidden!important;
+}
+#page-check #check-result .result-metrics .metric span{
+    display:block!important;
+    width:100%!important;
+    min-height:0!important;
+    margin:0 0 8px!important;
+    font-size:11px!important;
+    line-height:1.4!important;
+}
+#page-check #check-result .result-metrics .metric strong{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    font-size:clamp(12px,1.15vw,16px)!important;
+    line-height:1.4!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+}
+#page-check #check-result #check-range{
+    font-size:clamp(10px,.95vw,13px)!important;
+    line-height:1.45!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+}
+#page-check #check-result #check-percent{
+    display:block!important;
+    max-width:100%!important;
+    margin-top:6px!important;
+    font-size:10px!important;
+    line-height:1.4!important;
+    overflow-wrap:anywhere!important;
+}
+@media(max-width:560px){
+    #page-check #check-result .result-metrics{gap:9px!important}
+    #page-check #check-result .result-metrics .metric,
+    #page-check #check-result .result-metrics .metric-wide{
+        min-height:96px!important;
+        padding:12px 11px!important;
+    }
+    #page-check #check-result .result-metrics .metric strong{font-size:13px!important}
+    #page-check #check-result #check-range{font-size:10px!important}
+}
+
+/* Thanh đối chiếu: bảng màu sáng, dịu và dễ phân biệt hơn. */
+#page-check #check-result .range-track{
+    background:#f0f5f7!important;
+    border:1px solid #dce8ed!important;
+}
+#page-check #check-result .range-reference-band{
+    background:rgba(103,190,201,.38)!important;
+    border:1px solid rgba(74,164,179,.52)!important;
+}
+#page-check #check-result .range-marker-asking{
+    background:#e0aa55!important;
+    box-shadow:0 0 0 1px #c28d3e,0 2px 5px rgba(70,87,99,.13)!important;
+}
+#page-check #check-result .range-marker-predicted{
+    background:#39a9bd!important;
+    box-shadow:0 0 0 1px #3197aa,0 2px 5px rgba(40,111,126,.14)!important;
+}
+#page-check #check-result .range-price-label{
+    color:#9b6c2c!important;
+    border-color:#f0dfc4!important;
+    background:#fffdf9!important;
+}
+#page-check #check-result .range-predicted-label{
+    color:#287f91!important;
+    border-color:#d4e9ed!important;
+    background:#fbfeff!important;
+}
+#page-check #check-result .legend-asking{background:#e0aa55!important}
+#page-check #check-result .legend-predicted{background:#39a9bd!important}
+#page-check #check-result .legend-reference{
+    background:rgba(103,190,201,.38)!important;
+    border-color:rgba(74,164,179,.52)!important;
+}
+/* ===== END FINAL LAYOUT CORRECTION ===== */
+
 </style>
 </head>
 
