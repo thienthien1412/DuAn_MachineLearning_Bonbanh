@@ -1519,11 +1519,9 @@ body:after{
                         <strong id="check-percent">--</strong>
                     </div>
                 </div>
-                <div class="comparison-guide">
-                    <strong>Hướng dẫn đọc kết quả</strong>
-                    <p>Giá mô hình dự đoán là mức giá ước tính từ đặc điểm xe đã nhập. Mức chênh lệch được tính bằng giá rao bán trừ giá dự đoán; tỷ lệ chênh lệch lấy giá dự đoán làm mốc.</p>
-                    <p>Tỷ lệ dương nghĩa là giá rao cao hơn mức mô hình ước tính; tỷ lệ âm nghĩa là thấp hơn. Khoảng tham khảo cho biết vùng giá mô hình đưa ra kèm kết quả, không phải khoảng giá giao dịch đã được xác nhận.</p>
-                    <p>Hãy dùng kết quả như một nguồn tham khảo khi xem xét tin đăng. Tình trạng thực tế, lịch sử sử dụng và các yếu tố chưa được nhập có thể khiến giá phù hợp khác với ước tính.</p>
+                <div class="comparison-guide" id="price-advice">
+                    <strong id="price-advice-title">Nhận xét và gợi ý về mức giá</strong>
+                    <p id="price-advice-text">Sau khi đối chiếu, hệ thống sẽ nhận xét mức giá hiện tại và gợi ý điều chỉnh phù hợp.</p>
                 </div>
                 <div class="range-section">
                     <div class="range-heading">
@@ -2085,14 +2083,51 @@ $("check-form").addEventListener("submit",async e=>{
             : "Chưa có dữ liệu";
 
         const assessment=$("assessment");
-        assessment.textContent=data.danh_gia || "Đã hoàn tất đối chiếu";
-        assessment.className="assessment good";
+        const adviceTitle=$("price-advice-title");
+        const adviceText=$("price-advice-text");
+        const tyLe=Number(data.ty_le_chenh_lech);
+        const trongKhoang=low!=null && high!=null && asking>=Number(low) && asking<=Number(high);
+        const phanTram=Math.abs(tyLe);
+        if(!Number.isFinite(tyLe)) {
+            assessment.textContent="Chưa đủ cơ sở để nhận xét mức giá";
+            assessment.className="assessment";
+            adviceTitle.textContent="Chưa thể đưa ra gợi ý";
+            adviceText.textContent="Hệ thống chưa xác định được tỷ lệ chênh lệch hợp lệ. Bạn có thể kiểm tra lại thông tin xe và mức giá đã nhập.";
+        } else if(tyLe <= -10) {
+            assessment.textContent="Giá rao đang thấp hơn đáng kể so với mức mô hình ước tính";
+            assessment.className="assessment good";
+            adviceTitle.textContent="Gợi ý điều chỉnh giá";
+            adviceText.textContent="Mức giá hiện tại thấp hơn khoảng "+phanTram.toFixed(1).replace(".",",")+"% so với giá mô hình dự đoán."
+                +(trongKhoang?" Dù vẫn nằm trong khoảng tham khảo, giá rao đang nghiêng về phía thấp. ":" ")
+                +"Nếu bạn đang bán và không cần bán gấp, có thể cân nhắc nâng giá từng bước, đồng thời tham khảo thêm các tin cùng dòng xe, đời xe và tình trạng trước khi chốt mức mới.";
+        } else if(tyLe < -3) {
+            assessment.textContent="Giá rao đang thấp hơn nhẹ so với mức mô hình ước tính";
+            assessment.className="assessment good";
+            adviceTitle.textContent="Gợi ý điều chỉnh giá";
+            adviceText.textContent="Giá rao thấp hơn "+phanTram.toFixed(1).replace(".",",")+"% so với mức mô hình dự đoán. Đây có thể là lợi thế nếu muốn thu hút người mua; nếu không cần bán nhanh, bạn có thể cân nhắc tăng nhẹ sau khi đối chiếu các xe tương tự.";
+        } else if(tyLe <= 3) {
+            assessment.textContent="Giá rao đang tương đối sát với mức mô hình ước tính";
+            assessment.className="assessment good";
+            adviceTitle.textContent="Gợi ý về mức giá";
+            adviceText.textContent="Chênh lệch chỉ khoảng "+phanTram.toFixed(1).replace(".",",")+"%, nên mức giá hiện tại nhìn chung đang gần với ước tính của mô hình."
+                +(trongKhoang?" Giá cũng nằm trong khoảng tham khảo. ":" ")
+                +"Bạn có thể giữ mức giá này và linh hoạt thương lượng tùy tình trạng xe, giấy tờ và nhu cầu bán.";
+        } else if(tyLe <= 10) {
+            assessment.textContent="Giá rao đang cao hơn nhẹ so với mức mô hình ước tính";
+            assessment.className="assessment warning";
+            adviceTitle.textContent="Gợi ý điều chỉnh giá";
+            adviceText.textContent="Giá rao cao hơn "+phanTram.toFixed(1).replace(".",",")+"% so với mức mô hình dự đoán. Nếu muốn tăng khả năng tiếp cận người mua, bạn có thể cân nhắc giảm nhẹ hoặc chuẩn bị thông tin về tình trạng, trang bị và lịch sử bảo dưỡng để giải thích mức giá.";
+        } else {
+            assessment.textContent="Giá rao đang cao hơn đáng kể so với mức mô hình ước tính";
+            assessment.className="assessment warning";
+            adviceTitle.textContent="Gợi ý điều chỉnh giá";
+            adviceText.textContent="Mức giá hiện tại cao hơn khoảng "+phanTram.toFixed(1).replace(".",",")+"% so với giá mô hình dự đoán."
+                +(trongKhoang?" Tuy vậy, mức giá vẫn nằm trong khoảng tham khảo của mô hình. ":" ")
+                +"Nếu ưu tiên bán trong thời gian hợp lý, hãy cân nhắc điều chỉnh giá về gần mặt bằng của các xe tương tự; nếu giữ giá cao, nên nêu rõ những ưu điểm thực tế của xe.";
+        }
 
-        const text=(data.danh_gia || "").toLowerCase();
-        if(text.includes("cao") || text.includes("đắt")) assessment.className="assessment warning";
-        else if(text.includes("thấp") || text.includes("rẻ")) assessment.className="assessment good";
-
-        $("check-warning").textContent=data.canh_bao || "Kết quả mang tính tham khảo.";
+        $("check-warning").textContent=(data.canh_bao || "Kết quả chỉ mang tính tham khảo, không phải giá giao dịch được xác nhận.")
+            +" Mức giá phù hợp còn phụ thuộc vào tình trạng thực tế, lịch sử sử dụng và khả năng thương lượng. Không nên điều chỉnh giá chỉ dựa vào một kết quả dự đoán.";
 
         const rangeVisual=$("range-visual");
         const predicted=Number(data.gia_du_doan);
