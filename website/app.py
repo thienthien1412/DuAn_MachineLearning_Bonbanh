@@ -531,35 +531,44 @@ def thong_ke_thi_truong():
             "mo_ta_pham_vi": "Không có tin đăng phù hợp với điều kiện lọc."
         })
 
-    ti_le = tong_so / len(DU_LIEU_XE) * 100 if len(DU_LIEU_XE) else 0
-    insights.append(
-        f"Phạm vi đang chọn có {tong_so:,} tin đăng, "
-        f"chiếm {ti_le:.1f}% tổng số tin trong bộ dữ liệu."
-    )
+    benchmark = tinh_chi_so(DU_LIEU_XE)
+    if tong_quan and benchmark:
+        gia_tv = tong_quan["gia_trung_vi"]
+        gia_tv_chung = benchmark["gia_trung_vi"]
+        chenhlech = (
+            (gia_tv - gia_tv_chung) / gia_tv_chung * 100
+            if gia_tv_chung else 0
+        )
+        huong = "cao hơn" if chenhlech > 0 else "thấp hơn"
+        if abs(chenhlech) < 0.05:
+            nhan_dinh = (
+                f"Trong phạm vi đang chọn có {tong_so:,} tin đăng. "
+                f"Giá rao bán trung vị đạt {gia_tv / 1e9:.2f} tỷ đồng, "
+                "gần tương đương mức trung vị của toàn bộ dữ liệu "
+                f"({gia_tv_chung / 1e9:.2f} tỷ đồng)."
+            )
+        else:
+            nhan_dinh = (
+                f"Trong phạm vi đang chọn có {tong_so:,} tin đăng, "
+                f"giá rao bán trung vị đạt {gia_tv / 1e9:.2f} tỷ đồng, "
+                f"{huong} {abs(chenhlech):.1f}% so với mức trung vị "
+                f"{gia_tv_chung / 1e9:.2f} tỷ đồng của toàn bộ dữ liệu. "
+                "Chênh lệch này cho thấy mặt bằng giá rao của nhóm đang lọc "
+                "khác biệt so với mặt bằng chung trong bộ dữ liệu."
+            )
+        insights.append(nhan_dinh)
 
-    if tong_quan:
         q1 = tong_quan["gia_p25"]
         q3 = tong_quan["gia_p75"]
+        do_rong = q3 - q1
+        ty_le_do_rong = do_rong / gia_tv * 100 if gia_tv else 0
         insights.append(
-            f"Giá rao bán trung vị là {tong_quan['gia_trung_vi'] / 1e9:.2f} tỷ đồng. "
-            f"50% tin đăng nằm trong khoảng {q1 / 1e9:.2f}–{q3 / 1e9:.2f} tỷ đồng."
-        )
-
-    if phan_bo:
-        khoang_pho_bien = max(phan_bo, key=lambda x: x["so_xe"])
-        if khoang_pho_bien["loai"] == "duoi":
-            mo_ta = f"Dưới {khoang_pho_bien['den'] / 1e9:.2f} tỷ đồng"
-        elif khoang_pho_bien["loai"] == "tren":
-            mo_ta = f"Trên {khoang_pho_bien['tu'] / 1e9:.2f} tỷ đồng"
-        else:
-            mo_ta = (
-                f"{khoang_pho_bien['tu'] / 1e9:.2f}–"
-                f"{khoang_pho_bien['den'] / 1e9:.2f} tỷ đồng"
-            )
-        ty_le_khoang = khoang_pho_bien["so_xe"] / tong_so * 100
-        insights.append(
-            f"Khoảng giá có nhiều tin đăng nhất là {mo_ta}, "
-            f"với {khoang_pho_bien['so_xe']:,} tin ({ty_le_khoang:.1f}%)."
+            f"Xét độ phân tán, 50% tin đăng ở giữa có giá từ "
+            f"{q1 / 1e9:.2f} đến {q3 / 1e9:.2f} tỷ đồng, "
+            f"tương ứng khoảng chênh {do_rong / 1e9:.2f} tỷ đồng "
+            f"(bằng {ty_le_do_rong:.1f}% giá trung vị). "
+            "Khoảng này càng rộng thì mức giá rao giữa các xe trong nhóm "
+            "càng phân tán; đây là mô tả dữ liệu, không phải mức giá giao dịch."
         )
 
     return jsonify({
