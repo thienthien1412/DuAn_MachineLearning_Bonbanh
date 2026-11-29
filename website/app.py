@@ -40,6 +40,13 @@ DU_LIEU_XE["tuoi_xe"] = pd.to_numeric(
     errors="coerce"
 )
 
+# Chuan hoa cot nam san xuat do du lieu xu ly co the dung ten cot chi tiet
+if "nam_san_xuat" not in DU_LIEU_XE.columns:
+    if "nam_san_xuat_ct" in DU_LIEU_XE.columns:
+        DU_LIEU_XE["nam_san_xuat"] = DU_LIEU_XE["nam_san_xuat_ct"]
+    else:
+        DU_LIEU_XE["nam_san_xuat"] = np.nan
+
 DU_LIEU_XE["nam_san_xuat"] = pd.to_numeric(
     DU_LIEU_XE["nam_san_xuat"],
     errors="coerce"
