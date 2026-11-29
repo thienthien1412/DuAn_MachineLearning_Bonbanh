@@ -40,6 +40,11 @@ DU_LIEU_XE["tuoi_xe"] = pd.to_numeric(
     errors="coerce"
 )
 
+DU_LIEU_XE["nam_san_xuat"] = pd.to_numeric(
+    DU_LIEU_XE["nam_san_xuat"],
+    errors="coerce"
+)
+
 DU_LIEU_XE = DU_LIEU_XE.dropna(
     subset=["gia_ban"]
 ).copy()
@@ -411,7 +416,7 @@ def tao_bang_theo_nhom(du_lieu, cot_nhom):
         ket_qua.append({
             "gia_tri": (
                 int(gia_tri)
-                if cot_nhom == "tuoi_xe"
+                if cot_nhom in ["tuoi_xe", "nam_san_xuat"]
                 else str(gia_tri)
             ),
             **chi_so
@@ -426,7 +431,7 @@ def tao_bang_theo_nhom(du_lieu, cot_nhom):
 
 @app.route("/api/statistics/options", methods=["GET"])
 def lua_chon_thong_ke():
-    cot_loc = ["hang_xe", "khu_vuc", "kieu_dang", "hop_so", "xuat_xu"]
+    cot_loc = ["hang_xe", "dong_xe", "khu_vuc"]
     lua_chon = {}
 
     for cot in cot_loc:
@@ -437,8 +442,8 @@ def lua_chon_thong_ke():
         else:
             lua_chon[cot] = []
 
-    lua_chon["tuoi_xe"] = sorted(
-        DU_LIEU_XE["tuoi_xe"].dropna().astype(int).unique().tolist()
+    lua_chon["nam_san_xuat"] = sorted(
+        DU_LIEU_XE["nam_san_xuat"].dropna().astype(int).unique().tolist()
     )
 
     return jsonify(lua_chon)
@@ -450,10 +455,7 @@ def lua_chon_thong_ke():
 
 @app.route("/api/statistics", methods=["GET"])
 def thong_ke_thi_truong():
-    cot_loc = [
-        "hang_xe", "tuoi_xe", "khu_vuc",
-        "kieu_dang", "hop_so", "xuat_xu"
-    ]
+    cot_loc = ["hang_xe", "dong_xe", "nam_san_xuat", "khu_vuc"]
     du_lieu_loc = DU_LIEU_XE.copy()
     dieu_kien = []
 
@@ -462,11 +464,11 @@ def thong_ke_thi_truong():
         if not cac_gia_tri:
             continue
 
-        if cot == "tuoi_xe":
+        if cot == "nam_san_xuat":
             try:
                 cac_gia_tri = [int(x) for x in cac_gia_tri]
             except ValueError:
-                return jsonify({"loi": "Giá trị tuổi xe không hợp lệ"}), 400
+                return jsonify({"loi": "Giá trị năm sản xuất không hợp lệ"}), 400
             du_lieu_loc = du_lieu_loc[du_lieu_loc[cot].isin(cac_gia_tri)]
         else:
             du_lieu_loc = du_lieu_loc[
@@ -475,11 +477,9 @@ def thong_ke_thi_truong():
 
         dieu_kien.append({
             "hang_xe": "hãng xe",
-            "tuoi_xe": "tuổi xe",
-            "khu_vuc": "khu vực",
-            "kieu_dang": "kiểu dáng",
-            "hop_so": "hộp số",
-            "xuat_xu": "xuất xứ"
+            "dong_xe": "dòng xe",
+            "nam_san_xuat": "năm sản xuất",
+            "khu_vuc": "khu vực"
         }[cot])
 
     tong_quan = tinh_chi_so(du_lieu_loc)
@@ -488,31 +488,11 @@ def thong_ke_thi_truong():
     bang_hang = tao_bang_theo_nhom(du_lieu_loc, "hang_xe")
     bang_hang.sort(key=lambda x: x["so_xe"], reverse=True)
 
-    bang_tuoi = tao_bang_theo_nhom(du_lieu_loc, "tuoi_xe")
-    bang_tuoi.sort(key=lambda x: x["gia_tri"])
+    bang_nam = tao_bang_theo_nhom(du_lieu_loc, "nam_san_xuat")
+    bang_nam.sort(key=lambda x: x["gia_tri"])
 
     bang_kieu_dang = tao_bang_theo_nhom(du_lieu_loc, "kieu_dang")
-    bang_kieu_dang.sort(
-        key=lambda x: x["gia_trung_vi"],
-        reverse=True
-    )
-
-    du_lieu_tuoi = du_lieu_loc.copy()
-    du_lieu_tuoi["nhom_tuoi"] = pd.cut(
-        pd.to_numeric(du_lieu_tuoi["tuoi_xe"], errors="coerce"),
-        bins=[-1, 3, 7, 12, np.inf],
-        labels=["0–3 năm", "4–7 năm", "8–12 năm", "Trên 12 năm"]
-    )
-    bang_tuoi_nhom = tao_bang_theo_nhom(du_lieu_tuoi, "nhom_tuoi")
-    thu_tu_tuoi = {
-        "0–3 năm": 0,
-        "4–7 năm": 1,
-        "8–12 năm": 2,
-        "Trên 12 năm": 3
-    }
-    bang_tuoi_nhom.sort(
-        key=lambda x: thu_tu_tuoi.get(x["gia_tri"], 99)
-    )
+    bang_kieu_dang.sort(key=lambda x: x["so_xe"], reverse=True)
 
     nguong_mau = 30
     tong_so = int(len(du_lieu_loc))
@@ -521,8 +501,8 @@ def thong_ke_thi_truong():
     if tong_so == 0:
         return jsonify({
             "tong_quan": None, "phan_bo_gia": [], "bang_theo_hang": [],
-            "bang_theo_tuoi": [], "bang_theo_kieu_dang": [],
-            "bang_theo_tuoi_nhom": [], "insights": [],
+            "bang_theo_nam": [], "bang_theo_kieu_dang": [],
+            "insights": [],
             "nguong_mau": nguong_mau,
             "mo_ta_pham_vi": "Không có tin đăng phù hợp với điều kiện lọc."
         })
@@ -594,9 +574,8 @@ def thong_ke_thi_truong():
         "tong_quan": tong_quan,
         "phan_bo_gia": phan_bo,
         "bang_theo_hang": bang_hang,
-        "bang_theo_tuoi": bang_tuoi,
+        "bang_theo_nam": bang_nam,
         "bang_theo_kieu_dang": bang_kieu_dang,
-        "bang_theo_tuoi_nhom": bang_tuoi_nhom,
         "insights": insights,
         "nguong_mau": nguong_mau,
         "mo_ta_pham_vi": (
