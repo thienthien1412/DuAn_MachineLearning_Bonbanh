@@ -1300,7 +1300,7 @@ body:after{
 .range-reference-band{position:absolute;top:0;bottom:0;border-radius:20px;background:rgba(8,166,181,.23);border:1px solid rgba(8,145,164,.32)}
 .range-marker{z-index:2}
 .range-marker-asking{background:#d18b2c}
-.range-marker-predicted{background:#087f9b;width:15px;height:15px}
+.range-marker-predicted{background:#087f9b;width:2px;height:27px;border:0;border-radius:0;box-shadow:none}
 .range-price-label,.range-predicted-label{position:absolute;top:-30px;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:800;color:#9b641d}
 .range-predicted-label{top:18px;color:#087f9b}
 .range-legend{display:flex;flex-wrap:wrap;gap:13px;margin:24px 0 12px;font-size:10px;color:#617c88}
@@ -2285,14 +2285,35 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
     if(empty) empty.remove();
     const options=chartBaseOptions();
     options.indexAxis=horizontal?"y":"x";
+    const laGia = label.toLocaleLowerCase("vi").includes("(tỷ)");
     options.plugins.tooltip.callbacks.label=context=>{
-        const value=compactChartValue(context.parsed.x ?? context.parsed.y);
+        const rawValue=horizontal ? context.parsed.x : context.parsed.y;
+        const value=laGia
+            ? Number(rawValue).toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2})+" tỷ"
+            : formatNumber(rawValue);
         const count=sampleCounts ? sampleCounts[context.dataIndex] : null;
         return " "+label+": "+value+(count===null||count===undefined?"":" · "+formatNumber(count)+" tin đăng");
     };
+    const valueAxis=horizontal ? options.scales.x : options.scales.y;
+    valueAxis.title={
+        display:true,
+        text:laGia ? "Giá trung vị (tỷ đồng)" : "Số tin đăng",
+        color:"#607789",
+        font:{family:"Be Vietnam Pro",size:10,weight:"600"}
+    };
+    valueAxis.ticks.callback=value=>laGia
+        ? Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})
+        : formatNumber(value);
     if(horizontal) {
         options.scales.x={...options.scales.x,beginAtZero:true,grid:{color:"rgba(148,170,188,.17)",drawTicks:false},border:{display:false}};
         options.scales.y={...options.scales.y,grid:{display:false},ticks:{...options.scales.y.ticks,autoSkip:false}};
+    } else {
+        options.scales.x.title={
+            display:true,
+            text:"Khoảng giá rao bán",
+            color:"#607789",
+            font:{family:"Be Vietnam Pro",size:10,weight:"600"}
+        };
     }
     charts[id]=new Chart($(id),{
         type:"bar",
