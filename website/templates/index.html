@@ -2753,8 +2753,8 @@ function chartBaseOptions() {
                 cornerRadius:10,
                 displayColors:true,
                 boxPadding:5,
-                titleFont:{family:"Be Vietnam Pro",size:11,weight:"600"},
-                bodyFont:{family:"Be Vietnam Pro",size:11,weight:"600"},
+                titleFont:{family:"Be Vietnam Pro",size:12,weight:"600"},
+                bodyFont:{family:"Be Vietnam Pro",size:12,weight:"600"},
                 callbacks:{
                     label:context=>" "+context.dataset.label+": "+compactChartValue(context.parsed.y ?? context.parsed.x)
                 }
@@ -2764,13 +2764,13 @@ function chartBaseOptions() {
             x:{
                 grid:{display:false},
                 border:{display:false},
-                ticks:{color:"#71899a",font:{family:"Be Vietnam Pro",size:10},padding:7}
+                ticks:{color:"#71899a",font:{family:"Be Vietnam Pro",size:12},padding:7}
             },
             y:{
                 beginAtZero:true,
                 grid:{color:"rgba(148,170,188,.17)",drawTicks:false},
                 border:{display:false},
-                ticks:{color:"#71899a",font:{family:"Be Vietnam Pro",size:10},padding:8}
+                ticks:{color:"#71899a",font:{family:"Be Vietnam Pro",size:12},padding:8}
             }
         }
     };
@@ -2807,7 +2807,7 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
         display:true,
         text:laGia ? "Giá rao bán trung bình (tỷ đồng)" : "Số tin đăng",
         color:"#607789",
-        font:{family:"Be Vietnam Pro",size:10,weight:"600"}
+        font:{family:"Be Vietnam Pro",size:12,weight:"600"}
     };
     valueAxis.ticks.callback=value=>laGia
         ? Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})
@@ -2820,7 +2820,7 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
             display:true,
             text:"Khoảng giá rao bán",
             color:"#607789",
-            font:{family:"Be Vietnam Pro",size:10,weight:"600"}
+            font:{family:"Be Vietnam Pro",size:12,weight:"600"}
         };
     }
     charts[id]=new Chart($(id),{
@@ -2858,12 +2858,12 @@ function drawLine(id,labels,values,label,color=CHART_COLORS.age) {
     options.scales.y={
         ...options.scales.y,
         beginAtZero:false,
-        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#607789",font:{family:"Be Vietnam Pro",size:10,weight:"600"}},
+        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#607789",font:{family:"Be Vietnam Pro",size:12,weight:"600"}},
         ticks:{...options.scales.y.ticks,callback:value=>Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})}
     };
     options.scales.x={
         ...options.scales.x,
-        title:{display:true,text:"Năm sản xuất",color:"#607789",font:{family:"Be Vietnam Pro",size:10,weight:"600"}}
+        title:{display:true,text:"Năm sản xuất",color:"#607789",font:{family:"Be Vietnam Pro",size:12,weight:"600"}}
     };
     charts[id]=new Chart(canvas,{
         type:"line",
