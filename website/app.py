@@ -515,7 +515,6 @@ def thong_ke_thi_truong():
     )
 
     nguong_mau = 30
-    insights = []
     tong_so = int(len(du_lieu_loc))
 
     if tong_so == 0:
@@ -532,37 +531,9 @@ def thong_ke_thi_truong():
         })
 
     insights = []
-    tong_so = int(len(du_lieu_loc))
-    benchmark = tinh_chi_so(DU_LIEU_XE)
 
-    if tong_quan and benchmark:
-        gia_tv = tong_quan["gia_trung_vi"]
-        gia_tv_chung = benchmark["gia_trung_vi"]
-        chenhlech = (
-            (gia_tv - gia_tv_chung) / gia_tv_chung * 100
-            if gia_tv_chung else 0
-        )
-        if abs(chenhlech) < 0.5:
-            so_sanh_chung = (
-                f"gần tương đương mức trung vị {gia_tv_chung / 1e9:.2f} tỷ đồng "
-                "của toàn bộ dữ liệu"
-            )
-        else:
-            huong = "cao hơn" if chenhlech > 0 else "thấp hơn"
-            so_sanh_chung = (
-                f"{huong} {abs(chenhlech):.1f}% so với mức trung vị "
-                f"{gia_tv_chung / 1e9:.2f} tỷ đồng của toàn bộ dữ liệu"
-            )
-        insights.append(
-            f"Tổng quan: Có {tong_so:,} tin đăng trong phạm vi đang lọc. "
-            f"Giá rao bán trung vị là {gia_tv / 1e9:.2f} tỷ đồng, "
-            f"{so_sanh_chung}. "
-            "Đây là mốc đại diện cho mặt bằng giá của nhóm, ít bị tác động "
-            "bởi một số tin có giá quá cao hoặc quá thấp."
-        )
-
-    # Nhan xet truc tiep tu bieu do phan bo gia
-    if phan_bo and tong_so:
+    # Phan bo gia: chi nhan xet khi pham vi loc co du mau
+    if tong_so >= nguong_mau and phan_bo:
         khoang_pho_bien = max(phan_bo, key=lambda x: x["so_xe"])
         if khoang_pho_bien["loai"] == "duoi":
             mo_ta = f"dưới {khoang_pho_bien['den'] / 1e9:.2f} tỷ đồng"
@@ -574,15 +545,14 @@ def thong_ke_thi_truong():
                 f"{khoang_pho_bien['den'] / 1e9:.2f} tỷ đồng"
             )
         ty_le = khoang_pho_bien["so_xe"] / tong_so * 100
-        insights.append(
-            f"Phân bố giá: Khoảng {mo_ta} có nhiều tin đăng nhất, "
-            f"gồm {khoang_pho_bien['so_xe']:,} tin ({ty_le:.1f}% tổng số tin). "
-            "Điều này cho thấy các tin rao trong mẫu đang tập trung nhiều nhất "
-            "ở vùng giá này; đây là vùng phổ biến về số lượng tin, không đồng "
-            "nghĩa mọi xe đều phù hợp với mức giá đó."
-        )
+        insights.append({
+            "title": f"Tin đăng tập trung ở khoảng {mo_ta}",
+            "details": [
+                f"Có {khoang_pho_bien['so_xe']:,} tin đăng, chiếm {ty_le:.1f}% số tin trong phạm vi đang lọc."
+            ]
+        })
 
-    # Nhan xet bieu do gia trung vi theo kieu dang
+    # So sanh gia theo kieu dang
     nhom_kieu_dang = [
         x for x in bang_kieu_dang
         if x["so_xe"] >= nguong_mau and x["gia_trung_vi"] > 0
@@ -594,60 +564,68 @@ def thong_ke_thi_truong():
             (cao_nhat["gia_trung_vi"] - thap_nhat["gia_trung_vi"])
             / thap_nhat["gia_trung_vi"] * 100
         )
-        insights.append(
-            f"Theo kiểu dáng: {cao_nhat['gia_tri']} có giá trung vị cao nhất "
-            f"({cao_nhat['gia_trung_vi'] / 1e9:.2f} tỷ đồng), trong khi "
-            f"{thap_nhat['gia_tri']} thấp nhất "
-            f"({thap_nhat['gia_trung_vi'] / 1e9:.2f} tỷ đồng). "
-            f"Mức chênh giữa hai nhóm khoảng {chenhlech_kieu:.1f}%. "
-            "Kết quả gợi ý kiểu dáng có liên hệ với khác biệt về mặt bằng giá "
-            "trong dữ liệu; cần cân nhắc số lượng tin và đặc điểm xe trước khi "
-            "so sánh trực tiếp."
-        )
+        insights.append({
+            "title": f"{cao_nhat['gia_tri']} có giá trung vị cao nhất",
+            "details": [
+                f"Giá trung vị của {cao_nhat['gia_tri']} là {cao_nhat['gia_trung_vi'] / 1e9:.2f} tỷ đồng.",
+                f"Mức này cao hơn {thap_nhat['gia_tri']} khoảng {chenhlech_kieu:.1f}%."
+            ]
+        })
 
-    # Nhan xet bieu do gia trung vi theo hang xe
+    # So sanh cac hang co nhieu tin dang nhat trong pham vi loc
     nhom_hang = [
         x for x in bang_hang
         if x["so_xe"] >= nguong_mau and x["gia_trung_vi"] > 0
     ]
-    top_hang = sorted(nhom_hang, key=lambda x: x["so_xe"], reverse=True)[:10]
+    top_hang = sorted(
+        nhom_hang,
+        key=lambda x: x["so_xe"],
+        reverse=True
+    )[:10]
     if len(top_hang) >= 2:
         hang_gia_cao = max(top_hang, key=lambda x: x["gia_trung_vi"])
         hang_gia_thap = min(top_hang, key=lambda x: x["gia_trung_vi"])
-        insights.append(
-            f"Theo hãng xe: Trong nhóm 10 hãng có nhiều tin đăng nhất, "
-            f"{hang_gia_cao['gia_tri']} có giá trung vị cao nhất "
-            f"({hang_gia_cao['gia_trung_vi'] / 1e9:.2f} tỷ đồng), còn "
-            f"{hang_gia_thap['gia_tri']} thấp nhất "
-            f"({hang_gia_thap['gia_trung_vi'] / 1e9:.2f} tỷ đồng). "
-            "Biểu đồ cho thấy mặt bằng giá khác nhau đáng kể giữa các hãng, "
-            "nhưng đây là so sánh tổng hợp, chưa kiểm soát đời xe, dòng xe "
-            "và cấu hình cụ thể."
+        chenhlech_hang = (
+            (hang_gia_cao["gia_trung_vi"] - hang_gia_thap["gia_trung_vi"])
+            / hang_gia_thap["gia_trung_vi"] * 100
         )
+        insights.append({
+            "title": f"{hang_gia_cao['gia_tri']} dẫn đầu về giá trong nhóm hãng phổ biến",
+            "details": [
+                f"Trong 10 hãng có nhiều tin đăng nhất, {hang_gia_cao['gia_tri']} có giá trung vị {hang_gia_cao['gia_trung_vi'] / 1e9:.2f} tỷ đồng.",
+                f"Mức này cao hơn {hang_gia_thap['gia_tri']} khoảng {chenhlech_hang:.1f}%; so sánh chưa kiểm soát dòng xe và đời xe."
+            ]
+        })
 
-    # Nhan xet bieu do gia trung vi theo nhom tuoi xe
+    # So sanh gia giua nhom xe tre va nhom xe lau nam
     nhom_tuoi_co_mau = [
         x for x in bang_tuoi_nhom
         if x["so_xe"] >= nguong_mau and x["gia_trung_vi"] > 0
     ]
     if len(nhom_tuoi_co_mau) >= 2:
-        nhom_tre = min(nhom_tuoi_co_mau, key=lambda x: thu_tu_tuoi.get(x["gia_tri"], 99))
-        nhom_gia = max(nhom_tuoi_co_mau, key=lambda x: thu_tu_tuoi.get(x["gia_tri"], -1))
-        thay_doi_tuoi = (
-            (nhom_tre["gia_trung_vi"] - nhom_gia["gia_trung_vi"])
-            / nhom_tre["gia_trung_vi"] * 100
-            if nhom_tre["gia_trung_vi"] else 0
+        nhom_tuoi_co_mau.sort(
+            key=lambda x: thu_tu_tuoi.get(x["gia_tri"], 99)
         )
-        insights.append(
-            f"Theo tuổi xe: Nhóm {nhom_tre['gia_tri']} có giá trung vị "
-            f"{nhom_tre['gia_trung_vi'] / 1e9:.2f} tỷ đồng, so với "
-            f"{nhom_gia['gia_trung_vi'] / 1e9:.2f} tỷ đồng ở nhóm "
-            f"{nhom_gia['gia_tri']}. Mức trung vị giảm khoảng "
-            f"{abs(thay_doi_tuoi):.1f}% giữa hai nhóm tuổi này. "
-            "Đây là xu hướng quan sát trong dữ liệu rao bán; không thể kết luận "
-            "tuổi xe là nguyên nhân duy nhất vì hãng, dòng xe và tình trạng "
-            "cũng có thể khác nhau."
-        )
+        nhom_tre = nhom_tuoi_co_mau[0]
+        nhom_gia = nhom_tuoi_co_mau[-1]
+        if nhom_tre["gia_trung_vi"] > 0:
+            chenhlech_tuoi = abs(
+                (nhom_tre["gia_trung_vi"] - nhom_gia["gia_trung_vi"])
+                / nhom_tre["gia_trung_vi"] * 100
+            )
+            if nhom_tre["gia_trung_vi"] >= nhom_gia["gia_trung_vi"]:
+                tieu_de_tuoi = "Giá trung vị thấp hơn ở nhóm xe lâu năm"
+                mo_ta_tuoi = f"thấp hơn khoảng {chenhlech_tuoi:.1f}%"
+            else:
+                tieu_de_tuoi = "Nhóm xe lâu năm có giá trung vị cao hơn"
+                mo_ta_tuoi = f"cao hơn khoảng {chenhlech_tuoi:.1f}%"
+            insights.append({
+                "title": tieu_de_tuoi,
+                "details": [
+                    f"Nhóm {nhom_tre['gia_tri']} có giá trung vị {nhom_tre['gia_trung_vi'] / 1e9:.2f} tỷ đồng.",
+                    f"So với nhóm {nhom_gia['gia_tri']}, mức trung vị {mo_ta_tuoi}; đây là khác biệt quan sát trong dữ liệu."
+                ]
+            })
 
     return jsonify({
         "tong_quan": tong_quan,
