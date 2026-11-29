@@ -11,7 +11,7 @@ from flask import Flask, jsonify, render_template, request
 THU_MUC_DU_AN = Path(__file__).resolve().parent.parent
 THU_MUC_BAN_GIAO = THU_MUC_DU_AN / "ban_giao_chuong6"
 DUONG_DAN_DU_LIEU = (
-    THU_MUC_DU_AN / "data" / "processed" / "bonbanh_processed.csv"
+    THU_MUC_DU_AN / "data" / "processed" / "bonbanhcleaned.csv"
 )
 
 sys.path.insert(0, str(THU_MUC_BAN_GIAO))
