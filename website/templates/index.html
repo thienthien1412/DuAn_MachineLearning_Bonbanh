@@ -2888,6 +2888,39 @@ tbody tr:hover{background:#f4fafb!important}
 }
 /* ===== END THIET KE LAI KET QUA DOI CHIEU ===== */
 
+
+
+/* ===== KEEP REFERENCE PRICE VALUES ON ONE LINE ===== */
+/* Trang dự đoán: chỉ thu gọn dòng khoảng giá; hai ô mức thấp/cao giữ nguyên. */
+.result-panel .prediction-range-value{
+    display:block;
+    max-width:100%;
+    white-space:nowrap;
+    overflow-wrap:normal;
+    word-break:keep-all;
+    font-size:clamp(12px,1.55vw,21px);
+    line-height:1.25;
+}
+
+/* Trang kiểm tra giá: giá trị khoảng tham khảo không bị ngắt dòng. */
+#check-result .result-metrics .metric:nth-child(3){
+    min-width:0;
+}
+#check-result #check-range{
+    display:block;
+    max-width:100%;
+    white-space:nowrap;
+    overflow-wrap:normal;
+    word-break:keep-all;
+    font-size:clamp(10px,1.25vw,17px);
+    line-height:1.3;
+}
+@media(max-width:700px){
+    .result-panel .prediction-range-value{font-size:clamp(11px,3.2vw,17px)}
+    #check-result #check-range{font-size:clamp(10px,2.8vw,14px)}
+}
+/* ===== END KEEP REFERENCE PRICE VALUES ON ONE LINE ===== */
+
 </style>
 </head>
 
