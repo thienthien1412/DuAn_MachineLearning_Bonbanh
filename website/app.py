@@ -190,11 +190,10 @@ def lay_lua_chon_phu_thuoc():
         ]
 
     if dong_xe and "dong_xe" in du_lieu_loc.columns:
-        du_lieu_theo_dong = du_lieu_loc[
-            du_lieu_loc["dong_xe"].astype(str) == dong_xe
+        du_lieu_loc = du_lieu_loc[
+            du_lieu_loc["dong_xe"].astype(str).str.strip().str.casefold()
+            == dong_xe.casefold()
         ]
-        if not du_lieu_theo_dong.empty:
-            du_lieu_loc = du_lieu_theo_dong
 
     ket_qua = {}
     for cot in cot_lien_ket:
@@ -203,6 +202,11 @@ def lay_lua_chon_phu_thuoc():
             continue
 
         gia_tri = du_lieu_loc[cot].dropna()
+        if cot not in ["so_cho_ngoi", "dung_tich_dong_co", "so_cua"]:
+            gia_tri = gia_tri[
+                gia_tri.astype(str).str.strip().ne("")
+                & gia_tri.astype(str).str.strip().ne("-")
+            ]
         if cot in ["so_cho_ngoi", "dung_tich_dong_co", "so_cua"]:
             gia_tri = pd.to_numeric(gia_tri, errors="coerce").dropna()
             ket_qua[cot] = sorted(
@@ -536,11 +540,9 @@ def thong_ke_thi_truong():
     if tong_quan:
         q1 = tong_quan["gia_p25"]
         q3 = tong_quan["gia_p75"]
-        do_rong = q3 - q1
         insights.append(
-            f"50% tin đăng nằm trong khoảng {q1 / 1e9:.2f}–{q3 / 1e9:.2f} tỷ đồng "
-            f"(độ rộng {do_rong / 1e9:.2f} tỷ đồng). "
-            "Đây là khoảng chứa 50% tin đăng ở giữa phân bố và ít bị chi phối bởi các mức giá cực đoan."
+            f"Giá rao bán trung vị là {tong_quan['gia_trung_vi'] / 1e9:.2f} tỷ đồng. "
+            f"50% tin đăng nằm trong khoảng {q1 / 1e9:.2f}–{q3 / 1e9:.2f} tỷ đồng."
         )
 
     if phan_bo:
@@ -556,63 +558,8 @@ def thong_ke_thi_truong():
             )
         ty_le_khoang = khoang_pho_bien["so_xe"] / tong_so * 100
         insights.append(
-            f"Khoảng giá có nhiều tin nhất là {mo_ta}, "
-            f"gồm {khoang_pho_bien['so_xe']:,} tin ({ty_le_khoang:.1f}% phạm vi đang lọc)."
-        )
-
-    hang_du_dieu_kien = [
-        x for x in bang_hang if x["so_xe"] >= nguong_mau
-    ]
-    if len(hang_du_dieu_kien) >= 2:
-        hang_cao = max(hang_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
-        hang_thap = min(hang_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
-        if hang_thap["gia_trung_vi"] > 0:
-            chenhlech = (
-                hang_cao["gia_trung_vi"] / hang_thap["gia_trung_vi"] - 1
-            ) * 100
-            insights.append(
-                f"Trong các hãng có ít nhất {nguong_mau} tin, "
-                f"{hang_cao['gia_tri']} có giá trung vị cao nhất "
-                f"({hang_cao['gia_trung_vi'] / 1e9:.2f} tỷ; {hang_cao['so_xe']:,} tin), còn "
-                f"{hang_thap['gia_tri']} thấp nhất "
-                f"({hang_thap['gia_trung_vi'] / 1e9:.2f} tỷ; {hang_thap['so_xe']:,} tin). "
-                f"Mức chênh giữa hai nhóm là {chenhlech:.1f}%. "
-                "Đây là so sánh giá rao bán, không phải kết luận về chất lượng xe."
-            )
-
-    kieu_du_dieu_kien = [
-        x for x in bang_kieu_dang if x["so_xe"] >= nguong_mau
-    ]
-    if len(kieu_du_dieu_kien) >= 2:
-        kieu_cao = max(kieu_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
-        kieu_thap = min(kieu_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
-        chenhlech_kieu = (
-            kieu_cao["gia_trung_vi"] / kieu_thap["gia_trung_vi"] - 1
-        ) * 100 if kieu_thap["gia_trung_vi"] > 0 else 0
-        insights.append(
-            f"Theo kiểu dáng, nhóm {kieu_cao['gia_tri']} có giá trung vị "
-            f"{kieu_cao['gia_trung_vi'] / 1e9:.2f} tỷ đồng "
-            f"({kieu_cao['so_xe']:,} tin), trong khi "
-            f"{kieu_thap['gia_tri']} là {kieu_thap['gia_trung_vi'] / 1e9:.2f} tỷ đồng "
-            f"({kieu_thap['so_xe']:,} tin). Chênh lệch giữa hai nhóm là {chenhlech_kieu:.1f}%."
-        )
-
-    tuoi_du_dieu_kien = [
-        x for x in bang_tuoi_nhom if x["so_xe"] >= nguong_mau
-    ]
-    if len(tuoi_du_dieu_kien) >= 2:
-        tuoi_cao = max(tuoi_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
-        tuoi_thap = min(tuoi_du_dieu_kien, key=lambda x: x["gia_trung_vi"])
-        chenhlech_tuoi = (
-            tuoi_cao["gia_trung_vi"] / tuoi_thap["gia_trung_vi"] - 1
-        ) * 100 if tuoi_thap["gia_trung_vi"] > 0 else 0
-        insights.append(
-            f"So sánh theo nhóm tuổi xe: {tuoi_cao['gia_tri']} có giá trung vị "
-            f"{tuoi_cao['gia_trung_vi'] / 1e9:.2f} tỷ đồng "
-            f"({tuoi_cao['so_xe']:,} tin); {tuoi_thap['gia_tri']} là "
-            f"{tuoi_thap['gia_trung_vi'] / 1e9:.2f} tỷ đồng "
-            f"({tuoi_thap['so_xe']:,} tin), chênh lệch {chenhlech_tuoi:.1f}%. "
-            "Đây là mối liên hệ trong dữ liệu, không khẳng định quan hệ nhân quả."
+            f"Khoảng giá có nhiều tin đăng nhất là {mo_ta}, "
+            f"với {khoang_pho_bien['so_xe']:,} tin ({ty_le_khoang:.1f}%)."
         )
 
     return jsonify({
