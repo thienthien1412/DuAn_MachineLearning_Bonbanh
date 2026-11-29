@@ -1378,6 +1378,37 @@ body:after{
     .range-track{margin-bottom:54px}
     .range-price-label,.range-predicted-label{font-size:10px;padding:5px 7px}
 }
+
+/* Thanh doi chieu gia: tach hai nhan theo hai hang de khong de len nhau */
+.range-section{padding:20px 20px 16px}
+.range-heading{align-items:flex-start;flex-wrap:wrap;gap:9px;margin-bottom:8px}
+.range-heading strong{font-size:13px;line-height:1.55;color:#173b54}
+.range-track{height:12px;margin:48px 0 68px;background:#e8eef2;border:1px solid #d8e2e9}
+.range-reference-band{top:0;bottom:0;height:auto;background:rgba(8,126,139,.18);border:1px solid rgba(8,126,139,.38)}
+.range-marker-asking{width:18px;height:18px;background:#d89b3d;border:3px solid #fff;box-shadow:0 0 0 1px #a66d20,0 2px 5px rgba(25,48,65,.2);z-index:3}
+.range-marker-predicted{width:3px;height:27px;background:#145a78;border:0;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.85);z-index:4}
+.range-price-label,.range-predicted-label{position:absolute;left:50%;transform:translateX(-50%);display:block;width:max-content;max-width:44%;padding:6px 9px;border:1px solid;border-radius:7px;background:#fff;box-shadow:0 2px 7px rgba(20,48,67,.09);font-size:11px;line-height:1.35;font-weight:700;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.range-price-label{top:-39px;color:#986018;border-color:#ecd8b9}
+.range-predicted-label{top:25px;color:#145a78;border-color:#c9dfe8}
+.range-price-label:after,.range-predicted-label:after{display:none}
+.range-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:11px;line-height:1.5;color:#526b7b}
+.range-legend span{display:inline-flex;align-items:center;gap:7px}
+.range-legend i{flex:0 0 auto}
+.range-endpoints{margin-top:8px;gap:16px}
+.range-endpoints small{font-size:9px;letter-spacing:.35px}
+.range-endpoints strong{font-size:12px;line-height:1.4}
+.range-explanation{margin-top:14px;padding:12px 14px;border-radius:9px;background:#f3f7f9;color:#455f70;font-size:12px;line-height:1.7}
+@media(max-width:700px){
+ .range-section{padding:16px 13px 13px}
+ .range-heading{flex-direction:column;align-items:flex-start}
+ .range-heading strong{font-size:12px}
+ .range-track{margin:48px 0 66px}
+ .range-price-label,.range-predicted-label{max-width:46%;padding:5px 6px;font-size:10px}
+ .range-legend{gap:8px 12px;font-size:10px}
+ .range-endpoints small{font-size:8px}
+ .range-endpoints strong{font-size:11px}
+ .range-explanation{font-size:11px}
+}
 </style>
 </head>
 
@@ -2135,15 +2166,11 @@ $("check-form").addEventListener("submit",async e=>{
             $("range-predicted-marker").style.left=predictedPosition+"%";
             $("range-reference-band").style.left=referenceLeft+"%";
             $("range-reference-band").style.width=Math.max(0,referenceRight-referenceLeft)+"%";
-            $("range-price-label").style.left=Math.max(8,Math.min(92,askingPosition))+"%";
-            $("range-predicted-label").style.left=Math.max(8,Math.min(92,predictedPosition))+"%";
-            if(Math.abs(askingPosition-predictedPosition)<18) {
-                $("range-price-label").style.transform=askingPosition<=predictedPosition?"translateX(0)":"translateX(-100%)";
-                $("range-predicted-label").style.transform=askingPosition<=predictedPosition?"translateX(-100%)":"translateX(0)";
-            } else {
-                $("range-price-label").style.transform="translateX(-50%)";
-                $("range-predicted-label").style.transform="translateX(-50%)";
-            }
+            const edgeLimit=$("range-visual").clientWidth<420?24:12;
+            $("range-price-label").style.left=Math.max(edgeLimit,Math.min(100-edgeLimit,askingPosition))+"%";
+            $("range-predicted-label").style.left=Math.max(edgeLimit,Math.min(100-edgeLimit,predictedPosition))+"%";
+            $("range-price-label").style.transform="translateX(-50%)";
+            $("range-predicted-label").style.transform="translateX(-50%)";
             $("range-price-label").textContent="Giá rao: "+formatCompact(asking);
             $("range-predicted-label").textContent="Dự đoán: "+formatCompact(predicted);
             $("range-low-label").textContent=formatCompact(displayMin);
