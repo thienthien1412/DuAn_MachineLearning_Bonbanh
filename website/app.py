@@ -438,20 +438,51 @@ def tao_bang_theo_nhom(du_lieu, cot_nhom):
 
 @app.route("/api/statistics/options", methods=["GET"])
 def lua_chon_thong_ke():
-    cot_loc = ["hang_xe", "dong_xe", "khu_vuc"]
+    cot_loc = ["hang_xe", "dong_xe", "nam_san_xuat", "khu_vuc"]
+    gia_tri_khong_hop_le = {
+        "", "-", "chưa xác định", "không xác định",
+        "không rõ", "nan", "none", "null"
+    }
     lua_chon = {}
 
+    # Moi danh sach lua chon duoc tinh theo cac bo loc khac dang ap dung
     for cot in cot_loc:
-        if cot in DU_LIEU_XE.columns:
+        du_lieu_loc = DU_LIEU_XE.copy()
+
+        for cot_khac in cot_loc:
+            if cot_khac == cot:
+                continue
+            cac_gia_tri = request.args.getlist(cot_khac)
+            if not cac_gia_tri:
+                continue
+            if cot_khac == "nam_san_xuat":
+                cac_nam = pd.to_numeric(
+                    du_lieu_loc[cot_khac], errors="coerce"
+                )
+                du_lieu_loc = du_lieu_loc[cac_nam.isin(
+                    [int(x) for x in cac_gia_tri]
+                )]
+            else:
+                du_lieu_loc = du_lieu_loc[
+                    du_lieu_loc[cot_khac].astype(str).isin(cac_gia_tri)
+                ]
+
+        if cot not in du_lieu_loc.columns:
+            lua_chon[cot] = []
+            continue
+
+        gia_tri = du_lieu_loc[cot].dropna()
+        if cot == "nam_san_xuat":
             lua_chon[cot] = sorted(
-                DU_LIEU_XE[cot].dropna().astype(str).unique().tolist()
+                pd.to_numeric(gia_tri, errors="coerce")
+                .dropna().astype(int).unique().tolist()
             )
         else:
-            lua_chon[cot] = []
-
-    lua_chon["nam_san_xuat"] = sorted(
-        DU_LIEU_XE["nam_san_xuat"].dropna().astype(int).unique().tolist()
-    )
+            cac_muc = gia_tri.astype(str).str.strip()
+            cac_muc = cac_muc[
+                ~cac_muc.str.casefold().isin(gia_tri_khong_hop_le)
+            ]
+            lua_chon[cot] = sorted(cac_muc.unique().tolist())
 
     return jsonify(lua_chon)
 
