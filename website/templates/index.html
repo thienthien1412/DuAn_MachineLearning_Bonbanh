@@ -2388,6 +2388,10 @@ function drawLine(id,labels,values,label,color=CHART_COLORS.age) {
         title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#607789",font:{family:"Be Vietnam Pro",size:10,weight:"600"}},
         ticks:{...options.scales.y.ticks,callback:value=>Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})}
     };
+    options.scales.x={
+        ...options.scales.x,
+        title:{display:true,text:"Năm sản xuất",color:"#607789",font:{family:"Be Vietnam Pro",size:10,weight:"600"}}
+    };
     charts[id]=new Chart(canvas,{
         type:"line",
         data:{
