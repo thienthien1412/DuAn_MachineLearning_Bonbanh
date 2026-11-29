@@ -1361,6 +1361,23 @@ body:after{
 .range-badge.inside{background:#eaf2f4;color:#285d6c}.range-badge.outside{background:#f2f0eb;color:#76613f}
 .assessment{background:#edf3f6;color:#23445b}.assessment strong{display:block}.assessment p{margin-top:7px;font-size:12px;font-weight:500;line-height:1.7}
 @media(max-width:700px){.range-section{padding:14px 12px}.range-heading{align-items:flex-start;flex-direction:column}.range-legend{gap:9px}}
+
+/* Làm rõ nhãn giá trên thanh đối chiếu */
+.range-track{margin-bottom:48px}
+.range-price-label,.range-predicted-label{
+    top:20px;bottom:auto;padding:6px 9px;border-radius:6px;
+    background:#fff;border:1px solid #dce5eb;
+    box-shadow:0 2px 7px rgba(16,31,50,.10);
+    font-size:11px;line-height:1.35;z-index:4;
+}
+.range-price-label{color:#986018;border-color:#f0d9b7}
+.range-predicted-label{color:#126d83;border-color:#c7e2e8}
+.range-price-label:after,.range-predicted-label:after{display:none}
+.range-legend{margin-top:0}
+@media(max-width:700px){
+    .range-track{margin-bottom:54px}
+    .range-price-label,.range-predicted-label{font-size:10px;padding:5px 7px}
+}
 </style>
 </head>
 
@@ -1584,11 +1601,9 @@ body:after{
         <div class="card-title"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg></span> Điều kiện thống kê</div>
         <div class="dashboard-filter-grid" id="dashboard-filters">
             <div class="dashboard-filter" data-filter="hang_xe"><label>Hãng xe</label><button type="button" class="filter-trigger"><span>Toàn bộ hãng</span><span>⌄</span></button><div class="filter-menu"><input type="search" placeholder="Tìm hãng xe..." class="filter-search"><div class="filter-options"></div></div></div>
-            <div class="dashboard-filter" data-filter="tuoi_xe"><label>Tuổi xe</label><button type="button" class="filter-trigger"><span>Tất cả tuổi xe</span><span>⌄</span></button><div class="filter-menu"><input type="search" placeholder="Tìm tuổi xe..." class="filter-search"><div class="filter-options"></div></div></div>
+            <div class="dashboard-filter" data-filter="dong_xe"><label>Dòng xe</label><button type="button" class="filter-trigger"><span>Tất cả dòng xe</span><span>⌄</span></button><div class="filter-menu"><input type="search" placeholder="Tìm dòng xe..." class="filter-search"><div class="filter-options"></div></div></div>
+            <div class="dashboard-filter" data-filter="nam_san_xuat"><label>Năm sản xuất</label><button type="button" class="filter-trigger"><span>Tất cả năm</span><span>⌄</span></button><div class="filter-menu"><input type="search" placeholder="Tìm năm sản xuất..." class="filter-search"><div class="filter-options"></div></div></div>
             <div class="dashboard-filter" data-filter="khu_vuc"><label>Khu vực</label><button type="button" class="filter-trigger"><span>Tất cả khu vực</span><span>⌄</span></button><div class="filter-menu"><input type="search" placeholder="Tìm khu vực..." class="filter-search"><div class="filter-options"></div></div></div>
-            <div class="dashboard-filter" data-filter="kieu_dang"><label>Kiểu dáng</label><button type="button" class="filter-trigger"><span>Tất cả kiểu dáng</span><span>⌄</span></button><div class="filter-menu"><input type="search" placeholder="Tìm kiểu dáng..." class="filter-search"><div class="filter-options"></div></div></div>
-            <div class="dashboard-filter" data-filter="hop_so"><label>Hộp số</label><button type="button" class="filter-trigger"><span>Tất cả hộp số</span><span>⌄</span></button><div class="filter-menu"><input type="search" placeholder="Tìm hộp số..." class="filter-search"><div class="filter-options"></div></div></div>
-            <div class="dashboard-filter" data-filter="xuat_xu"><label>Xuất xứ</label><button type="button" class="filter-trigger"><span>Tất cả xuất xứ</span><span>⌄</span></button><div class="filter-menu"><input type="search" placeholder="Tìm xuất xứ..." class="filter-search"><div class="filter-options"></div></div></div>
             <button type="button" class="button secondary" id="clear-dashboard-filters">Xóa bộ lọc</button>
         </div>
         <div class="dashboard-filter-summary" id="dashboard-filter-summary">Đang hiển thị toàn bộ dữ liệu thị trường.</div>
@@ -1631,15 +1646,15 @@ body:after{
                 <div class="chart-wrap"><canvas id="price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-body">
-                <div class="card-title">Giá trung vị theo kiểu dáng</div><p class="chart-description">So sánh mặt bằng giá giữa các kiểu dáng; chỉ xét nhóm có ít nhất 30 tin đăng.</p>
+                <div class="card-title">Giá rao bán theo hãng xe</div><p class="chart-description">So sánh giá rao bán trung bình giữa các hãng có ít nhất 30 tin đăng.</p>
                 <div class="chart-wrap"><canvas id="body-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-median">
-                <div class="card-title">Giá trung vị theo hãng xe</div><p class="chart-description">So sánh 10 hãng có nhiều tin đăng nhất; chỉ xét hãng có ít nhất 30 tin.</p>
+                <div class="card-title">Giá rao bán theo năm sản xuất</div><p class="chart-description">Thể hiện giá rao bán trung bình theo từng năm sản xuất; chỉ hiển thị năm có ít nhất 30 tin đăng.</p>
                 <div class="chart-wrap"><canvas id="make-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-age">
-                <div class="card-title">Giá trung vị theo nhóm tuổi xe</div><p class="chart-description">So sánh các nhóm 0–3, 4–7, 8–12 và trên 12 năm; chỉ hiển thị nhóm có ít nhất 30 tin.</p>
+                <div class="card-title">Số lượng tin đăng theo kiểu dáng</div><p class="chart-description">Cho biết số tin đăng thuộc từng kiểu dáng xe trong phạm vi đang chọn.</p>
                 <div class="chart-wrap"><canvas id="age-price-chart"></canvas></div>
             </section>
         </div>
@@ -1666,15 +1681,15 @@ body:after{
         </section>
 
         <section class="card">
-            <div class="card-title">Bảng thống kê theo tuổi xe</div>
+            <div class="card-title">Bảng thống kê theo năm sản xuất</div>
             <div class="table-tools">
-                <input type="search" id="age-table-search" placeholder="Tìm tuổi xe hoặc giá trị..." autocomplete="off" aria-label="Lọc nhanh bảng theo tuổi xe">
+                <input type="search" id="age-table-search" placeholder="Tìm năm sản xuất hoặc giá trị..." autocomplete="off" aria-label="Lọc nhanh bảng theo năm sản xuất">
                 <span class="table-result-count" id="age-table-count"></span>
             </div>
             <div class="table-wrap">
                 <table>
                     <thead><tr>
-                        <th>Tuổi xe <button class="column-filter" data-table="age" data-col="0">☷</button><button class="column-sort" data-table="age" data-col="0">↕</button></th>
+                        <th>Năm sản xuất <button class="column-filter" data-table="age" data-col="0">☷</button><button class="column-sort" data-table="age" data-col="0">↕</button></th>
                         <th>Số lượng <button class="column-filter" data-table="age" data-col="1">☷</button><button class="column-sort" data-table="age" data-col="1">↕</button></th>
                         <th>Giá trung bình <button class="column-filter" data-table="age" data-col="2">☷</button><button class="column-sort" data-table="age" data-col="2">↕</button></th>
                         <th>Giá trung vị <button class="column-filter" data-table="age" data-col="3">☷</button><button class="column-sort" data-table="age" data-col="3">↕</button></th>
@@ -2166,8 +2181,8 @@ $("check-form").addEventListener("submit",async e=>{
 
 /* THỐNG KÊ */
 
-const DASHBOARD_FILTERS=["hang_xe","tuoi_xe","khu_vuc","kieu_dang","hop_so","xuat_xu"];
-const FILTER_DEFAULTS={hang_xe:"Toàn bộ hãng",tuoi_xe:"Tất cả tuổi xe",khu_vuc:"Tất cả khu vực",kieu_dang:"Tất cả kiểu dáng",hop_so:"Tất cả hộp số",xuat_xu:"Tất cả xuất xứ"};
+const DASHBOARD_FILTERS=["hang_xe","dong_xe","nam_san_xuat","khu_vuc"];
+const FILTER_DEFAULTS={hang_xe:"Toàn bộ hãng",dong_xe:"Tất cả dòng xe",nam_san_xuat:"Tất cả năm",khu_vuc:"Tất cả khu vực"};
 let DASHBOARD_OPTIONS={},ACTIVE_FILTERS={};
 
 async function loadStatsOptions(){
@@ -2460,26 +2475,26 @@ function renderStats(data){
 
  const nguong=Number(data.nguong_mau||30);
  const makes=getRows(data,"bang_theo_hang");
- const top=[...makes].filter(x=>rowCount(x)>=nguong && rowMedian(x)>0)
+ const top=[...makes].filter(x=>rowCount(x)>=nguong && rowAverage(x)>0)
   .sort((a,b)=>rowCount(b)-rowCount(a)).slice(0,10)
-  .sort((a,b)=>rowMedian(b)-rowMedian(a));
- drawBar("make-price-chart",top.map(rowName),top.map(x=>rowMedian(x)/1e9),
-  "Giá trung vị (tỷ)",true,CHART_COLORS.median,top.map(rowCount));
+  .sort((a,b)=>rowAverage(b)-rowAverage(a));
+ drawBar("body-price-chart",top.map(rowName),top.map(x=>rowAverage(x)/1e9),
+  "Giá trung bình (tỷ)",true,CHART_COLORS.count,top.map(rowCount));
+
+ const years=getRows(data,"bang_theo_nam")
+  .filter(x=>rowCount(x)>=nguong && rowAverage(x)>0)
+  .sort((a,b)=>Number(rowName(a))-Number(rowName(b)));
+ drawLine("make-price-chart",years.map(rowName),years.map(x=>x.gia_trung_binh/1e9),
+  "Giá trung bình (tỷ)",CHART_COLORS.median);
 
  const bodies=getRows(data,"bang_theo_kieu_dang")
-  .filter(x=>rowCount(x)>=nguong && rowMedian(x)>0)
-  .sort((a,b)=>rowMedian(b)-rowMedian(a));
- drawBar("body-price-chart",bodies.map(rowName),bodies.map(x=>rowMedian(x)/1e9),
-  "Giá trung vị (tỷ)",true,CHART_COLORS.count,bodies.map(rowCount));
-
- const ages=getRows(data,"bang_theo_tuoi");
- const ageGroups=getRows(data,"bang_theo_tuoi_nhom")
-  .filter(x=>rowCount(x)>=nguong && rowMedian(x)>0);
- drawBar("age-price-chart",ageGroups.map(rowName),ageGroups.map(x=>rowMedian(x)/1e9),
-  "Giá trung vị (tỷ)",false,CHART_COLORS.age,ageGroups.map(rowCount));
+  .filter(x=>rowCount(x)>0)
+  .sort((a,b)=>rowCount(b)-rowCount(a));
+ drawBar("age-price-chart",bodies.map(rowName),bodies.map(rowCount),
+  "Số lượng tin đăng",true,CHART_COLORS.age,bodies.map(rowCount));
 
  fillTable("make-table",makes);
- fillTable("age-table",ages);
+ fillTable("age-table",years);
  renderInsights(data.insights||[]);
  $("dashboard-filter-summary").textContent=data.mo_ta_pham_vi||"Đang hiển thị dữ liệu theo điều kiện đã chọn.";
 }
