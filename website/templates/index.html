@@ -2252,10 +2252,14 @@ h1{color:#173d53!important;letter-spacing:-.65px!important}
 .insight-item{background:#fff!important;border:1px solid #e0eaee!important;color:#355365!important}
 .insight-item p,.insight-item li{color:#607987!important}
 .chart-grid{gap:16px!important}
-.chart-card{border-top:3px solid #19b5c4!important;min-height:340px!important}
-.chart-card .card-title{color:#173d53!important}
-.chart-price,.chart-count,.chart-median,.chart-age{border-top-color:#19b5c4!important}
-.chart-price .card-title,.chart-count .card-title,.chart-median .card-title,.chart-age .card-title{color:#173d53!important}
+.chart-card{border-top:4px solid #4A90E2!important;min-height:340px!important}
+.chart-card .card-title{color:#183B50!important;font-size:18px!important;font-weight:800!important}
+.chart-description{color:#526977!important;font-size:13px!important;line-height:1.7!important}
+.chart-price{border-top-color:#4A90E2!important}
+.chart-body{border-top-color:#F29B71!important}
+.chart-median{border-top-color:#9B8AE6!important}
+.chart-age{border-top-color:#78B98A!important}
+.chart-price .card-title,.chart-body .card-title,.chart-median .card-title,.chart-age .card-title{color:#183B50!important}
 .chart-wrap{height:260px!important}
 .table-wrap{border-color:#e0eaee!important}
 table{color:#294657!important}
@@ -3590,13 +3594,13 @@ tbody tr:hover{background:#f4fafb!important}
                 <div class="card-title">Phân bố mức giá rao bán</div><p class="chart-description">Số lượng tin đăng được chia theo từng khoảng giá.</p>
                 <div class="chart-wrap"><canvas id="price-chart"></canvas></div>
             </section>
-            <section class="card chart-card chart-body">
-                <div class="card-title">Giá rao bán theo hãng xe</div><p class="chart-description">So sánh giá rao bán trung bình giữa các hãng có ít nhất 30 tin đăng.</p>
-                <div class="chart-wrap"><canvas id="body-price-chart"></canvas></div>
-            </section>
             <section class="card chart-card chart-median">
                 <div class="card-title">Giá rao bán theo năm sản xuất</div><p class="chart-description">Thể hiện giá rao bán trung bình theo từng năm sản xuất; chỉ hiển thị năm có ít nhất 30 tin đăng.</p>
                 <div class="chart-wrap"><canvas id="make-price-chart"></canvas></div>
+            </section>
+            <section class="card chart-card chart-body">
+                <div class="card-title">Giá rao bán theo hãng xe</div><p class="chart-description">So sánh giá rao bán trung bình giữa các hãng có ít nhất 30 tin đăng.</p>
+                <div class="chart-wrap"><canvas id="body-price-chart"></canvas></div>
             </section>
             <section class="card chart-card chart-age">
                 <div class="card-title">Số lượng tin đăng theo kiểu dáng</div><p class="chart-description">Cho biết số tin đăng thuộc từng kiểu dáng xe trong phạm vi đang chọn.</p>
@@ -4277,10 +4281,10 @@ function destroyChart(id) {
 }
 
 const CHART_COLORS = {
-    price:"#10a9bd",
-    count:"#286d91",
-    median:"#20b8c8",
-    age:"#168fa5"
+    price:"#4A90E2",
+    count:"#F29B71",
+    median:"#9B8AE6",
+    age:"#78B98A"
 };
 let TABLE_ROWS = {make:[],age:[]};
 
@@ -4304,14 +4308,14 @@ function chartBaseOptions() {
             legend:{display:false},
             tooltip:{
                 backgroundColor:"rgba(7,35,54,.94)",
-                titleColor:"#e8f8ff",
+                titleColor:"#ffffff",
                 bodyColor:"#ffffff",
                 padding:12,
                 cornerRadius:10,
                 displayColors:true,
                 boxPadding:5,
-                titleFont:{family:"Be Vietnam Pro",size:12,weight:"600"},
-                bodyFont:{family:"Be Vietnam Pro",size:12,weight:"600"},
+                titleFont:{family:"Be Vietnam Pro",size:13,weight:"700"},
+                bodyFont:{family:"Be Vietnam Pro",size:13,weight:"600"},
                 callbacks:{
                     label:context=>" "+context.dataset.label+": "+compactChartValue(context.parsed.y ?? context.parsed.x)
                 }
@@ -4321,13 +4325,13 @@ function chartBaseOptions() {
             x:{
                 grid:{display:false},
                 border:{display:false},
-                ticks:{color:"#718b98",font:{family:"Be Vietnam Pro",size:12},padding:7}
+                ticks:{color:"#405766",font:{family:"Be Vietnam Pro",size:13,weight:"600"},padding:8}
             },
             y:{
                 beginAtZero:true,
                 grid:{color:"rgba(148,170,188,.17)",drawTicks:false},
                 border:{display:false},
-                ticks:{color:"#718b98",font:{family:"Be Vietnam Pro",size:12},padding:8}
+                ticks:{color:"#405766",font:{family:"Be Vietnam Pro",size:13,weight:"600"},padding:9}
             }
         }
     };
@@ -4363,8 +4367,8 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
     valueAxis.title={
         display:true,
         text:laGia ? "Giá rao bán trung bình (tỷ đồng)" : "Số tin đăng",
-        color:"#5c7887",
-        font:{family:"Be Vietnam Pro",size:12,weight:"600"}
+        color:"#405766",
+        font:{family:"Be Vietnam Pro",size:13,weight:"700"}
     };
     valueAxis.ticks.callback=value=>laGia
         ? Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})
@@ -4376,8 +4380,8 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
         options.scales.x.title={
             display:true,
             text:"Khoảng giá rao bán",
-            color:"#5c7887",
-            font:{family:"Be Vietnam Pro",size:12,weight:"600"}
+            color:"#405766",
+            font:{family:"Be Vietnam Pro",size:13,weight:"700"}
         };
     }
     charts[id]=new Chart($(id),{
@@ -4407,20 +4411,20 @@ function drawLine(id,labels,values,label,color=CHART_COLORS.age) {
     const canvas=$(id);
     const ctx=canvas.getContext("2d");
     const gradient=ctx.createLinearGradient(0,0,0,canvas.clientHeight||260);
-    gradient.addColorStop(0,"rgba(16,169,189,.20)");
-    gradient.addColorStop(1,"rgba(16,169,189,.015)");
+    gradient.addColorStop(0,color+"33");
+    gradient.addColorStop(1,color+"03");
     const options=chartBaseOptions();
     options.plugins.tooltip.callbacks.label=context=>
         " "+label+": "+Number(context.parsed.y).toLocaleString("vi-VN",{minimumFractionDigits:2,maximumFractionDigits:2})+" tỷ đồng";
     options.scales.y={
         ...options.scales.y,
         beginAtZero:false,
-        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#5c7887",font:{family:"Be Vietnam Pro",size:12,weight:"600"}},
+        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#405766",font:{family:"Be Vietnam Pro",size:13,weight:"700"}},
         ticks:{...options.scales.y.ticks,callback:value=>Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})}
     };
     options.scales.x={
         ...options.scales.x,
-        title:{display:true,text:"Năm sản xuất",color:"#5c7887",font:{family:"Be Vietnam Pro",size:12,weight:"600"}}
+        title:{display:true,text:"Năm sản xuất",color:"#405766",font:{family:"Be Vietnam Pro",size:13,weight:"700"}}
     };
     charts[id]=new Chart(canvas,{
         type:"line",
