@@ -636,6 +636,31 @@ tbody tr:hover{background:#f7f9fb}
 @media(max-width:420px){.nav-links a{font-size:10px;padding:8px 7px}.form-grid{grid-template-columns:1fr}.kpi-value{font-size:18px}}
 /* ===== END VISUAL REFINEMENT ===== */
 
+/* ===== PREDICTION RESULT DETAILS ===== */
+.result-panel #prediction-result{display:block}
+.result-panel #prediction-result.hidden{display:none!important}
+.result-panel .result-price{margin:20px 0 15px;padding:24px 16px;background:linear-gradient(145deg,#102b49,#1b4262);border:1px solid rgba(226,163,75,.22);box-shadow:0 10px 24px rgba(16,31,50,.12)}
+.result-panel .result-price span{color:#d8e3ec;font-size:10px;font-weight:800;letter-spacing:1.2px}
+.result-panel .result-price strong{color:#fff;font-size:clamp(25px,2.2vw,32px);margin:8px 0 4px}
+.result-panel .result-price small{color:#c4d1dc;font-size:10px}
+.prediction-range-card,.prediction-vehicle-card{background:#fff;border:1px solid #e1e7ed;border-radius:9px;padding:16px;margin-top:13px}
+.prediction-range-heading,.prediction-vehicle-heading{font-size:13px;font-weight:800;color:#183653;margin-bottom:12px}
+.prediction-range-value{display:block;color:#174f78;font-size:21px;line-height:1.4;margin-bottom:13px}
+.prediction-range-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prediction-range-points>div{background:#f3f6f8;border-radius:7px;padding:11px}
+.prediction-range-points span{display:block;color:#718091;font-size:10px;margin-bottom:5px}
+.prediction-range-points strong{color:#243649;font-size:14px}
+.prediction-vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.prediction-vehicle-item{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.prediction-vehicle-icon{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:7px;background:#edf2f5;color:#174f78;font-size:13px}
+.prediction-vehicle-copy{min-width:0}
+.prediction-vehicle-copy span{display:block;color:#718091;font-size:10px;line-height:1.4;margin-bottom:3px}
+.prediction-vehicle-copy strong{display:block;color:#243649;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.result-panel #prediction-result>.result-note{margin-top:13px!important}
+@media(max-width:420px){.prediction-vehicle-grid{gap:12px 7px}.prediction-vehicle-copy strong{font-size:11px}.prediction-range-points strong{font-size:12px}}
+/* ===== END PREDICTION RESULT DETAILS ===== */
+
+
 
 /* ===== DUDOANGIAXECU BRAND + DISTINCTIVE VISUAL SYSTEM ===== */
 :root{
@@ -2363,16 +2388,23 @@ tbody tr:hover{background:#f4fafb!important}
             <div id="prediction-loading" class="request-loading hidden" role="status" aria-live="polite"><div class="loading-emblem"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M9 43a23 23 0 1 1 46 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="m15 32 5 1m2-12 4 3m8-9v5m11 0-2 5m9 7-5 1" stroke="#62cbd2" stroke-width="2.5" stroke-linecap="round"/><path d="m32 39 12-16" stroke="#e4a94f" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="39" r="5" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M17 51h30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span class="scan-ring"></span></div><strong>Đang phân tích thông tin xe</strong><p>Hệ thống đang đối chiếu các đặc điểm xe với dữ liệu thị trường để ước tính mức giá tham khảo.</p><div class="loading-track"><span></span></div><small>Vui lòng chờ trong giây lát</small></div>
             <div id="prediction-result" class="hidden">
                 <div class="result-price">
-                    <span>Giá dự đoán</span>
+                    <span>GIÁ DỰ ĐOÁN</span>
                     <strong id="predicted-price">--</strong>
+                    <small>Giá ước tính của chiếc xe</small>
                 </div>
-                <div class="metric">
-                    <span>Khoảng giá tham khảo</span>
-                    <strong id="predicted-range">--</strong>
+                <div class="prediction-range-card">
+                    <div class="prediction-range-heading">Khoảng giá tham khảo</div>
+                    <strong id="predicted-range" class="prediction-range-value">--</strong>
+                    <div class="prediction-range-points">
+                        <div><span>Mức thấp</span><strong id="predicted-range-low">--</strong></div>
+                        <div><span>Mức cao</span><strong id="predicted-range-high">--</strong></div>
+                    </div>
                 </div>
-                <p class="result-note" style="margin-top:20px">
-                    Kết quả được ước tính từ mô hình học máy và dữ liệu rao bán đã thu thập. Đây không phải giá giao dịch bảo đảm.
-                </p>
+                <div class="prediction-vehicle-card">
+                    <div class="prediction-vehicle-heading">Thông tin phương tiện</div>
+                    <div id="prediction-vehicle-info" class="prediction-vehicle-grid"></div>
+                </div>
+                <p class="result-note">Giá dự đoán chỉ mang tính tham khảo, không phải giá giao dịch được đảm bảo.</p>
                 <div id="prediction-warning" class="result-alert"></div>
             </div>
         </section>
@@ -2865,6 +2897,50 @@ async function updateDependentOptions(prefix,resetChildren=true) {
     }
 }
 
+function renderPredictionVehicleInfo() {
+    const wrap = $("prediction-vehicle-info");
+    wrap.innerHTML = "";
+    const icons = {
+        hang_xe:"🚘", dong_xe:"🏷", tuoi_xe:"📅", so_km_da_di:"🛣",
+        xuat_xu:"🌐", kieu_dang:"🚗", so_cho_ngoi:"👥", nhien_lieu:"⛽",
+        hop_so:"⚙", dung_tich_dong_co:"🔧", khu_vuc:"📍",
+        mau_ngoai_that:"🎨", mau_noi_that:"🪑", dan_dong:"🔩", so_cua:"🚪"
+    };
+    FEATURES.forEach(key => {
+        const input = $("p_"+key);
+        if (!input || input.value === "") return;
+        let value = input.tagName === "SELECT"
+            ? input.options[input.selectedIndex]?.textContent?.trim()
+            : input.value.trim();
+        if (!value) return;
+        if (key === "so_km_da_di") value = Number(value).toLocaleString("vi-VN") + " km";
+        else if (key === "tuoi_xe") value = Number(value).toLocaleString("vi-VN") + " năm";
+        else if (key === "dung_tich_dong_co") value = Number(value).toLocaleString("vi-VN") + " L";
+        else if (key === "so_cho_ngoi") value = value + " chỗ";
+        else if (key === "so_cua") value = value + " cửa";
+        const item = document.createElement("div");
+        item.className = "prediction-vehicle-item";
+        const icon = document.createElement("span");
+        icon.className = "prediction-vehicle-icon";
+        icon.textContent = icons[key] || "•";
+        const copy = document.createElement("div");
+        copy.className = "prediction-vehicle-copy";
+        const label = document.createElement("span");
+        label.textContent = LABELS[key] || key;
+        const content = document.createElement("strong");
+        content.textContent = value;
+        copy.append(label, content);
+        item.append(icon, copy);
+        wrap.appendChild(item);
+    });
+    if (!wrap.children.length) {
+        const note = document.createElement("span");
+        note.className = "result-note";
+        note.textContent = "Không có thông tin bổ sung.";
+        wrap.appendChild(note);
+    }
+}
+
 function collect(prefix) {
     const result = {};
     FEATURES.forEach(key => {
@@ -2942,15 +3018,22 @@ $("prediction-form").addEventListener("submit",async e=>{
         $("predicted-price").textContent=formatMoney(price);
 
         const range=data.khoang_tham_khao;
+        let rangeLow=null, rangeHigh=null;
         if(Array.isArray(range)) {
-            $("predicted-range").textContent=formatMoney(range[0])+" – "+formatMoney(range[1]);
+            rangeLow=range[0]; rangeHigh=range[1];
         } else if(range && typeof range==="object") {
-            $("predicted-range").textContent=
-                formatMoney(range.thap_nhat ?? range.min)+" – "+
-                formatMoney(range.cao_nhat ?? range.max);
-        } else {
-            $("predicted-range").textContent="Chưa có thông tin";
+            rangeLow=range.thap_nhat ?? range.min;
+            rangeHigh=range.cao_nhat ?? range.max;
         }
+        $("predicted-range").textContent =
+            rangeLow!==null && rangeLow!==undefined && rangeHigh!==null && rangeHigh!==undefined
+                ? formatMoney(rangeLow)+" – "+formatMoney(rangeHigh)
+                : "Chưa có thông tin";
+        $("predicted-range-low").textContent =
+            rangeLow!==null && rangeLow!==undefined ? formatMoney(rangeLow) : "Chưa có thông tin";
+        $("predicted-range-high").textContent =
+            rangeHigh!==null && rangeHigh!==undefined ? formatMoney(rangeHigh) : "Chưa có thông tin";
+        renderPredictionVehicleInfo();
 
         $("prediction-warning").textContent = Array.isArray(data.canh_bao) && data.canh_bao.length
             ? "Lưu ý: " + data.canh_bao.join("; ")
