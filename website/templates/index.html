@@ -1338,6 +1338,29 @@ body:after{
 #check-percent{display:block;font-size:12px;font-weight:600;color:#66818a;margin-top:6px}
 @media(max-width:700px){.insight-grid{grid-template-columns:1fr}.insight-title{font-size:14px}}
 
+
+.range-section{display:block;margin:20px 0;padding:18px 18px 14px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.range-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--navy)}
+.range-visual{padding:12px 4px 4px}
+.range-track{position:relative;height:12px;margin:38px 0 48px;border-radius:20px;background:#e5ebf0}
+.range-reference-band{position:absolute;top:0;height:100%;border-radius:20px;background:rgba(37,129,153,.25)}
+.range-marker{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.range-marker-asking{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#d89b3d;box-shadow:0 1px 5px #8296a8;z-index:2}
+.range-marker-predicted{width:3px;height:28px;background:#174f78;top:50%;z-index:3}
+.range-price-label,.range-predicted-label{position:absolute;top:25px;white-space:nowrap;font-size:10px;font-weight:700;color:#42586b;transform:translateX(-50%)}
+.range-price-label{color:#a46b1b}.range-predicted-label{color:#174f78}
+.range-legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 18px;font-size:10px;color:#647586}
+.range-legend span{display:flex;align-items:center;gap:6px}
+.range-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.legend-asking{background:#d89b3d}.legend-predicted{background:#174f78}.legend-reference{background:rgba(37,129,153,.45)}
+.range-endpoints{display:flex;justify-content:space-between;gap:12px}
+.range-endpoints span{display:flex;flex-direction:column;gap:5px}.range-endpoints span:last-child{text-align:right}
+.range-endpoints small{font-size:8px;letter-spacing:.5px;color:#81909d}.range-endpoints strong{font-size:11px;color:#334b60}
+.range-explanation{margin-top:12px;font-size:11px;line-height:1.7;color:#647586}
+.range-badge{font-size:10px;font-weight:700;padding:6px 9px;border-radius:20px;background:#edf2f5;color:#536779}
+.range-badge.inside{background:#eaf2f4;color:#285d6c}.range-badge.outside{background:#f2f0eb;color:#76613f}
+.assessment{background:#edf3f6;color:#23445b}.assessment strong{display:block}.assessment p{margin-top:7px;font-size:12px;font-weight:500;line-height:1.7}
+@media(max-width:700px){.range-section{padding:14px 12px}.range-heading{align-items:flex-start;flex-direction:column}.range-legend{gap:9px}}
 </style>
 </head>
 
@@ -1509,29 +1532,42 @@ body:after{
             </div>
             <div id="check-loading" class="request-loading hidden" role="status" aria-live="polite"><div class="loading-emblem"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M9 43a23 23 0 1 1 46 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="m15 32 5 1m2-12 4 3m8-9v5m11 0-2 5m9 7-5 1" stroke="#62cbd2" stroke-width="2.5" stroke-linecap="round"/><path d="m32 39 12-16" stroke="#e4a94f" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="39" r="5" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M17 51h30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span class="scan-ring"></span></div><strong>Đang đối chiếu mức giá</strong><p>Hệ thống đang xử lý thông tin xe và so sánh giá rao bán với khoảng giá tham khảo.</p><div class="loading-track"><span></span></div><small>Vui lòng chờ trong giây lát</small></div>
             <div id="check-result" class="hidden">
-                <div class="result-metrics">
-                    <div class="metric">
-                        <span>Mức giá bạn đang cân nhắc</span>
-                        <strong id="check-asking">--</strong>
+<div class="result-metrics">
+<div class="metric"><span>Mức giá bạn đang cân nhắc</span><strong id="check-asking">--</strong></div>
+<div class="metric"><span>Giá tham chiếu từ mô hình</span><strong id="check-predicted">--</strong></div>
+<div class="metric"><span>Khoảng tham khảo</span><strong id="check-range">--</strong></div>
+<div class="metric metric-wide"><span>Mức chênh lệch</span><strong id="check-difference">--</strong><small id="check-percent">--</small></div>
+</div>
+<div id="assessment" class="assessment">Nhận định đang được cập nhật</div>
+<div class="range-section">
+                    <div class="range-heading">
+                        <strong>Vị trí mức giá đang cân nhắc trong khoảng tham khảo</strong>
+                        <span id="range-position-badge">Đang xác định</span>
                     </div>
-                    <div class="metric">
-                        <span>Giá tham chiếu từ mô hình</span>
-                        <strong id="check-predicted">--</strong>
+                    <div class="range-visual" id="range-visual">
+                        <div class="range-track">
+                            <span class="range-reference-band" id="range-reference-band"></span>
+                            <span class="range-marker range-marker-asking" id="range-marker"></span>
+                            <span class="range-marker range-marker-predicted" id="range-predicted-marker"></span>
+                            <span class="range-price-label" id="range-price-label">Mức giá đang cân nhắc</span>
+                            <span class="range-predicted-label" id="range-predicted-label">Giá tham chiếu</span>
+                        </div>
+                        <div class="range-legend">
+                            <span><i class="legend-asking"></i>Mức giá đang cân nhắc</span>
+                            <span><i class="legend-predicted"></i>Giá tham chiếu từ mô hình</span>
+                            <span><i class="legend-reference"></i>Khoảng tham khảo</span>
+                        </div>
+                        <div class="range-endpoints">
+                            <span><small>ĐẦU PHẠM VI HIỂN THỊ</small><strong id="range-low-label">--</strong></span>
+                            <span><small>CUỐI PHẠM VI HIỂN THỊ</small><strong id="range-high-label">--</strong></span>
+                        </div>
                     </div>
-                    <div class="metric metric-wide">
-                        <span>Mức chênh lệch</span>
-                        <strong id="check-difference">--</strong>
-                        <small id="check-percent">--</small>
-                    </div>
+                    <p class="range-explanation" id="range-position-text">Nhập thông tin xe và giá rao bán để xem vị trí.</p>
                 </div>
-                <div id="assessment" class="assessment">Nhận định đang được cập nhật</div>
-                <div class="comparison-guide">
-                    <strong>Thông tin cần biết</strong>
-                    <p>Giá tham chiếu được xây dựng từ dữ liệu tin đăng ô tô đã qua sử dụng trên Bonbanh.com. Kết quả phản ánh mối tương quan về giá giữa những chiếc xe có đặc điểm tương tự trong dữ liệu, không phải giá giao dịch thực tế hay kết luận về giá trị của một chiếc xe cụ thể.</p>
-                    <p>Bạn có thể sử dụng kết quả này như một nguồn thông tin bổ sung khi tham khảo giá mua, cân nhắc giá bán hoặc tìm hiểu thị trường. Việc đánh giá cuối cùng vẫn cần dựa trên tình trạng thực tế của xe và các thông tin liên quan.</p>
-                </div>
-                <p class="result-note" id="check-warning"></p>
-            </div>
+<div class="comparison-guide"><strong>Thông tin cần biết</strong>
+<p>Giá tham chiếu được xây dựng từ dữ liệu tin đăng ô tô đã qua sử dụng trên Bonbanh.com. Kết quả phản ánh mối tương quan về giá giữa những chiếc xe có đặc điểm tương tự trong dữ liệu, không phải giá giao dịch thực tế hay kết luận về giá trị của một chiếc xe cụ thể.</p>
+<p>Bạn có thể sử dụng kết quả này như một nguồn thông tin bổ sung khi tham khảo giá mua, cân nhắc giá bán hoặc tìm hiểu thị trường. Việc đánh giá cuối cùng vẫn cần dựa trên tình trạng thực tế của xe và các thông tin liên quan.</p></div>
+<p class="result-note" id="check-warning"></p></div>>
         </section>
     </div>
 </section>
@@ -2046,37 +2082,80 @@ $("check-form").addEventListener("submit",async e=>{
 
         $("check-asking").textContent=formatMoney(data.gia_rao ?? asking);
         $("check-predicted").textContent=formatMoney(data.gia_du_doan);
-        const difference=Number(data.chenh_lech);
-        const percent=Number(data.ty_le_chenh_lech);
-        $("check-difference").textContent=Number.isFinite(difference)
-            ? (difference>0?"+ ":difference<0?"- ":"")+formatMoney(Math.abs(difference))
-            : "Chưa xác định";
-        $("check-percent").textContent=Number.isFinite(percent)
-            ? (percent>0?"+":"")+percent.toFixed(1).replace(".",",")+"% so với mức tham chiếu"
-            : "Chưa xác định tỷ lệ chênh lệch";
-
-        const assessment=$("assessment");
-        if(!Number.isFinite(percent)) {
-            assessment.textContent="Chưa đủ cơ sở để phân loại mức chênh lệch.";
-            assessment.className="assessment";
-        } else if(percent < -3) {
-            assessment.textContent="Thấp hơn mức tham chiếu";
-            assessment.className="assessment";
-            assessment.insertAdjacentHTML("beforeend","<p>Mức giá bạn đang cân nhắc nằm dưới mức ước tính của mô hình đối với những chiếc xe có đặc điểm tương đồng.</p>");
-        } else if(percent > 3) {
-            assessment.textContent="Cao hơn mức tham chiếu";
-            assessment.className="assessment";
-            assessment.insertAdjacentHTML("beforeend","<p>Mức giá bạn đang cân nhắc nằm trên mức ước tính của mô hình đối với những chiếc xe có đặc điểm tương đồng.</p>");
-        } else {
-            assessment.textContent="Gần mức tham chiếu";
-            assessment.className="assessment";
-            assessment.insertAdjacentHTML("beforeend","<p>Mức giá bạn đang cân nhắc tương đối sát với kết quả ước tính của mô hình.</p>");
-        }
-
+        const difference=Number(data.chenh_lech), percent=Number(data.ty_le_chenh_lech);
+        $("check-difference").textContent=Number.isFinite(difference)?(difference>0?"+ ":difference<0?"- ":"")+formatMoney(Math.abs(difference)):"Chưa xác định";
+        $("check-percent").textContent=Number.isFinite(percent)?(percent>0?"+":"")+Math.abs(percent).toFixed(1).replace(".",",")+"% so với mức tham chiếu":"Chưa xác định tỷ lệ chênh lệch";
+        const range=data.khoang_tham_khao;let low=null,high=null;
+        if(Array.isArray(range))[low,high]=range;else if(range&&typeof range==="object"){low=range.thap_nhat??range.min;high=range.cao_nhat??range.max}
+        $("check-range").textContent=low!=null&&high!=null?formatMoney(low)+" – "+formatMoney(high):"Chưa có dữ liệu";
+        const assessment=$("assessment");assessment.innerHTML="";
+        if(!Number.isFinite(percent)){assessment.textContent="Chưa đủ cơ sở để phân loại mức chênh lệch."}
+        else{const title=document.createElement("strong"),desc=document.createElement("p");
+        if(percent < -3){title.textContent="Thấp hơn mức tham chiếu";desc.textContent="Mức giá bạn đang cân nhắc nằm dưới mức ước tính của mô hình đối với những chiếc xe có đặc điểm tương đồng."}
+        else if(percent > 3){title.textContent="Cao hơn mức tham chiếu";desc.textContent="Mức giá bạn đang cân nhắc nằm trên mức ước tính của mô hình đối với những chiếc xe có đặc điểm tương đồng."}
+        else{title.textContent="Gần mức tham chiếu";desc.textContent="Mức giá bạn đang cân nhắc tương đối sát với kết quả ước tính của mô hình."}
+        assessment.append(title,desc)}
         const warnings=Array.isArray(data.canh_bao)?data.canh_bao:[];
-        $("check-warning").textContent=warnings.length
-            ? "Lưu ý về dữ liệu đầu vào: "+warnings.join("; ")
-            : "";
+        $("check-warning").textContent=warnings.length?"Lưu ý về dữ liệu đầu vào: "+warnings.join("; "):"";
+        const rangeVisual=$("range-visual");
+        const predicted=Number(data.gia_du_doan);
+        if(low!=null && high!=null && Number.isFinite(Number(low)) &&
+           Number.isFinite(Number(high)) && Number(high)>Number(low) &&
+           Number.isFinite(predicted)) {
+            low=Number(low);
+            high=Number(high);
+            const rawPosition=(asking-low)/(high-low)*100;
+            const domainMin=Math.min(low,asking,predicted);
+            const domainMax=Math.max(high,asking,predicted);
+            const padding=Math.max((domainMax-domainMin)*0.12,domainMax*0.025,1000000);
+            const displayMin=Math.max(0,domainMin-padding);
+            const displayMax=domainMax+padding;
+            const toPosition=value=>(value-displayMin)/(displayMax-displayMin)*100;
+            const askingPosition=toPosition(asking);
+            const predictedPosition=toPosition(predicted);
+            const referenceLeft=toPosition(low);
+            const referenceRight=toPosition(high);
+
+            $("range-marker").style.left=askingPosition+"%";
+            $("range-predicted-marker").style.left=predictedPosition+"%";
+            $("range-reference-band").style.left=referenceLeft+"%";
+            $("range-reference-band").style.width=Math.max(0,referenceRight-referenceLeft)+"%";
+            $("range-price-label").style.left=Math.max(8,Math.min(92,askingPosition))+"%";
+            $("range-predicted-label").style.left=Math.max(8,Math.min(92,predictedPosition))+"%";
+            if(Math.abs(askingPosition-predictedPosition)<18) {
+                $("range-price-label").style.transform=askingPosition<=predictedPosition?"translateX(0)":"translateX(-100%)";
+                $("range-predicted-label").style.transform=askingPosition<=predictedPosition?"translateX(-100%)":"translateX(0)";
+            } else {
+                $("range-price-label").style.transform="translateX(-50%)";
+                $("range-predicted-label").style.transform="translateX(-50%)";
+            }
+            $("range-price-label").textContent="Giá rao: "+formatCompact(asking);
+            $("range-predicted-label").textContent="Dự đoán: "+formatCompact(predicted);
+            $("range-low-label").textContent=formatCompact(displayMin);
+            $("range-high-label").textContent=formatCompact(displayMax);
+
+            $("range-position-badge").textContent=rawPosition<0
+                ? "Thấp hơn khoảng tham khảo"
+                : rawPosition>100 ? "Cao hơn khoảng tham khảo" : "Trong khoảng tham khảo";
+            $("range-position-badge").className=rawPosition<0 || rawPosition>100
+                ? "range-badge outside" : "range-badge inside";
+
+            let explanation;
+            if(asking<low) {
+                explanation="Mức giá đang cân nhắc thấp hơn cận dưới khoảng tham khảo "+formatMoney(low-asking)+". Chấm tròn biểu thị giá rao; vạch đứng biểu thị giá tham chiếu từ mô hình. Vì giá rao nằm ngoài khoảng, phạm vi thanh được nới rộng để vẫn nhìn thấy cả hai mức giá.";
+            } else if(asking>high) {
+                explanation="Mức giá đang cân nhắc cao hơn cận trên khoảng tham khảo "+formatMoney(asking-high)+". Chấm tròn biểu thị giá rao; vạch đứng biểu thị giá tham chiếu từ mô hình. Vì giá rao nằm ngoài khoảng, phạm vi thanh được nới rộng để vẫn nhìn thấy cả hai mức giá.";
+            } else {
+                explanation="Mức giá đang cân nhắc nằm trong khoảng tham khảo. Chấm tròn biểu thị giá rao, vạch đứng biểu thị giá tham chiếu từ mô hình và dải màu biểu thị khoảng tham khảo. Đối chiếu vị trí hai dấu để nhận biết giá rao đang cao hay thấp hơn mức ước tính.";
+            }
+            $("range-position-text").textContent=explanation;
+            rangeVisual.classList.remove("hidden");
+        } else {
+            rangeVisual.classList.add("hidden");
+            $("range-position-badge").textContent="Chưa có dữ liệu";
+            $("range-position-badge").className="range-badge";
+            $("range-position-text").textContent="Chưa đủ dữ liệu để xác định vị trí mức giá đang cân nhắc.";
+        }
     } catch(error) {
         $("check-empty").classList.remove("hidden");$("check-status").textContent=error.message;$("check-status").className="status error";
     } finally {
@@ -2351,24 +2430,16 @@ document.addEventListener("click",e=>{const f=e.target.closest(".column-filter")
 function renderInsights(items){
  const wrap=$("stats-insights");wrap.innerHTML="";
  if(!items||!items.length){
-  wrap.innerHTML='<div class="insight-empty">Chưa có đủ nhóm dữ liệu để đưa ra nhận định trong phạm vi đang chọn.</div>';
-  return;
+  const empty=document.createElement("div");empty.className="insight-empty";
+  empty.textContent="Không có tin đăng phù hợp với điều kiện lọc.";
+  wrap.appendChild(empty);return;
  }
  items.slice(0,4).forEach(item=>{
-  const card=document.createElement("article");
-  card.className="insight-item";
-  const title=document.createElement("h3");
-  title.className="insight-title";
-  title.textContent=item.title||"Điểm đáng chú ý";
-  card.appendChild(title);
+  const card=document.createElement("article");card.className="insight-item";
+  const title=document.createElement("h3");title.className="insight-title";title.textContent=item.title||"Điểm đáng chú ý";card.appendChild(title);
   const list=document.createElement("ul");
-  (item.details||[]).forEach(detail=>{
-   const li=document.createElement("li");
-   li.textContent=detail;
-   list.appendChild(li);
-  });
-  card.appendChild(list);
-  wrap.appendChild(card);
+  (item.details||[]).forEach(detail=>{const li=document.createElement("li");li.textContent=detail;list.appendChild(li)});
+  card.appendChild(list);wrap.appendChild(card);
  });
 }
 function renderStats(data){
