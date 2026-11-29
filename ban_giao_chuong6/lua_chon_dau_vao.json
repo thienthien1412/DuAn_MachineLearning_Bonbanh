@@ -1,33 +1,33 @@
 {
  "cot_so": {
   "so_km_da_di": {
-   "min": 0.0,
-   "max": 480000.0,
-   "trung_vi": 50000.0,
+   "min": 0,
+   "max": 480000,
+   "trung_vi": 50000,
    "so_nguyen": true
   },
   "so_cho_ngoi": {
-   "min": 2.0,
-   "max": 47.0,
-   "trung_vi": 5.0,
+   "min": 2,
+   "max": 47,
+   "trung_vi": 5,
    "so_nguyen": true
   },
   "so_cua": {
-   "min": 1.0,
-   "max": 5.0,
-   "trung_vi": 5.0,
+   "min": 1,
+   "max": 5,
+   "trung_vi": 5,
    "so_nguyen": true
   },
   "dung_tich_dong_co": {
    "min": 0.7,
    "max": 12.9,
-   "trung_vi": 2.0,
+   "trung_vi": 2,
    "so_nguyen": false
   },
   "tuoi_xe": {
-   "min": 0.0,
-   "max": 37.0,
-   "trung_vi": 6.0,
+   "min": 0,
+   "max": 37,
+   "trung_vi": 6,
    "so_nguyen": true
   }
  },
@@ -2166,7 +2166,8 @@
   "so_cua",
   "dan_dong",
   "dong_xe",
-  "dung_tich_dong_co"
+  "dung_tich_dong_co",
+  "khu_vuc"
  ],
  "dong_xe_theo_hang": {
   "Acura": [
