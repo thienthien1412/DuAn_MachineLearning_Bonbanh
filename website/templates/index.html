@@ -3282,6 +3282,40 @@ tbody tr:hover{background:#f4fafb!important}
 }
 /* ===== END FINAL LAYOUT CORRECTION ===== */
 
+
+/* ===== ALIGN LOW REFERENCE CARD WITH LEFT CONTENT EDGE ===== */
+#page-home #prediction-result .prediction-range-card .prediction-range-points{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    gap:10px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+}
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div,
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(1),
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(2){
+    grid-column:auto!important;
+    grid-row:auto!important;
+    justify-self:stretch!important;
+    position:static!important;
+    left:auto!important;
+    right:auto!important;
+    transform:none!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+}
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div:first-child{
+    grid-column:1!important;
+    margin-left:0!important;
+    padding-left:0!important;
+}
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(2){
+    grid-column:2!important;
+}
+
 </style>
 </head>
 
@@ -4540,38 +4574,3 @@ initialize();
 </script>
 </body>
 </html>
-
-
-/* ===== FIX PREDICTION RANGE LEFT ALIGNMENT ===== */
-/* Hai ô thấp/cao bắt đầu từ mép trái vùng nội dung, không chừa cột cho tiêu đề. */
-#page-home #prediction-result .prediction-range-card{
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:stretch!important;
-}
-#page-home #prediction-result .prediction-range-card .prediction-range-points{
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    grid-auto-flow:row!important;
-    justify-content:stretch!important;
-    align-items:stretch!important;
-    gap:10px!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:0!important;
-}
-#page-home #prediction-result .prediction-range-card .prediction-range-points>div{
-    grid-column:auto!important;
-    grid-row:auto!important;
-    justify-self:stretch!important;
-    position:static!important;
-    left:auto!important;
-    right:auto!important;
-    transform:none!important;
-    width:100%!important;
-    min-width:0!important;
-    box-sizing:border-box!important;
-}
-#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(1){grid-column:1!important}
-#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(2){grid-column:2!important}
