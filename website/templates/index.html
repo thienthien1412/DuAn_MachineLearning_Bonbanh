@@ -230,6 +230,18 @@ h1 {
     margin-bottom:8px;
 }
 
+.comparison-guide {
+    margin:18px 0;
+    padding:15px 17px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#f7faff;
+    color:var(--text);
+    line-height:1.75;
+}
+.comparison-guide strong {display:block;margin-bottom:6px;color:var(--navy)}
+.comparison-guide p + p {margin-top:6px}
+
 .required {color:#e24e55}
 .optional {font-size:10px;color:#9aa8bb;font-weight:500}
 
@@ -1507,6 +1519,12 @@ body:after{
                         <strong id="check-percent">--</strong>
                     </div>
                 </div>
+                <div class="comparison-guide">
+                    <strong>Hướng dẫn đọc kết quả</strong>
+                    <p>Giá mô hình dự đoán là mức giá ước tính từ đặc điểm xe đã nhập. Mức chênh lệch được tính bằng giá rao bán trừ giá dự đoán; tỷ lệ chênh lệch lấy giá dự đoán làm mốc.</p>
+                    <p>Tỷ lệ dương nghĩa là giá rao cao hơn mức mô hình ước tính; tỷ lệ âm nghĩa là thấp hơn. Khoảng tham khảo cho biết vùng giá mô hình đưa ra kèm kết quả, không phải khoảng giá giao dịch đã được xác nhận.</p>
+                    <p>Hãy dùng kết quả như một nguồn tham khảo khi xem xét tin đăng. Tình trạng thực tế, lịch sử sử dụng và các yếu tố chưa được nhập có thể khiến giá phù hợp khác với ước tính.</p>
+                </div>
                 <div class="range-section">
                     <div class="range-heading">
                         <strong>Vị trí giá rao bán trong khoảng tham khảo</strong>
@@ -1701,7 +1719,7 @@ const LABELS = {
 };
 
 const REQUIRED = [
-    "khu_vuc","so_km_da_di","xuat_xu","kieu_dang",
+    "so_km_da_di","xuat_xu","kieu_dang",
     "so_cho_ngoi","hang_xe","nhien_lieu","tuoi_xe"
 ];
 
@@ -2121,13 +2139,11 @@ $("check-form").addEventListener("submit",async e=>{
 
             let explanation;
             if(asking<low) {
-                explanation="Giá rao bán thấp hơn cận dưới của khoảng tham khảo "+formatMoney(low-asking)+
-                    ". Vị trí trên thanh được mở rộng để không ghim giá rao vào mép.";
+                explanation="Giá rao bán thấp hơn cận dưới khoảng tham khảo "+formatMoney(low-asking)+". Chấm tròn biểu thị giá rao; vạch đứng biểu thị giá mô hình dự đoán. Vì giá rao nằm ngoài khoảng, phạm vi thanh được nới rộng để vẫn nhìn thấy cả hai mức giá.";
             } else if(asking>high) {
-                explanation="Giá rao bán cao hơn cận trên của khoảng tham khảo "+formatMoney(asking-high)+
-                    ". Vị trí trên thanh được mở rộng để không ghim giá rao vào mép.";
+                explanation="Giá rao bán cao hơn cận trên khoảng tham khảo "+formatMoney(asking-high)+". Chấm tròn biểu thị giá rao; vạch đứng biểu thị giá mô hình dự đoán. Vì giá rao nằm ngoài khoảng, phạm vi thanh được nới rộng để vẫn nhìn thấy cả hai mức giá.";
             } else {
-                explanation="Giá rao bán nằm trong khoảng tham khảo; thanh hiển thị đồng thời vị trí giá rao và giá mô hình dự đoán.";
+                explanation="Giá rao bán nằm trong khoảng tham khảo. Chấm tròn biểu thị giá rao, vạch đứng biểu thị giá mô hình dự đoán và dải màu biểu thị khoảng tham khảo. Đối chiếu vị trí hai dấu để nhận biết giá rao đang cao hay thấp hơn mức ước tính.";
             }
             $("range-position-text").textContent=explanation;
             rangeVisual.classList.remove("hidden");
