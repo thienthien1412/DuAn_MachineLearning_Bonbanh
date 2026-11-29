@@ -1829,6 +1829,183 @@ td {
     }
 }
 
+
+/* ===== AUTOGIA DARK TECH THEME ===== */
+:root {
+  --navy:#e8f2fb;
+  --blue:#43a8e8;
+  --blue2:#68c4f2;
+  --pale:#17334b;
+  --bg:#091522;
+  --white:#102235;
+  --text:#dce8f2;
+  --muted:#9aafc1;
+  --border:#254158;
+  --green:#48c7a0;
+  --red:#ff7b86;
+  --shadow:0 18px 42px rgba(0,0,0,.22);
+}
+html,body {background:#091522;color:#dce8f2}
+body {
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(24,104,150,.17),transparent 34%),
+    radial-gradient(ellipse at 92% 16%,rgba(22,76,119,.14),transparent 30%),
+    #091522;
+}
+.navbar {
+  background:rgba(8,20,33,.94);
+  border-bottom:1px solid rgba(91,155,190,.2);
+  box-shadow:0 8px 30px rgba(0,0,0,.24);
+  backdrop-filter:blur(14px);
+}
+.brand,.brand:hover {color:#f1f7fc!important}
+.brand-icon {background:linear-gradient(145deg,#1a5d83,#12354f);color:#dff7ff;border:1px solid rgba(113,203,237,.28)}
+.nav-links a {color:#b8cbd9}
+.nav-links a:hover,.nav-links a.active {
+  color:#eaf8ff;
+  background:rgba(54,157,211,.16);
+  box-shadow:inset 0 0 0 1px rgba(88,190,235,.22);
+}
+.container {color:var(--text)}
+.page-heading {
+  background:#10283d;
+  border:1px solid rgba(96,173,211,.2);
+  box-shadow:0 20px 48px rgba(0,0,0,.22);
+}
+.page-heading:after {
+  background-image:linear-gradient(90deg,rgba(5,17,29,.97),rgba(7,28,45,.84) 52%,rgba(7,28,45,.34)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85');
+  opacity:1;
+}
+#page-stats .page-heading:after {
+  background-image:linear-gradient(90deg,rgba(5,17,29,.97),rgba(7,28,45,.84) 52%,rgba(7,28,45,.34)),url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1800&q=85');
+}
+.page-heading h1,.hero h1 {color:#f3f9ff!important}
+.page-heading .subtitle,.hero p {color:#c3d5e3!important}
+.page-heading .eyebrow,.hero .eyebrow {color:#78d5f0!important}
+.hero {
+  border:1px solid rgba(104,190,224,.24);
+  background-image:linear-gradient(90deg,rgba(5,17,29,.96) 0%,rgba(7,28,45,.82) 49%,rgba(7,28,45,.22) 100%),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85');
+  box-shadow:0 22px 52px rgba(0,0,0,.28);
+}
+.hero:before {background:linear-gradient(180deg,#58c7ec,#247eb7)}
+.button {
+  color:#061725;
+  background:linear-gradient(135deg,#65c9ed,#3a9ed4);
+  box-shadow:0 8px 22px rgba(37,151,205,.2);
+}
+.button:hover {background:linear-gradient(135deg,#8bdcf6,#55b7e5);color:#061725}
+.button.secondary {background:#18364d;color:#9bdcf4;border:1px solid #315c77}
+.card,.result-panel,.shortcut,.kpi,.chart-card,.insight-panel {
+  background:linear-gradient(145deg,#12283b,#0f2234);
+  border:1px solid #27445b;
+  box-shadow:var(--shadow);
+  color:#dce8f2;
+}
+.card-title,.card-title strong {color:#e8f3fb}
+.card-title .symbol,.kpi-icon,.shortcut-icon {
+  background:#18374e;
+  color:#78cdef;
+  border:1px solid rgba(100,190,228,.14);
+}
+.field-section {
+  background:#10283b!important;
+  border-color:#29475d!important;
+}
+.field-section-basic {background:linear-gradient(145deg,#102b3d,#102637)!important}
+.field-section-extra {background:linear-gradient(145deg,#13283a,#112436)!important}
+.section-label,.field-section-basic .section-label {color:#7ed5ed!important;border-color:#29495d!important}
+.field-section-extra .section-label {color:#a8bdcc!important;border-color:#294253!important}
+.field label {color:#d4e3ed}
+.required {color:#ff8991}
+.optional,.field-hint {color:#93aabd}
+.field input,.field select,.table-tools input,.filter-search,
+#asking-price,.stats-filter-grid .field input,.stats-filter-grid .field select {
+  color:#e6f1f8;
+  background:#0a1b2a;
+  border:1px solid #315169;
+}
+.field input::placeholder,.table-tools input::placeholder {color:#7891a4}
+.field input:focus,.field select:focus,#asking-price:focus,
+.stats-filter-grid .field input:focus,.stats-filter-grid .field select:focus {
+  border-color:#53b8e6;
+  box-shadow:0 0 0 3px rgba(67,168,232,.14);
+}
+.comparison-guide,.range-explanation {
+  background:#132c40;
+  border-color:#2a4b62;
+  color:#c7d8e4;
+}
+.comparison-guide strong {color:#edf7fc}
+.result-panel {background:linear-gradient(155deg,#122b40,#0d2031);border-color:#31536c}
+.result-price {background:linear-gradient(120deg,#17415c,#12334d);border:1px solid rgba(100,198,232,.22)}
+.result-price span {color:#b8d6e7}
+.result-price strong {color:#8edcf7}
+.metric {
+  background:#10263a;
+  border-color:#2a465b;
+  color:#e1edf5;
+}
+.metric span,.result-note,.result-empty {color:#a8bdcc}
+.metric strong,.result-empty strong {color:#edf7fc}
+.result-empty .empty-icon {background:#17374e}
+.shortcut {color:#dce8f2}
+.shortcut h3 {color:#e8f4fb}
+.shortcut p {color:#a9bdcc}
+.shortcut:hover {border-color:#4b91b5;box-shadow:0 20px 42px rgba(0,0,0,.3)}
+.kpi-label {color:#a8bdcc}
+.kpi-value {color:#e8f5fc}
+.stats-summary,.chart-description,.dashboard-filter-summary {color:#a8bdcc}
+.stats-filter .field label,.stats-filter-grid .field label {color:#d2e2ec}
+.filter-trigger {background:#0c2031;color:#e2edf5;border-color:#315169}
+.filter-menu,.filter-dropdown,.filter-options {
+  background:#10263a;
+  color:#dce8f2;
+  border-color:#315169;
+  box-shadow:0 16px 38px rgba(0,0,0,.35);
+}
+.filter-menu label,.filter-menu option,.filter-menu input {color:#dce8f2}
+.filter-menu label:hover {background:#18364d}
+.insight-panel {background:linear-gradient(145deg,#122a3e,#0e2234)}
+.insight-heading h2,.insight-title {color:#e8f4fb}
+.insight-item {background:#142e43;border:1px solid #2b4a61;color:#cbdbe6}
+.insight-item p,.insight-item li {color:#bfd0dc}
+.chart-card .card-title {color:#dcecf6}
+.chart-price,.chart-count,.chart-median,.chart-age {border-top-color:#43a8e8}
+.table-wrap {border-color:#29465b}
+table {color:#dce8f2}
+th {background:#173149;color:#c6d9e6;border-bottom-color:#315169}
+td {color:#c6d7e3;border-bottom-color:#263f53}
+tbody tr:hover {background:#173149}
+.table-result-count {color:#9bb1c1}
+.range-track {background:#1b3a50;border-color:#31536a}
+.range-price-label,.range-predicted-label {background:#10283b;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.range-price-label {color:#f2c27b;border-color:#75572e}
+.range-predicted-label {color:#8cdbf4;border-color:#35647d}
+.range-legend,.range-endpoints,.range-explanation {color:#b9cbd8}
+.assessment.good {background:#123b36;color:#75dfbd}
+.assessment.warning {background:#46351d;color:#ffd18b}
+.assessment.danger {background:#48262d;color:#ff9ba3}
+.result-alert {background:#46371f;color:#ffdc9e}
+.stats-error {background:#40252d;color:#ffb2b8;border-color:#79414b}
+.loading,.status {color:#9eb5c5}
+.status.error {color:#ff8991}
+.footer {background:#081522;border-top:1px solid #21394d;color:#829bad}
+.chart-empty {color:#a9bdcc}
+.request-loading {color:#c8d9e5}
+.waiting-kicker {color:#75cde9}
+.waiting-state p {color:#a9bdcc}
+.waiting-steps {color:#b9cbd8}
+.waiting-steps b {color:#78d3ee}
+@media(max-width:700px) {
+  .navbar {background:rgba(8,20,33,.97)}
+  .page-heading,.hero {border-radius:14px}
+  .card,.result-panel,.shortcut,.kpi,.chart-card,.insight-panel {background:#102538}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .card,.shortcut,.kpi,.button {transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+}
+/* ===== END AUTOGIA DARK TECH THEME ===== */
+
 </style>
 </head>
 
@@ -2764,13 +2941,13 @@ function chartBaseOptions() {
             x:{
                 grid:{display:false},
                 border:{display:false},
-                ticks:{color:"#71899a",font:{family:"Be Vietnam Pro",size:12},padding:7}
+                ticks:{color:"#a9c0d0",font:{family:"Be Vietnam Pro",size:12},padding:7}
             },
             y:{
                 beginAtZero:true,
                 grid:{color:"rgba(148,170,188,.17)",drawTicks:false},
                 border:{display:false},
-                ticks:{color:"#71899a",font:{family:"Be Vietnam Pro",size:12},padding:8}
+                ticks:{color:"#a9c0d0",font:{family:"Be Vietnam Pro",size:12},padding:8}
             }
         }
     };
@@ -2806,7 +2983,7 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
     valueAxis.title={
         display:true,
         text:laGia ? "Giá rao bán trung bình (tỷ đồng)" : "Số tin đăng",
-        color:"#607789",
+        color:"#b4c8d7",
         font:{family:"Be Vietnam Pro",size:12,weight:"600"}
     };
     valueAxis.ticks.callback=value=>laGia
@@ -2819,7 +2996,7 @@ function drawBar(id,labels,values,label,horizontal=false,color=CHART_COLORS.pric
         options.scales.x.title={
             display:true,
             text:"Khoảng giá rao bán",
-            color:"#607789",
+            color:"#b4c8d7",
             font:{family:"Be Vietnam Pro",size:12,weight:"600"}
         };
     }
@@ -2858,12 +3035,12 @@ function drawLine(id,labels,values,label,color=CHART_COLORS.age) {
     options.scales.y={
         ...options.scales.y,
         beginAtZero:false,
-        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#607789",font:{family:"Be Vietnam Pro",size:12,weight:"600"}},
+        title:{display:true,text:"Giá rao bán trung bình (tỷ đồng)",color:"#b4c8d7",font:{family:"Be Vietnam Pro",size:12,weight:"600"}},
         ticks:{...options.scales.y.ticks,callback:value=>Number(value).toLocaleString("vi-VN",{maximumFractionDigits:1})}
     };
     options.scales.x={
         ...options.scales.x,
-        title:{display:true,text:"Năm sản xuất",color:"#607789",font:{family:"Be Vietnam Pro",size:12,weight:"600"}}
+        title:{display:true,text:"Năm sản xuất",color:"#b4c8d7",font:{family:"Be Vietnam Pro",size:12,weight:"600"}}
     };
     charts[id]=new Chart(canvas,{
         type:"line",
