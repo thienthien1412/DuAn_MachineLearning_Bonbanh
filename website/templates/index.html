@@ -1409,6 +1409,426 @@ body:after{
  .range-endpoints strong{font-size:11px}
  .range-explanation{font-size:11px}
 }
+
+
+/* ==============================
+   15. TANG KICH THUOC GIAO DIEN
+   Chi dieu chinh kich thuoc, giu nguyen chuc nang
+================================ */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1580px;
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+.navbar {
+    min-height: 84px;
+}
+
+.brand {
+    font-size: 30px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 27px;
+}
+
+.nav-links a {
+    padding: 14px 20px;
+    font-size: 15px;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h1,
+h1 {
+    font-size: clamp(32px, 2.6vw, 38px);
+}
+
+.page-heading .subtitle,
+.subtitle {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.hero {
+    min-height: 250px;
+    padding: 44px 50px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 3vw, 44px);
+}
+
+.hero p {
+    font-size: 17px;
+}
+
+.button {
+    min-height: 48px;
+    padding: 13px 22px;
+    font-size: 15px;
+}
+
+.card,
+.result-panel,
+.shortcut,
+.kpi,
+.chart-card,
+.insight-panel {
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.card-title {
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.card-title .symbol,
+.shortcut-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 25px;
+}
+
+.field-section {
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.field label {
+    margin-bottom: 9px;
+    font-size: 15px;
+}
+
+.field input,
+.field select,
+#asking-price,
+.stats-filter-grid .field input,
+.stats-filter-grid .field select,
+.table-tools input,
+.filter-search {
+    min-height: 50px;
+    padding: 12px 15px;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+.field-hint,
+.optional,
+.required {
+    font-size: 13px;
+}
+
+.form-grid {
+    gap: 22px;
+}
+
+.form-footer {
+    margin-top: 25px;
+}
+
+.result-panel {
+    padding: 32px;
+}
+
+.result-price {
+    padding: 25px;
+}
+
+.result-price span,
+.metric span,
+.result-note,
+.result-empty,
+.assessment,
+.comparison-guide,
+.result-alert,
+.stats-summary,
+.stats-source {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.result-price strong {
+    font-size: clamp(34px, 3vw, 44px);
+}
+
+.metric {
+    padding: 18px;
+}
+
+.metric strong {
+    font-size: 20px;
+}
+
+.shortcut {
+    min-height: 190px;
+    padding: 26px;
+}
+
+.shortcut h3 {
+    font-size: 19px;
+}
+
+.shortcut p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.kpi-grid {
+    gap: 18px;
+}
+
+.kpi {
+    min-height: 150px;
+    padding: 24px;
+}
+
+.kpi-label {
+    font-size: 14px;
+}
+
+.kpi-value {
+    font-size: clamp(25px, 2.1vw, 32px);
+}
+
+.kpi-icon {
+    width: 46px;
+    height: 46px;
+}
+
+.chart-grid {
+    gap: 22px;
+}
+
+.chart-card {
+    padding: 26px;
+}
+
+.chart-card .card-title {
+    font-size: 19px;
+}
+
+.chart-description,
+.dashboard-filter-summary {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.chart-wrap {
+    min-height: 320px;
+}
+
+.stats-filter-grid {
+    gap: 18px;
+}
+
+.stats-filter-grid .field label {
+    font-size: 15px;
+}
+
+.filter-trigger {
+    min-height: 50px;
+    padding: 12px 15px;
+    font-size: 15px;
+}
+
+.filter-menu {
+    padding: 16px;
+}
+
+.filter-menu label,
+.filter-menu option,
+.filter-menu input {
+    font-size: 14px;
+}
+
+.insight-panel {
+    padding: 30px;
+}
+
+.insight-heading h2 {
+    font-size: 23px;
+}
+
+.insight-item {
+    padding: 22px;
+}
+
+.insight-title {
+    font-size: 17px;
+}
+
+.insight-item p,
+.insight-item li {
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.table-tools input {
+    min-width: 240px;
+}
+
+table {
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 15px 16px;
+    font-size: 14px;
+}
+
+.status,
+#stats-status {
+    font-size: 14px;
+}
+
+.footer {
+    padding: 30px 0;
+    font-size: 14px;
+}
+
+/* Tang chu tren bieu do Chart.js */
+.chart-card canvas {
+    font-size: 14px;
+}
+
+/* Dieu chinh rieng cho man hinh vua va nho */
+@media (max-width: 900px) {
+    .container {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .card,
+    .result-panel,
+    .shortcut,
+    .kpi,
+    .chart-card,
+    .insight-panel {
+        padding: 24px;
+    }
+
+    .nav-links a {
+        padding: 12px 13px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    .navbar {
+        min-height: 76px;
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .brand {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        gap: 3px;
+        overflow-x: auto;
+    }
+
+    .nav-links a {
+        padding: 10px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .container {
+        padding: 25px 4% 40px;
+    }
+
+    .hero {
+        min-height: 220px;
+        padding: 28px 24px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p,
+    .page-heading .subtitle {
+        font-size: 15px;
+    }
+
+    .card,
+    .result-panel,
+    .shortcut,
+    .kpi,
+    .chart-card,
+    .insight-panel {
+        padding: 21px;
+    }
+
+    .field-section {
+        padding: 17px;
+    }
+
+    .field input,
+    .field select,
+    #asking-price,
+    .stats-filter-grid .field input,
+    .stats-filter-grid .field select {
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+    .kpi-grid {
+        gap: 12px;
+    }
+
+    .kpi {
+        min-height: 125px;
+    }
+
+    .kpi-value {
+        font-size: 23px;
+    }
+
+    .chart-wrap {
+        min-height: 270px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        white-space: nowrap;
+    }
+}
+
 </style>
 </head>
 
