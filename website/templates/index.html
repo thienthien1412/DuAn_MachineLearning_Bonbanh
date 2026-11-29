@@ -3545,6 +3545,130 @@ tbody tr:hover{background:#f4fafb!important}
 }
 /* ===== END MARKET INSIGHTS REFINEMENT ===== */
 
+
+/* ===== FIX DROPDOWN LAYER + EMPHASIZE MARKET INSIGHTS ===== */
+/* Nâng toàn bộ thẻ điều kiện lên trên KPI để menu không bị che hoặc cắt. */
+#page-stats > .card:has(>#dashboard-filters){
+  position:relative!important;
+  z-index:100!important;
+  overflow:visible!important;
+  isolation:auto!important;
+}
+#page-stats #dashboard-filters,
+#page-stats .dashboard-filter{
+  overflow:visible!important;
+}
+#page-stats .dashboard-filter{
+  position:relative!important;
+  z-index:1!important;
+}
+#page-stats .dashboard-filter.open{
+  z-index:200!important;
+}
+#page-stats .dashboard-filter.open .filter-trigger{
+  position:relative!important;
+  z-index:202!important;
+}
+#page-stats .dashboard-filter .filter-menu{
+  display:none;
+  position:absolute!important;
+  top:calc(100% + 7px)!important;
+  left:0!important;
+  right:auto!important;
+  width:100%!important;
+  min-width:230px!important;
+  max-height: min(360px, 55vh)!important;
+  overflow:auto!important;
+  z-index:9999!important;
+  background:#fff!important;
+  box-shadow:0 18px 38px rgba(18,55,75,.22)!important;
+}
+#page-stats .dashboard-filter.open .filter-menu{
+  display:block!important;
+}
+#page-stats #stats-content{
+  position:relative;
+  z-index:1;
+}
+
+/* Market insights: tăng cỡ chữ và độ tách biệt của từng thẻ. */
+#page-stats .insight-panel{
+  padding:30px!important;
+  border:1px solid #cbdde8!important;
+  border-top:5px solid #247b96!important;
+  border-radius:17px!important;
+  background:linear-gradient(135deg,#fff 0%,#f0f7fb 100%)!important;
+  box-shadow:0 12px 30px rgba(24,58,84,.10)!important;
+}
+#page-stats .insight-kicker{
+  font-size:13px!important;
+  letter-spacing:2px!important;
+  font-weight:900!important;
+  color:#087e9d!important;
+}
+#page-stats .insight-heading h2{
+  margin-top:5px!important;
+  font-size:25px!important;
+  line-height:1.35!important;
+  font-weight:850!important;
+  color:#123b52!important;
+}
+#page-stats .insight-live{
+  font-size:12px!important;
+  padding:9px 14px!important;
+  border-radius:30px!important;
+}
+#page-stats .insight-grid{
+  gap:16px!important;
+}
+#page-stats .insight-item{
+  min-height:145px!important;
+  padding:21px 22px!important;
+  border:1px solid #d3e2ea!important;
+  border-left:5px solid #3989a8!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#fff 0%,#f2f8fc 100%)!important;
+  box-shadow:0 7px 18px rgba(24,58,84,.085)!important;
+}
+#page-stats .insight-item:nth-child(2){
+  border-left-color:#d39a52!important;
+  background:linear-gradient(145deg,#fff 0%,#fff8ed 100%)!important;
+}
+#page-stats .insight-item:nth-child(3){
+  border-left-color:#39977c!important;
+  background:linear-gradient(145deg,#fff 0%,#f0faf5 100%)!important;
+}
+#page-stats .insight-item:nth-child(4){
+  border-left-color:#8975bd!important;
+  background:linear-gradient(145deg,#fff 0%,#f6f3fc 100%)!important;
+}
+#page-stats .insight-item:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 12px 25px rgba(24,58,84,.13)!important;
+}
+#page-stats .insight-item .insight-title{
+  margin-bottom:11px!important;
+  font-size:17px!important;
+  line-height:1.45!important;
+  color:#153e58!important;
+}
+#page-stats .insight-item li{
+  font-size:14px!important;
+  line-height:1.8!important;
+  color:#36576a!important;
+}
+@media(max-width:700px){
+  #page-stats .insight-panel{padding:21px 17px!important}
+  #page-stats .insight-heading h2{font-size:21px!important}
+  #page-stats .insight-item{min-height:0!important;padding:17px!important}
+  #page-stats .insight-item .insight-title{font-size:16px!important}
+  #page-stats .insight-item li{font-size:13px!important}
+  #page-stats .dashboard-filter .filter-menu{
+    min-width:min(230px, calc(100vw - 48px))!important;
+  }
+}
+/* ===== END DROPDOWN + INSIGHTS REFINEMENT ===== */
+
 </style>
 </head>
 
