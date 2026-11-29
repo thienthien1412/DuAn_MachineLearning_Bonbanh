@@ -3283,39 +3283,336 @@ tbody tr:hover{background:#f4fafb!important}
 /* ===== END FINAL LAYOUT CORRECTION ===== */
 
 
-/* ===== ALIGN LOW REFERENCE CARD WITH LEFT CONTENT EDGE ===== */
+/* ===== REFINED FLAT INTERIOR: REDUCE NESTED CARDS ===== */
+/* Giữ khung cho các khu vực chính, làm phẳng các ô thông tin bên trong. */
+
+/* Khoảng giá: giữ hai cột và vị trí đã căn, bỏ khung riêng của từng mốc. */
+#page-home #prediction-result .prediction-range-card{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    padding:14px 0 0!important;
+    margin-top:12px!important;
+    border:0!important;
+    border-top:1px solid #e3ecef!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+#page-home #prediction-result .prediction-range-heading{
+    position:static!important;
+    transform:none!important;
+    width:100%!important;
+    margin:0 0 8px!important;
+    line-height:1.45!important;
+}
+#page-home #prediction-result .prediction-range-value{
+    position:static!important;
+    transform:none!important;
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    margin:0 0 14px!important;
+    padding:0!important;
+    font-size:clamp(11px,1.15vw,15px)!important;
+    line-height:1.45!important;
+    letter-spacing:-.25px!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    text-align:left!important;
+}
 #page-home #prediction-result .prediction-range-card .prediction-range-points{
     display:grid!important;
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
     grid-auto-flow:row!important;
-    gap:10px!important;
+    align-items:stretch!important;
+    gap:18px!important;
     width:100%!important;
     min-width:0!important;
     margin:0!important;
     padding:0!important;
 }
-#page-home #prediction-result .prediction-range-card .prediction-range-points>div,
-#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(1),
-#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(2){
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    position:static!important;
+    transform:none!important;
     grid-column:auto!important;
     grid-row:auto!important;
     justify-self:stretch!important;
-    position:static!important;
-    left:auto!important;
-    right:auto!important;
-    transform:none!important;
+    width:100%!important;
     min-width:0!important;
+    min-height:58px!important;
     box-sizing:border-box!important;
+    padding:8px 0!important;
+    border:0!important;
+    border-radius:0!important;
+    border-top:2px solid #dce9ed!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    text-align:left!important;
 }
 #page-home #prediction-result .prediction-range-card .prediction-range-points>div:first-child{
     grid-column:1!important;
     margin-left:0!important;
-    padding-left:11px!important;
+    padding-left:0!important;
 }
 #page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(2){
     grid-column:2!important;
 }
+#page-home #prediction-result .prediction-range-points span{
+    display:block!important;
+    margin:0 0 6px!important;
+    color:#718894!important;
+    font-size:10px!important;
+    line-height:1.35!important;
+}
+#page-home #prediction-result .prediction-range-points strong{
+    display:block!important;
+    max-width:100%!important;
+    color:#173d53!important;
+    font-size:clamp(11px,1vw,13px)!important;
+    line-height:1.4!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    text-align:left!important;
+}
 
+/* Thông tin phương tiện: chuyển các thẻ con thành danh sách gọn, có đường phân cách. */
+#page-home #prediction-result .prediction-vehicle-card{
+    padding:16px 0 0!important;
+    margin-top:14px!important;
+    border:0!important;
+    border-top:1px solid #e3ecef!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+#page-home #prediction-result .prediction-vehicle-heading{
+    margin:0 0 10px!important;
+    color:#173d53!important;
+    font-size:14px!important;
+}
+#page-home #prediction-result .prediction-vehicle-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:0 20px!important;
+}
+#page-home #prediction-result .prediction-vehicle-item{
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+    min-width:0!important;
+    min-height:58px!important;
+    padding:9px 0!important;
+    border:0!important;
+    border-bottom:1px solid #edf1f3!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+#page-home #prediction-result .prediction-vehicle-icon{
+    width:32px!important;
+    height:32px!important;
+    flex:0 0 32px!important;
+    border:0!important;
+    border-radius:8px!important;
+    background:#edf7f8!important;
+    color:#078da5!important;
+}
+#page-home #prediction-result .prediction-vehicle-icon svg{
+    width:19px!important;
+    height:19px!important;
+}
+#page-home #prediction-result .prediction-vehicle-copy span{
+    margin:0 0 3px!important;
+    color:#718894!important;
+    font-size:10px!important;
+}
+#page-home #prediction-result .prediction-vehicle-copy strong{
+    color:#173d53!important;
+    font-size:13px!important;
+    font-weight:700!important;
+}
+@media(max-width:560px){
+    #page-home #prediction-result .prediction-range-card{padding-top:12px!important}
+    #page-home #prediction-result .prediction-range-card .prediction-range-points{gap:12px!important}
+    #page-home #prediction-result .prediction-vehicle-grid{gap:0 12px!important}
+    #page-home #prediction-result .prediction-vehicle-item{min-height:54px!important}
+    #page-home #prediction-result .prediction-vehicle-icon{width:28px!important;height:28px!important;flex-basis:28px!important}
+}
+
+/* Trang kiểm tra giá: chỉ số trình bày phẳng, ngăn cách bằng đường kẻ nhẹ. */
+#page-check #check-result .result-metrics{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:0 22px!important;
+    margin:16px 0!important;
+    padding:4px 0!important;
+    border-top:1px solid #e3ecef!important;
+    border-bottom:1px solid #e3ecef!important;
+}
+#page-check #check-result .result-metrics .metric,
+#page-check #check-result .result-metrics .metric-wide{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:flex-start!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:88px!important;
+    box-sizing:border-box!important;
+    padding:13px 0!important;
+    border:0!important;
+    border-bottom:1px solid #edf1f3!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+#page-check #check-result .result-metrics .metric span{
+    display:block!important;
+    width:100%!important;
+    min-height:0!important;
+    margin:0 0 7px!important;
+    color:#718894!important;
+    font-size:11px!important;
+    line-height:1.4!important;
+}
+#page-check #check-result .result-metrics .metric strong{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    color:#173d53!important;
+    font-size:clamp(12px,1.15vw,16px)!important;
+    line-height:1.4!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+}
+#page-check #check-result #check-percent{
+    display:block!important;
+    max-width:100%!important;
+    margin-top:5px!important;
+    color:#718894!important;
+    font-size:10px!important;
+    line-height:1.4!important;
+    overflow-wrap:anywhere!important;
+}
+@media(max-width:560px){
+    #page-check #check-result .result-metrics{gap:0 14px!important}
+    #page-check #check-result .result-metrics .metric,
+    #page-check #check-result .result-metrics .metric-wide{min-height:82px!important;padding:11px 0!important}
+    #page-check #check-result .result-metrics .metric strong{font-size:13px!important}
+}
+
+/* Nhận định và hướng dẫn: bỏ các hộp màu lồng nhau, giữ điểm nhấn vừa đủ. */
+#page-check #check-result .assessment{
+    margin:14px 0 18px!important;
+    padding:13px 16px!important;
+    border:0!important;
+    border-left:3px solid #65aeb8!important;
+    border-radius:0 7px 7px 0!important;
+    background:#f3f8f9!important;
+    box-shadow:none!important;
+    color:#355365!important;
+}
+#page-check #check-result .range-section{
+    margin:16px 0!important;
+    padding:17px 0!important;
+    border:0!important;
+    border-top:1px solid #e3ecef!important;
+    border-bottom:1px solid #e3ecef!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+#page-check #check-result .range-badge{
+    padding:5px 9px!important;
+    border:0!important;
+    border-radius:4px!important;
+    background:#edf5f6!important;
+    box-shadow:none!important;
+}
+#page-check #check-result .range-badge.inside{
+    border:0!important;
+    background:#e8f5f2!important;
+}
+#page-check #check-result .range-badge.outside{
+    border:0!important;
+    background:#fbf2e7!important;
+}
+#page-check #check-result .range-price-label,
+#page-check #check-result .range-predicted-label{
+    border:0!important;
+    border-radius:4px!important;
+    box-shadow:none!important;
+}
+#page-check #check-result .range-explanation{
+    margin-top:12px!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    color:#718894!important;
+}
+#page-check #check-result .comparison-guide{
+    margin:16px 0 10px!important;
+    padding:14px 0 0!important;
+    border:0!important;
+    border-top:1px solid #e3ecef!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+#page-check #check-result .comparison-guide strong{margin-bottom:7px!important}
+
+/* Thống kê: giữ khung tổng thể, bỏ viền riêng của từng nhận định. */
+#page-stats .insight-panel{
+    background:#fff!important;
+    border:1px solid #dce8ed!important;
+    box-shadow:0 5px 16px rgba(24,67,87,.035)!important;
+}
+#page-stats .insight-item{
+    padding:13px 0!important;
+    border:0!important;
+    border-bottom:1px solid #e8eef0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
+#page-stats .insight-item:last-child{border-bottom:0!important}
+
+/* Các nhóm trường và trạng thái chờ: phân cấp bằng khoảng cách thay vì nhiều khung. */
+.field-section{
+    border:0!important;
+    border-top:1px solid #e3ecef!important;
+    border-radius:0!important;
+    background:#f8fbfc!important;
+}
+.field-section-basic,.field-section-extra{
+    border-color:#e3ecef!important;
+    background:#f8fbfc!important;
+}
+.result-empty{
+    border:0!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+}
+.waiting-steps>div{
+    border:0!important;
+    border-radius:0!important;
+    border-top:1px solid #dce9ed!important;
+    background:transparent!important;
+    box-shadow:none!important;
+}
 </style>
 </head>
 
