@@ -2213,21 +2213,44 @@ const FILTER_DEFAULTS={hang_xe:"Toàn bộ hãng",dong_xe:"Tất cả dòng xe",
 let DASHBOARD_OPTIONS={},ACTIVE_FILTERS={};
 
 async function loadStatsOptions(){
- DASHBOARD_OPTIONS=await api("/api/statistics/options");
+ const params=new URLSearchParams();
+ DASHBOARD_FILTERS.forEach(key=>(ACTIVE_FILTERS[key]||[]).forEach(value=>params.append(key,value)));
+ DASHBOARD_OPTIONS=await api("/api/statistics/options?"+params.toString());
  DASHBOARD_FILTERS.forEach(key=>{
   const wrap=document.querySelector('.dashboard-filter[data-filter="'+key+'"]'),list=wrap.querySelector(".filter-options");
-  (DASHBOARD_OPTIONS[key]||[]).forEach(value=>{
+  const values=(DASHBOARD_OPTIONS[key]||[]).map(String);
+  const selected=(ACTIVE_FILTERS[key]||[]).filter(value=>values.includes(String(value)));
+  ACTIVE_FILTERS[key]=selected;
+  list.replaceChildren();
+  values.forEach(value=>{
    const label=document.createElement("label");label.className="filter-option";
-   const cb=document.createElement("input");cb.type="checkbox";cb.value=String(value);
+   const cb=document.createElement("input");cb.type="checkbox";cb.value=String(value);cb.checked=selected.includes(String(value));
    const span=document.createElement("span");span.textContent=String(value);
-   cb.addEventListener("change",()=>{ACTIVE_FILTERS[key]=[...list.querySelectorAll("input:checked")].map(x=>x.value);updateFilterTrigger(key);loadStatistics()});
+   cb.addEventListener("change",async()=>{
+    ACTIVE_FILTERS[key]=[...list.querySelectorAll("input:checked")].map(x=>x.value);
+    updateFilterTrigger(key);
+    await loadStatsOptions();
+    await loadStatistics();
+   });
    label.append(cb,span);list.appendChild(label);
   });
-  wrap.querySelector(".filter-search").addEventListener("input",e=>{const q=e.target.value.toLocaleLowerCase("vi");list.querySelectorAll(".filter-option").forEach(x=>x.hidden=!x.textContent.toLocaleLowerCase("vi").includes(q))});
-  wrap.querySelector(".filter-trigger").addEventListener("click",e=>{e.stopPropagation();document.querySelectorAll(".dashboard-filter.open").forEach(x=>{if(x!==wrap)x.classList.remove("open")});wrap.classList.toggle("open")});
+  updateFilterTrigger(key);
+  wrap.querySelector(".filter-search").oninput=e=>{const q=e.target.value.toLocaleLowerCase("vi");list.querySelectorAll(".filter-option").forEach(x=>x.hidden=!x.textContent.toLocaleLowerCase("vi").includes(q))};
+  wrap.querySelector(".filter-trigger").onclick=e=>{e.stopPropagation();document.querySelectorAll(".dashboard-filter.open").forEach(x=>{if(x!==wrap)x.classList.remove("open")});wrap.classList.toggle("open")};
  });
- document.addEventListener("click",e=>{if(!e.target.closest(".dashboard-filter"))document.querySelectorAll(".dashboard-filter.open").forEach(x=>x.classList.remove("open"))});
- $("clear-dashboard-filters").addEventListener("click",()=>{ACTIVE_FILTERS={};document.querySelectorAll(".dashboard-filter input[type=checkbox]").forEach(x=>x.checked=false);document.querySelectorAll(".dashboard-filter .filter-search").forEach(x=>x.value="");DASHBOARD_FILTERS.forEach(updateFilterTrigger);loadStatistics()});
+ if(!document.body.dataset.statsFilterOutsideClick){
+  document.addEventListener("click",e=>{if(!e.target.closest(".dashboard-filter"))document.querySelectorAll(".dashboard-filter.open").forEach(x=>x.classList.remove("open"))});
+  document.body.dataset.statsFilterOutsideClick="1";
+ }
+ if(!document.body.dataset.statsFilterClear){
+  $("clear-dashboard-filters").addEventListener("click",async()=>{
+   ACTIVE_FILTERS={};
+   document.querySelectorAll(".dashboard-filter .filter-search").forEach(x=>x.value="");
+   await loadStatsOptions();
+   await loadStatistics();
+  });
+  document.body.dataset.statsFilterClear="1";
+ }
 }
 function updateFilterTrigger(key){const wrap=document.querySelector('.dashboard-filter[data-filter="'+key+'"]'),values=ACTIVE_FILTERS[key]||[];wrap.querySelector(".filter-trigger span:first-child").textContent=values.length===0?FILTER_DEFAULTS[key]:values.length===1?values[0]:values.length+" lựa chọn"}
 
