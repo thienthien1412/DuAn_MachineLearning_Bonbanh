@@ -2216,10 +2216,12 @@ async function loadStatsOptions(){
  const params=new URLSearchParams();
  DASHBOARD_FILTERS.forEach(key=>(ACTIVE_FILTERS[key]||[]).forEach(value=>params.append(key,value)));
  DASHBOARD_OPTIONS=await api("/api/statistics/options?"+params.toString());
+ let coLuaChonBiLoai=false;
  DASHBOARD_FILTERS.forEach(key=>{
   const wrap=document.querySelector('.dashboard-filter[data-filter="'+key+'"]'),list=wrap.querySelector(".filter-options");
   const values=(DASHBOARD_OPTIONS[key]||[]).map(String);
   const selected=(ACTIVE_FILTERS[key]||[]).filter(value=>values.includes(String(value)));
+  if(selected.length!==(ACTIVE_FILTERS[key]||[]).length) coLuaChonBiLoai=true;
   ACTIVE_FILTERS[key]=selected;
   list.replaceChildren();
   values.forEach(value=>{
@@ -2238,6 +2240,7 @@ async function loadStatsOptions(){
   wrap.querySelector(".filter-search").oninput=e=>{const q=e.target.value.toLocaleLowerCase("vi");list.querySelectorAll(".filter-option").forEach(x=>x.hidden=!x.textContent.toLocaleLowerCase("vi").includes(q))};
   wrap.querySelector(".filter-trigger").onclick=e=>{e.stopPropagation();document.querySelectorAll(".dashboard-filter.open").forEach(x=>{if(x!==wrap)x.classList.remove("open")});wrap.classList.toggle("open")};
  });
+ if(coLuaChonBiLoai) return loadStatsOptions();
  if(!document.body.dataset.statsFilterOutsideClick){
   document.addEventListener("click",e=>{if(!e.target.closest(".dashboard-filter"))document.querySelectorAll(".dashboard-filter.open").forEach(x=>x.classList.remove("open"))});
   document.body.dataset.statsFilterOutsideClick="1";
