@@ -2422,6 +2422,88 @@ tbody tr:hover{background:#f4fafb!important}
   #page-home #prediction-result .prediction-vehicle-grid{gap:11px 8px!important}
 }
 
+
+/* ===== MATCH REFERENCE LAYOUT: HOME + PRICE CHECK ===== */
+/* Nới khung nội dung và tăng tỷ lệ hiển thị tổng thể */
+.container{
+  max-width:1420px!important;
+}
+#page-home .two-columns,
+#page-check .two-columns{
+  grid-template-columns:minmax(0,1.72fr) minmax(360px,1fr)!important;
+  gap:18px!important;
+  align-items:stretch!important;
+}
+#page-home .two-columns>.card,
+#page-check .two-columns>.card{
+  min-width:0!important;
+  padding:25px!important;
+}
+#page-home .two-columns>.result-panel,
+#page-check .two-columns>.result-panel{
+  min-width:0!important;
+  padding:25px!important;
+}
+#page-home .form-grid,
+#page-check .form-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:18px 19px!important;
+}
+#page-home .field label,
+#page-check .field label{
+  font-size:13px!important;
+  margin-bottom:9px!important;
+}
+#page-home .field input,
+#page-home .field select,
+#page-check .field input,
+#page-check .field select{
+  min-width:0!important;
+  min-height:48px!important;
+  font-size:13px!important;
+}
+#page-home .field-section,
+#page-check .field-section{
+  padding:19px!important;
+}
+#page-home .card-title,
+#page-check .card-title{
+  font-size:16px!important;
+}
+@media(max-width:1100px){
+  #page-home .form-grid,
+  #page-check .form-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:900px){
+  #page-home .two-columns,
+  #page-check .two-columns{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #page-home .two-columns>.result-panel,
+  #page-check .two-columns>.result-panel{
+    min-height:380px!important;
+  }
+}
+@media(max-width:560px){
+  #page-home .form-grid,
+  #page-check .form-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #page-home .two-columns>.card,
+  #page-check .two-columns>.card,
+  #page-home .two-columns>.result-panel,
+  #page-check .two-columns>.result-panel{
+    padding:18px!important;
+  }
+  #page-home .field-section,
+  #page-check .field-section{
+    padding:14px!important;
+  }
+}
+/* ===== END REFERENCE LAYOUT ===== */
+
 /* ===== END COMPLETE REDESIGN ===== */
 
 </style>
