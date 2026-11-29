@@ -4540,3 +4540,23 @@ initialize();
 </script>
 </body>
 </html>
+
+
+/* ===== FIX PREDICTION RANGE LEFT EMPTY COLUMN ===== */
+/* Hai ô Mức thấp và Mức cao dùng hai cột liên tiếp, không kế thừa vị trí cột cũ. */
+#page-home #prediction-result .prediction-range-card .prediction-range-points{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    gap:10px!important;
+    width:100%!important;
+    min-width:0!important;
+}
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div,
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(1),
+#page-home #prediction-result .prediction-range-card .prediction-range-points>div:nth-child(2){
+    grid-column:auto!important;
+    grid-row:auto!important;
+    width:auto!important;
+    min-width:0!important;
+}
