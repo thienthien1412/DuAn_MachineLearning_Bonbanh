@@ -3472,8 +3472,8 @@ $("check-form").addEventListener("submit",async e=>{
             low=Number(low);
             high=Number(high);
             const rawPosition=(asking-low)/(high-low)*100;
-            const domainMin=Math.min(low,asking,predicted);
-            const domainMax=Math.max(high,asking,predicted);
+            const domainMin=Math.min(low,asking);
+            const domainMax=Math.max(high,asking);
             const padding=Math.max((domainMax-domainMin)*0.12,domainMax*0.025,1000000);
             const displayMin=Math.max(0,domainMin-padding);
             const displayMax=domainMax+padding;
@@ -3505,11 +3505,11 @@ $("check-form").addEventListener("submit",async e=>{
 
             let explanation;
             if(asking<low) {
-                explanation="Mức giá đang cân nhắc thấp hơn cận dưới khoảng tham khảo "+formatMoney(low-asking)+". Chấm tròn biểu thị giá rao; vạch đứng biểu thị giá tham chiếu từ mô hình. Vì giá rao nằm ngoài khoảng, phạm vi thanh được nới rộng để vẫn nhìn thấy cả hai mức giá.";
+                explanation="Mức giá đang cân nhắc thấp hơn cận dưới khoảng tham khảo "+formatMoney(low-asking)+". Chấm tròn biểu thị vị trí giá đang cân nhắc; dải xanh dương nhạt biểu thị khoảng giá tham khảo.";
             } else if(asking>high) {
-                explanation="Mức giá đang cân nhắc cao hơn cận trên khoảng tham khảo "+formatMoney(asking-high)+". Chấm tròn biểu thị giá rao; vạch đứng biểu thị giá tham chiếu từ mô hình. Vì giá rao nằm ngoài khoảng, phạm vi thanh được nới rộng để vẫn nhìn thấy cả hai mức giá.";
+                explanation="Mức giá đang cân nhắc cao hơn cận trên khoảng tham khảo "+formatMoney(asking-high)+". Chấm tròn nằm ngoài dải xanh dương nhạt, thể hiện mức giá đang cân nhắc cao hơn khoảng tham khảo.";
             } else {
-                explanation="Mức giá đang cân nhắc nằm trong khoảng tham khảo. Chấm tròn biểu thị giá rao, vạch đứng biểu thị giá tham chiếu từ mô hình và dải màu biểu thị khoảng tham khảo. Đối chiếu vị trí hai dấu để nhận biết giá rao đang cao hay thấp hơn mức ước tính.";
+                explanation="Mức giá đang cân nhắc nằm trong khoảng tham khảo. Chấm tròn biểu thị vị trí giá đang cân nhắc, còn dải xanh dương nhạt thể hiện vùng giá tham khảo.";
             }
             $("range-position-text").textContent=explanation;
             rangeVisual.classList.remove("hidden");
@@ -3918,3 +3918,230 @@ initialize();
 </script>
 </body>
 </html>
+
+
+/* ===== THIET KE LAI KET QUA DOI CHIEU ===== */
+#page-check #check-result .result-metrics{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+  margin:18px 0 16px!important;
+}
+#page-check #check-result .metric{
+  min-width:0!important;
+  padding:17px 15px!important;
+  border:1px solid #dce6ef!important;
+  border-radius:13px!important;
+  background:linear-gradient(155deg,#fff 0%,#f7faff 100%)!important;
+  box-shadow:0 5px 16px rgba(25,65,105,.055)!important;
+}
+#page-check #check-result .metric-wide{grid-column:auto!important}
+#page-check #check-result .metric span{
+  min-height:32px;
+  margin-bottom:8px!important;
+  color:#647b91!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+  font-weight:650!important;
+}
+#page-check #check-result .metric strong{
+  display:block;
+  color:#174f78!important;
+  font-size:clamp(16px,1.45vw,21px)!important;
+  line-height:1.35!important;
+  letter-spacing:-.35px;
+  overflow-wrap:anywhere;
+}
+#page-check #check-result #check-percent{
+  margin-top:6px!important;
+  color:#71869a!important;
+  font-size:10px!important;
+  line-height:1.45!important;
+}
+#page-check #check-result .assessment{
+  margin:14px 0 18px!important;
+  padding:17px 19px!important;
+  border:1px solid #cfe2f2!important;
+  border-left:4px solid #4b91c9!important;
+  border-radius:12px!important;
+  background:linear-gradient(110deg,#f0f7fd 0%,#f8fbff 100%)!important;
+  color:#234d70!important;
+  box-shadow:0 4px 13px rgba(32,91,143,.045)!important;
+}
+#page-check #check-result .assessment strong{
+  display:block;
+  margin-bottom:5px;
+  color:#174f78!important;
+  font-size:15px!important;
+  line-height:1.45!important;
+}
+#page-check #check-result .assessment p{
+  margin:0!important;
+  color:#526d84!important;
+  font-size:12px!important;
+  line-height:1.7!important;
+}
+#page-check #check-result .range-section{
+  margin:16px 0 18px!important;
+  padding:20px 21px 17px!important;
+  border:1px solid #d9e5ef!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,#fff 0%,#f8fbfe 100%)!important;
+  box-shadow:0 7px 20px rgba(27,68,108,.055)!important;
+}
+#page-check #check-result .range-heading{
+  align-items:center!important;
+  flex-direction:row!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  margin-bottom:4px!important;
+}
+#page-check #check-result .range-heading strong{
+  color:#23445f!important;
+  font-size:13px!important;
+  font-weight:750!important;
+}
+#page-check #check-result .range-badge{
+  flex:0 0 auto;
+  padding:7px 11px!important;
+  border:1px solid #d7e5f1;
+  border-radius:20px!important;
+  background:#f1f6fb!important;
+  color:#426987!important;
+  font-size:10px!important;
+}
+#page-check #check-result .range-badge.inside{
+  border-color:#c9e0f4!important;
+  background:#eaf4fd!important;
+  color:#276a9f!important;
+}
+#page-check #check-result .range-badge.outside{
+  border-color:#efd9bd!important;
+  background:#fff6eb!important;
+  color:#95601e!important;
+}
+#page-check #check-result .range-track{
+  height:13px!important;
+  margin:48px 0 67px!important;
+  overflow:visible!important;
+  border:1px solid #d8e3ed!important;
+  border-radius:30px!important;
+  background:#edf2f7!important;
+}
+#page-check #check-result .range-reference-band{
+  top:0!important;
+  bottom:0!important;
+  height:auto!important;
+  border:1px solid rgba(73,151,211,.48)!important;
+  border-radius:30px!important;
+  background:rgba(119,183,231,.42)!important;
+}
+#page-check #check-result .range-marker-asking{
+  width:20px!important;
+  height:20px!important;
+  border:3px solid #fff!important;
+  border-radius:50%!important;
+  background:#287fbd!important;
+  box-shadow:0 0 0 1px #287fbd,0 2px 7px rgba(26,91,145,.24)!important;
+  z-index:5!important;
+}
+#page-check #check-result .range-marker-predicted,
+#page-check #check-result .range-predicted-label{
+  display:none!important;
+}
+#page-check #check-result .range-price-label{
+  top:-40px!important;
+  max-width:48%!important;
+  padding:6px 10px!important;
+  border:1px solid #c9deef!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#216b9f!important;
+  box-shadow:0 3px 9px rgba(32,89,136,.09)!important;
+  font-size:11px!important;
+  font-weight:750!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+}
+#page-check #check-result .range-legend{
+  gap:10px 18px!important;
+  margin:0 0 14px!important;
+  color:#60788d!important;
+  font-size:10px!important;
+}
+#page-check #check-result .range-legend span:nth-child(2){display:none!important}
+#page-check #check-result .legend-asking{
+  background:#287fbd!important;
+}
+#page-check #check-result .legend-reference{
+  width:12px!important;
+  height:9px!important;
+  border:1px solid rgba(73,151,211,.55)!important;
+  border-radius:3px!important;
+  background:rgba(119,183,231,.42)!important;
+}
+#page-check #check-result .range-endpoints{
+  margin-top:7px!important;
+  padding-top:12px;
+  border-top:1px solid #e8eef4;
+}
+#page-check #check-result .range-endpoints small{
+  color:#8192a2!important;
+  font-size:9px!important;
+}
+#page-check #check-result .range-endpoints strong{
+  color:#294d6b!important;
+  font-size:12px!important;
+}
+#page-check #check-result .range-explanation{
+  margin-top:14px!important;
+  padding:12px 14px!important;
+  border:1px solid #e3edf5;
+  border-radius:10px!important;
+  background:#f4f8fc!important;
+  color:#536d83!important;
+  font-size:11px!important;
+  line-height:1.7!important;
+}
+#page-check #check-result .comparison-guide{
+  margin:17px 0 12px!important;
+  padding:18px 20px!important;
+  border:1px solid #dce7f0!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#f7faff 0%,#fff 100%)!important;
+  color:#536b80!important;
+  box-shadow:0 4px 14px rgba(30,72,111,.035)!important;
+}
+#page-check #check-result .comparison-guide strong{
+  margin-bottom:9px!important;
+  color:#234a6a!important;
+  font-size:13px!important;
+}
+#page-check #check-result .comparison-guide p{
+  color:#5b7185!important;
+  font-size:11px!important;
+  line-height:1.75!important;
+}
+#page-check #check-result .result-note{
+  margin-top:12px!important;
+  color:#8a6a3f!important;
+  font-size:10px!important;
+  line-height:1.6!important;
+}
+@media(max-width:900px){
+  #page-check #check-result .result-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+  #page-check #check-result .result-metrics{gap:9px!important}
+  #page-check #check-result .metric{padding:13px 11px!important}
+  #page-check #check-result .metric span{min-height:29px;font-size:10px!important}
+  #page-check #check-result .metric strong{font-size:15px!important}
+  #page-check #check-result .range-section{padding:15px 13px 13px!important}
+  #page-check #check-result .range-heading{align-items:flex-start!important;flex-direction:column!important}
+  #page-check #check-result .range-track{margin:47px 0 63px!important}
+  #page-check #check-result .range-price-label{max-width:48%!important;padding:5px 6px!important;font-size:9px!important}
+  #page-check #check-result .range-endpoints{gap:8px!important}
+  #page-check #check-result .range-endpoints strong{font-size:10px!important}
+  #page-check #check-result .comparison-guide{padding:15px 14px!important}
+}
+/* ===== END THIET KE LAI KET QUA DOI CHIEU ===== */
