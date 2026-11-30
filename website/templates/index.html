@@ -3714,6 +3714,364 @@ body{
 }
 /* ===== END AUTOGIA ABSTRACT BACKGROUND ===== */
 
+
+
+/* ===== UI REFINEMENT - NOV 2026 ===== */
+
+/* Nền hình học nhẹ, phủ toàn bộ trang và nằm sau nội dung. */
+body{
+  position:relative;
+  isolation:isolate;
+  background-color:#f5f8fb!important;
+  background-image:
+    radial-gradient(ellipse at 8% 8%,rgba(91,166,190,.10),transparent 34%),
+    radial-gradient(ellipse at 94% 72%,rgba(79,151,185,.085),transparent 36%),
+    linear-gradient(135deg,rgba(255,255,255,.45),transparent 55%)!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100%!important;
+  background-attachment:fixed!important;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.48;
+  background-image:
+    radial-gradient(circle at 7% 23%,rgba(75,145,171,.15) 0 58px,transparent 59px),
+    radial-gradient(circle at 94% 61%,rgba(75,145,171,.12) 0 92px,transparent 93px),
+    radial-gradient(circle at 78% 12%,rgba(95,163,185,.10) 0 34px,transparent 35px),
+    linear-gradient(135deg,transparent 0 48.8%,rgba(94,155,178,.075) 49% 49.25%,transparent 49.45%),
+    linear-gradient(45deg,transparent 0 49.1%,rgba(94,155,178,.06) 49.3% 49.55%,transparent 49.75%);
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.20;
+  background-image:
+    radial-gradient(circle,rgba(68,133,159,.34) 1px,transparent 1.7px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(115deg,rgba(0,0,0,.35),transparent 34%,transparent 68%,rgba(0,0,0,.28));
+}
+
+/* Thanh điều hướng và bề mặt chung. */
+.navbar{
+  background:rgba(255,255,255,.94)!important;
+  border-bottom:1px solid rgba(211,225,237,.9)!important;
+  box-shadow:0 5px 20px rgba(24,57,88,.045)!important;
+  backdrop-filter:blur(14px);
+}
+.nav-links a{
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.nav-links a:hover{transform:translateY(-1px)}
+.container{position:relative}
+.card,.result-panel,.shortcut,.kpi,.chart-card,.insight-panel{
+  border-color:#dfe8f0;
+  box-shadow:0 9px 26px rgba(25,58,88,.055);
+}
+.card,.result-panel,.shortcut,.kpi,.chart-card{
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.card:hover,.result-panel:hover,.kpi:hover,.chart-card:hover{
+  border-color:#d2e0ec;
+  box-shadow:0 12px 30px rgba(25,58,88,.075);
+}
+.card-title{
+  line-height:1.45;
+  letter-spacing:-.2px;
+}
+.field-section{
+  border-radius:12px;
+}
+.field label{
+  color:#304a62;
+  line-height:1.5;
+}
+.field input,.field select{
+  box-shadow:0 1px 2px rgba(20,48,75,.025);
+}
+.button{
+  box-shadow:0 5px 13px rgba(23,100,210,.14);
+}
+.button:focus-visible,.nav-links a:focus-visible{
+  outline:3px solid rgba(48,126,190,.22);
+  outline-offset:3px;
+}
+
+/* Trang dự đoán: giữ nguyên hai cột và làm rõ giá kết quả. */
+#page-home .result-panel{
+  background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(242,248,253,.98));
+  border-color:#d7e5f1;
+}
+#page-home #prediction-result .result-price{
+  position:relative;
+  overflow:hidden;
+  padding:28px 18px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#102d4c 0%,#174b70 100%);
+  box-shadow:0 12px 26px rgba(16,45,76,.16);
+}
+#page-home #prediction-result .result-price::after{
+  content:"";
+  position:absolute;
+  width:170px;
+  height:170px;
+  right:-72px;
+  top:-105px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+#page-home #prediction-result .result-price strong{
+  position:relative;
+  z-index:1;
+  font-size:clamp(29px,2.6vw,37px);
+  line-height:1.25;
+  letter-spacing:-.8px;
+  text-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+#page-home #prediction-result .result-price span,
+#page-home #prediction-result .result-price small{
+  position:relative;
+  z-index:1;
+}
+#page-home .prediction-range-card,
+#page-home .prediction-vehicle-card{
+  border-color:#e0e9f1;
+  border-radius:11px;
+  box-shadow:0 3px 10px rgba(30,65,96,.035);
+}
+#page-home .prediction-range-heading,
+#page-home .prediction-vehicle-heading{
+  color:#183d5b;
+  font-size:13px;
+}
+#page-home .prediction-range-points{
+  gap:12px;
+}
+#page-home .prediction-range-points > div{
+  border-radius:8px;
+  background:#f5f8fc;
+  padding:10px 12px;
+}
+#page-home .result-note{
+  line-height:1.75;
+}
+
+/* Trang kiểm tra giá: phân cấp ba chỉ số chính và mức chênh lệch. */
+#page-check .result-panel{
+  background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(243,248,252,.98));
+  border-color:#d7e5f1;
+}
+#page-check #check-result .result-metrics{
+  gap:12px;
+  margin:18px 0;
+}
+#page-check #check-result .metric{
+  min-width:0;
+  padding:16px 15px;
+  border:1px solid #dce7f0;
+  border-radius:11px;
+  background:#fff;
+  box-shadow:0 4px 12px rgba(25,58,88,.035);
+}
+#page-check #check-result .metric span{
+  display:block;
+  min-height:34px;
+  color:#64778b;
+  font-size:11px;
+  line-height:1.55;
+  font-weight:600;
+}
+#page-check #check-result .metric strong{
+  display:block;
+  margin-top:7px;
+  color:#173d5c;
+  font-size:clamp(16px,1.55vw,21px);
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+#page-check #check-result .metric-wide{
+  padding:17px 18px;
+  border-color:#cddfec;
+  background:linear-gradient(120deg,#f3f8fd,#fff);
+}
+#page-check #check-result .metric-wide span{
+  min-height:0;
+  color:#49657e;
+  font-size:12px;
+}
+#page-check #check-result .metric-wide strong{
+  color:#125a91;
+  font-size:clamp(22px,2.2vw,29px);
+}
+#page-check #check-result .metric-wide small{
+  display:block;
+  margin-top:4px;
+  color:#71849a;
+  font-size:11px;
+}
+#page-check #assessment{
+  border:1px solid rgba(20,90,130,.08);
+  border-radius:11px;
+  line-height:1.65;
+}
+#page-check .range-section{
+  margin-top:17px;
+  padding:17px;
+  border:1px solid #e0e9f1;
+  border-radius:11px;
+  background:rgba(255,255,255,.78);
+}
+#page-check .range-heading{
+  gap:10px;
+  line-height:1.55;
+}
+#page-check .range-heading strong{
+  color:#23445f;
+  font-size:13px;
+}
+
+/* Trang thống kê: chỉ tinh chỉnh thẻ, bộ lọc và khoảng cách; không đổi màu/loại biểu đồ. */
+#page-stats .page-heading{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  min-height:190px;
+  padding:32px 36px;
+  border:1px solid #dce8f1;
+  border-radius:16px;
+  background:linear-gradient(120deg,#eaf3fb 0%,#f7fbfe 68%,#e8f4f7 100%);
+}
+#page-stats .page-heading::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:250px;
+  height:250px;
+  right:7%;
+  top:-150px;
+  border:1px solid rgba(52,119,154,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 22px rgba(52,119,154,.035),0 0 0 48px rgba(52,119,154,.025);
+  background:none!important;
+}
+#page-stats .page-heading h1{color:#153b5b}
+#page-stats .page-heading .eyebrow{color:#397b9d}
+#page-stats .page-heading .subtitle{color:#5d7489}
+#page-stats > .card:has(>#dashboard-filters){
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(25,58,88,.05);
+}
+#page-stats .dashboard-filter label{
+  color:#38536a;
+  font-size:12px;
+  font-weight:700;
+}
+#page-stats .filter-trigger{
+  border-radius:9px;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+#page-stats .filter-trigger:hover{
+  border-color:#a9c6dc;
+  box-shadow:0 3px 10px rgba(30,75,110,.055);
+}
+#page-stats .dashboard-filter-summary{
+  border-radius:8px;
+}
+#page-stats .kpi{
+  min-width:0;
+  border-radius:13px;
+  padding:20px;
+  background:rgba(255,255,255,.96);
+}
+#page-stats .kpi-label{
+  line-height:1.55;
+  color:#65798d;
+}
+#page-stats .kpi-value{
+  line-height:1.35;
+  letter-spacing:-.45px;
+  overflow-wrap:anywhere;
+}
+#page-stats .chart-card{
+  border-radius:13px;
+  background:rgba(255,255,255,.97);
+  padding:23px;
+}
+#page-stats .chart-card .card-title{
+  margin-bottom:8px;
+  line-height:1.5;
+}
+#page-stats .chart-description{
+  min-height:38px;
+  margin:0 0 12px;
+  color:#74869a;
+  font-size:11px;
+  line-height:1.65;
+}
+#page-stats .chart-wrap{
+  min-width:0;
+}
+#page-stats .table-tools input{
+  border-radius:9px;
+}
+#page-stats .table-wrap{
+  border:1px solid #e6edf3;
+  border-radius:10px;
+}
+#page-stats table{
+  border-radius:10px;
+}
+#page-stats tbody tr{
+  transition:background .15s ease;
+}
+#page-stats .insight-panel{
+  border-radius:14px!important;
+  box-shadow:0 9px 24px rgba(25,58,88,.055)!important;
+}
+#page-stats .insight-item{
+  border-radius:11px!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+#page-stats .insight-item:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 8px 18px rgba(25,58,88,.075)!important;
+}
+
+/* Responsive: giữ nội dung thoáng, không ép tràn màn hình. */
+@media(max-width:900px){
+  #page-stats .page-heading{min-height:170px;padding:27px 25px}
+  #page-stats .chart-card{padding:20px}
+}
+@media(max-width:700px){
+  body::before{opacity:.32}
+  body::after{opacity:.12}
+  #page-home #prediction-result .result-price{padding:24px 14px}
+  #page-check #check-result .metric{padding:13px 11px}
+  #page-check #check-result .metric span{font-size:10px}
+  #page-check #check-result .metric strong{font-size:16px}
+  #page-check .range-section{padding:13px}
+  #page-stats .page-heading{min-height:155px;padding:23px 19px;border-radius:12px}
+  #page-stats .page-heading h1{font-size:25px}
+  #page-stats .chart-card{padding:17px}
+  #page-stats .chart-description{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.result-panel,.shortcut,.kpi,.chart-card,.nav-links a,
+  #page-stats .insight-item{transition:none!important}
+}
+
+/* ===== END UI REFINEMENT - NOV 2026 ===== */
+
 </style>
 </head>
 
